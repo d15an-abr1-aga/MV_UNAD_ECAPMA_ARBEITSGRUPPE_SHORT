@@ -1,0 +1,145 @@
+/* ══════════════════════════════════════════════════════════════
+   PORTADA + MASCOTAS POR CONDICIÓN  (css/portada.css)
+   · Portada: la imagen assets/Fondo_portada.jpg (animales + logos)
+     ocupa todo el panel en 16:9; el título y la ficha de cada
+     condición se ubican en el espacio en blanco de la derecha.
+   · Mascotas: la ilustración assets/mascotas/cN.png se muestra en
+     la diapositiva de cierre de cada condición; si el archivo aún
+     no existe, se conserva el ícono de cierre.
+   Contenido sin cambios: solo se reubica y se ajusta el tamaño.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ---------- PORTADA ---------- */
+.glass-panel.mv-portada {
+    /* el panel toma la proporción exacta de la imagen: nada se recorta */
+    aspect-ratio: 16 / 9;
+    width: min(95vw, 1680px, calc(min(86vh, 100vh - 7rem) * 16 / 9)) !important;
+    height: auto !important;
+    max-width: none !important;
+    padding: 0 !important;
+    position: relative;
+    overflow: hidden;
+    container-type: inline-size;
+    background: #fff url('../assets/Fondo_portada.jpg') center / 100% 100% no-repeat !important;
+    border: 1px solid rgba(1, 51, 63, .10) !important;
+    display: block !important;
+}
+.dark .glass-panel.mv-portada {
+    background: #fff url('../assets/Fondo_portada.jpg') center / 100% 100% no-repeat !important;
+    border-color: rgba(255, 255, 255, .18) !important;
+}
+
+/* zona en blanco a la derecha: entre la vaca y el borde, bajo el rótulo
+   "Medicina Veterinaria" y sobre la franja de logos */
+.mv-portada__info {
+    position: absolute;
+    left: 50.5%; right: 3.2%;
+    top: 24%; bottom: 15.5%;
+    display: flex; flex-direction: column;
+    align-items: flex-start; justify-content: center;
+    text-align: left;
+    overflow-y: auto; overflow-x: hidden;
+    scrollbar-width: thin;
+}
+.mv-portada__info > * { flex-shrink: 0; max-width: 100% !important; }
+
+/* etiqueta superior (C1, Condición 5, …) */
+.mv-portada__info > span:first-child {
+    margin: 0 0 1.1cqw 0 !important;
+    font-size: clamp(.6rem, .8cqw, .82rem) !important;
+    padding: .45cqw 1.1cqw !important;
+}
+
+/* título */
+.mv-portada__info h1 {
+    font-size: clamp(1.15rem, 3cqw, 3.5rem) !important;
+    line-height: 1.08 !important;
+    margin: 0 0 1.1cqw 0 !important;
+    color: #01333F !important;
+    text-align: left;
+    text-wrap: balance;
+}
+/* línea de apoyo bajo el título (si existe) */
+.mv-portada__info > p {
+    font-size: clamp(.68rem, 1cqw, 1.05rem) !important;
+    line-height: 1.45 !important;
+    margin: 0 0 1.3cqw 0 !important;
+    color: #2f3f44 !important;
+}
+
+/* ficha con los datos de la condición */
+.mv-portada__info > .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.05cqw 1.4cqw !important;
+    padding: 1.4cqw 1.6cqw !important;
+    width: 100% !important;
+    margin: 0 !important;
+    background: rgba(255, 255, 255, .86) !important;
+    border: 1px solid rgba(1, 51, 63, .12) !important;
+    border-left: 4px solid #035B3B !important;
+    border-radius: 1.1cqw !important;
+    box-shadow: 0 .6cqw 1.8cqw rgba(1, 51, 63, .10) !important;
+}
+.mv-portada__info > .grid > div { gap: .7cqw !important; margin: 0 !important; }
+.mv-portada__info > .grid > .col-span-2,
+.mv-portada__info > .grid > [class*="md:col-span-2"] { grid-column: 1 / -1 !important; }
+.mv-portada__info > .grid > .col-span-2.md\:col-span-1 { grid-column: auto !important; }
+.mv-portada__info > .grid .iconify,
+.mv-portada__info > .grid svg.iconify {
+    width: clamp(15px, 1.35cqw, 24px) !important; height: clamp(15px, 1.35cqw, 24px) !important;
+    margin-top: .15cqw !important;
+}
+.mv-portada__info > .grid span.block {
+    font-size: clamp(.55rem, .72cqw, .78rem) !important;
+    line-height: 1.25 !important;
+    color: #4a5b60 !important;
+    letter-spacing: .04em;
+}
+.mv-portada__info > .grid span.block + span {
+    display: block;
+    font-size: clamp(.68rem, 1cqw, 1.05rem) !important;
+    line-height: 1.3 !important;
+    color: #01333F !important;
+}
+.mv-portada__info > .grid span.text-unad-teal.dark\:text-unad-orange,
+.mv-portada__info > .grid span.block + span.text-unad-teal { color: #00445B !important; }
+
+/* la portada siempre es clara (la imagen lo es): textos oscuros también en modo oscuro */
+.dark .mv-portada__info h1,
+.dark .mv-portada__info > .grid span.block + span { color: #01333F !important; }
+.dark .mv-portada__info > p { color: #2f3f44 !important; }
+.dark .mv-portada__info > .grid { background: rgba(255, 255, 255, .88) !important; }
+.dark .mv-portada__info > .grid span.block { color: #4a5b60 !important; }
+
+/* pantallas angostas (celular vertical): la ficha pasa a ocupar el ancho
+   sobre la imagen, con fondo propio, para que nunca sea ilegible */
+@media (max-width: 760px) {
+    .glass-panel.mv-portada { aspect-ratio: auto; height: min(86vh, 100vh - 7rem) !important; width: 95vw !important; background-size: cover !important; background-position: 22% 50% !important; }
+    .mv-portada__info { left: 4%; right: 4%; top: 6%; bottom: 6%; background: rgba(255, 255, 255, .9); border-radius: 1rem; padding: 1rem; }
+    .mv-portada__info h1 { font-size: 1.35rem !important; }
+    .mv-portada__info > .grid { grid-template-columns: 1fr !important; padding: .8rem !important; gap: .6rem !important; }
+    .mv-portada__info > .grid span.block { font-size: .62rem !important; }
+    .mv-portada__info > .grid span.block + span, .mv-portada__info > p { font-size: .78rem !important; }
+}
+
+/* ---------- MASCOTA EN EL CIERRE ---------- */
+.mv-mascota { display: inline-flex; align-items: center; justify-content: center; }
+.mv-mascota img {
+    display: block;
+    height: clamp(7.5rem, 30vh, 17rem);
+    width: auto; max-width: min(80vw, 34rem);
+    object-fit: contain;
+    filter: drop-shadow(0 10px 18px rgba(1, 51, 63, .18));
+    transform-origin: 70% 100%;
+    animation: mvMascota 5.5s ease-in-out infinite;
+}
+.mv-mascota__ico { display: none !important; }
+.mv-mascota.is-vacia img { display: none; }
+.mv-mascota.is-vacia .mv-mascota__ico { display: inline-flex !important; }
+@keyframes mvMascota {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50%      { transform: translateY(-6px) rotate(-1deg); }
+}
+/* en pantallas bajas se reduce para que el botón siga visible */
+@media (max-height: 760px) { .mv-mascota img { height: clamp(6rem, 24vh, 11rem); } }
+@media (prefers-reduced-motion: reduce) { .mv-mascota img { animation: none; } }

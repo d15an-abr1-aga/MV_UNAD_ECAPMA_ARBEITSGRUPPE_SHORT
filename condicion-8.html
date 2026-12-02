@@ -321,6 +321,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+<link rel="stylesheet" href="css/portada.css?v=1" />
 </head>
 <body>
 
@@ -380,7 +381,8 @@
          1 · PORTADA
     ══════════════════════════════════════════ -->
     <section class="slide" data-title="Portada">
-        <div class="glass-panel items-center justify-center text-center">
+        <div class="glass-panel mv-portada">
+            <div class="mv-portada__info">
             <span class="gsap-reveal px-4 py-1.5 rounded-full bg-unad-orange text-white text-xs font-bold uppercase tracking-wider mb-6 flex items-center gap-2 shadow-sm">
                 <span class="iconify animate-pulse" data-icon="lucide:library" data-width="16"></span> Condición 8
             </span>
@@ -416,6 +418,7 @@
                     <span class="iconify text-unad-green mt-1 shrink-0" data-icon="lucide:book-open" data-width="24"></span>
                     <div><span class="block text-xs font-bold text-gray-500 uppercase">Enfoque:</span><span class="font-semibold text-base dark:text-gray-200">Híbrido e inclusivo</span></div>
                 </div>
+            </div>
             </div>
         </div>
     </section>
@@ -783,17 +786,20 @@
         <div class="glass-panel items-center justify-center text-center">
             <div class="flex-1 flex flex-col items-center justify-center gap-6 w-full max-w-4xl mx-auto px-4">
 
-                <span class="gsap-reveal inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-unad-teal to-unad-navy text-white shadow-xl">
-                    <span class="iconify animate-pulse" data-icon="lucide:circle-check-big" data-width="44"></span>
+                <span class="gsap-reveal mv-mascota">
+                    <img src="assets/mascotas/c8.png" alt="Programa de Medicina Veterinaria" onerror="this.parentNode.classList.add('is-vacia')">
+                    <span class="mv-mascota__ico inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-unad-teal to-unad-navy text-white shadow-xl">
+                        <span class="iconify animate-pulse" data-icon="lucide:circle-check-big" data-width="44"></span>
+                    </span>
                 </span>
 
                 <span class="gsap-reveal inline-flex items-center gap-2 rounded-full border border-unad-orange/40 bg-unad-orange/10 px-4 py-1.5 text-[11px] font-bold tracking-[0.2em] uppercase text-unad-orange">
                     <span class="iconify" data-icon="lucide:flag" data-width="15"></span>
-                    Fin de la Condición 8
+                    Fin de la
                 </span>
 
                 <h2 class="gsap-reveal font-display font-extrabold text-unad-navy dark:text-white text-3xl md:text-5xl leading-[1.15] max-w-3xl">
-                    Ha finalizado la revisión de la <span class="text-unad-orange">Condición 8</span>
+                     <span class="text-unad-orange">Condición 8</span>
                 </h2>
 
                 <p class="gsap-reveal text-sm md:text-base text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">

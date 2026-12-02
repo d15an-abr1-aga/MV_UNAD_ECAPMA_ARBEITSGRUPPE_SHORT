@@ -291,6 +291,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+<link rel="stylesheet" href="css/portada.css?v=1" />
 </head>
 <body>
 
@@ -346,9 +347,10 @@
 
     <!-- Diapositiva 1: Portada -->
     <section class="slide" data-title="Portada">
-        <div class="glass-panel items-center justify-center text-center">
+        <div class="glass-panel mv-portada">
+            <div class="mv-portada__info">
             <span class="gsap-reveal px-4 py-1.5 rounded-full bg-unad-orange text-white text-xs font-bold uppercase tracking-wider mb-6 flex items-center gap-2 shadow-sm">
-                <span class="iconify animate-pulse" data-icon="lucide:building-2" data-width="16"></span> Sección de Acreditación
+                <span class="iconify animate-pulse" data-icon="lucide:building-2" data-width="16"></span> Condición 9
             </span>
             <h1 class="gsap-reveal text-4xl md:text-6xl font-display font-bold text-unad-teal dark:text-white mb-8">Condición 9.  Infraestructura Física y Tecnológica</h1>
 
@@ -374,6 +376,7 @@
                         <span class="font-medium text-base dark:text-gray-200 leading-relaxed">Evidenciar la disponibilidad, gestión, capacidad y proyección de la infraestructura física y tecnológica de la UNAD que soporta el desarrollo del programa de Medicina Veterinaria, incluyendo laboratorios, escenarios prácticos, conectividad y convenios para prácticas clínicas.</span>
                     </div>
                 </div>
+            </div>
             </div>
         </div>
     </section>
@@ -719,9 +722,12 @@
         <div class="flex-1 flex flex-col items-center justify-center gap-7 w-full max-w-4xl mx-auto px-4">
 
             <!-- Ícono de cierre -->
-            <span class="gsap-reveal inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br from-unad-teal to-unad-navy text-white shadow-xl">
-                <span class="iconify animate-pulse" data-icon="lucide:party-popper" data-width="48"></span>
-            </span>
+            <span class="gsap-reveal mv-mascota">
+                    <img src="assets/mascotas/c9.png" alt="Programa de Medicina Veterinaria" onerror="this.parentNode.classList.add('is-vacia')">
+                    <span class="mv-mascota__ico inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br from-unad-teal to-unad-navy text-white shadow-xl">
+                        <span class="iconify animate-pulse" data-icon="lucide:party-popper" data-width="48"></span>
+                    </span>
+                </span>
 
             <!-- Badge -->
             <span class="gsap-reveal inline-flex items-center gap-2 rounded-full border border-unad-orange/40 bg-unad-orange/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-unad-orange">
