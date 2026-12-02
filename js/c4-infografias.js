@@ -119,3 +119,29 @@
         slides.forEach(function (s) { s.classList.add('ig-on'); });
     }
 })();
+
+/* ── MHUS 5.0: anillo de dimensiones ─────────────────────────────────
+   Recorre las siete dimensiones en sentido horario; pasar el cursor o
+   tocar una la fija unos segundos. La entrada (.ig-on) la pone el
+   observador de slides de este mismo archivo o el de c5-visual.js. */
+(function () {
+    'use strict';
+    document.querySelectorAll('[data-ig-mhring]').forEach(function (root) {
+        var nodes = root.querySelectorAll('[data-ig-mh]'), cur = -1, hold = 0;
+        var slide = root.closest('.slide');
+        function set(i) { cur = i; nodes.forEach(function (n, k) { n.classList.toggle('is-on', k === i); }); }
+        nodes.forEach(function (n, k) {
+            n.addEventListener('mouseenter', function () { set(k); hold = Date.now() + 8000; });
+            n.addEventListener('click', function () { set(k); hold = Date.now() + 8000; });
+        });
+        if ('IntersectionObserver' in window && slide) {
+            new IntersectionObserver(function (es) {
+                es.forEach(function (e) { root.classList.toggle('ig-on', e.isIntersecting); });
+            }, { threshold: 0.35 }).observe(slide);
+        } else { root.classList.add('ig-on'); }
+        setInterval(function () {
+            if (!root.classList.contains('ig-on') || Date.now() < hold) return;
+            set((cur + 1) % nodes.length);
+        }, 2200);
+    });
+})();

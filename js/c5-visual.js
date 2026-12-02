@@ -66,7 +66,7 @@
         var prog = root.querySelector('[data-v5-ring-prog]');
         var playBtn = root.querySelector('[data-v5-ring-play]');
         var n = seeds.length, step = (Math.PI * 2) / n;
-        var DWELL = 4800, RESUME = 9000;
+        var DWELL = 3000, RESUME = 6000;
         var rot = 0, target = 0, cur = 0, hover = false, paused = false;
         var dwellStart = Date.now(), holdUntil = 0, R = 480, RY = 70;
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
