@@ -1,0 +1,115 @@
+/* ══════════════════════════════════════════════════════════════
+   C4 · PLANO INTERACTIVO DE LA CLÍNICA VETERINARIA DOCENTE
+   (css/c4-plano.css · js/c4-plano.js)
+   Cada área del plano reacciona al cursor (o al toque) y muestra
+   su especificación tal como aparece en el plano.
+   ══════════════════════════════════════════════════════════════ */
+.c4p { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+
+/* el mapa conserva la proporción exacta de la imagen (1536 × 1024) */
+.c4p__map {
+    position: relative;
+    width: min(100%, calc((100vh - 17rem) * 1.5));
+    aspect-ratio: 1536 / 1024;
+    border-radius: 1rem;
+    overflow: visible;
+    background: #fff;
+    box-shadow: 0 10px 28px rgba(1, 51, 63, .14);
+    border: 1px solid rgba(1, 51, 63, .12);
+}
+.glass-panel .c4p__map img,
+.c4p__map img {
+    position: absolute; inset: 0;
+    width: 100% !important; height: 100% !important;
+    max-height: none !important; max-width: none !important;
+    object-fit: contain !important;
+    margin: 0 !important;
+    border-radius: 1rem;
+    transition: filter .25s ease;
+}
+.c4p.has-on .c4p__map img { filter: saturate(.55) brightness(1.04); }
+
+/* zonas activas */
+.c4p__a {
+    position: absolute;
+    border: 2px solid transparent;
+    border-radius: .35rem;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.c4p__a:focus { outline: none; }
+.c4p__a:hover, .c4p__a.is-on, .c4p__a:focus-visible {
+    border-color: var(--c, #D26714);
+    background: color-mix(in srgb, var(--c, #D26714) 16%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, #D26714) 30%, transparent), 0 8px 22px rgba(1, 51, 63, .25);
+    z-index: 2;
+}
+.c4p.is-cat .c4p__a:not(.is-cat) { opacity: .25; }
+.c4p.is-cat .c4p__a.is-cat {
+    border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent);
+}
+
+/* ficha flotante del área */
+.c4p__tip {
+    position: absolute; z-index: 5;
+    min-width: 15.5rem; max-width: 19rem;
+    padding: .7rem .85rem .75rem;
+    border-radius: .8rem;
+    background: #01333F; color: #fff;
+    box-shadow: 0 14px 30px rgba(1, 25, 32, .35);
+    border-top: 4px solid var(--c, #D26714);
+    pointer-events: none;
+    opacity: 0; transform: translate(-50%, calc(-100% - 6px)) scale(.96);
+    transition: opacity .18s ease, transform .18s ease;
+}
+.c4p__tip.is-on { opacity: 1; transform: translate(-50%, calc(-100% - 12px)) scale(1); }
+.c4p__tip.is-below { transform: translate(-50%, 6px) scale(.96); }
+.c4p__tip.is-below.is-on { transform: translate(-50%, 12px) scale(1); }
+.c4p__tip-k { display: block; font-size: .62rem !important; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: #F4B27A; margin-bottom: .15rem; }
+.c4p__tip-t { display: block; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: .95rem !important; line-height: 1.15 !important; margin-bottom: .45rem; }
+.c4p__tip-g { display: grid; grid-template-columns: auto auto; gap: .35rem; }
+.c4p__tip-g span { display: block; background: rgba(255,255,255,.08); border-radius: .45rem; padding: .3rem .45rem; }
+.c4p__tip-g small { display: block; font-size: .58rem !important; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+.c4p__tip-g b { display: block; font-size: .86rem !important; line-height: 1.2; white-space: nowrap; }
+.c4p__tip-n { display: block; margin-top: .45rem; font-size: .72rem !important; line-height: 1.35 !important; color: #d5e2e1; }
+.c4p__tip-n:empty { display: none; }
+
+/* barra inferior: indicación + leyenda + ampliar */
+.c4p__bar {
+    width: min(100%, calc((100vh - 17rem) * 1.5));
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem .75rem;
+}
+.c4p__hint { font-size: .72rem !important; color: #2f3f44; display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; }
+.dark .c4p__hint { color: #d5e2e1; }
+.c4p__legend { display: flex; flex-wrap: wrap; gap: .3rem; flex: 1; justify-content: center; }
+.c4p__lg {
+    display: inline-flex; align-items: center; gap: .35rem;
+    font-size: .7rem; font-weight: 700; color: #01333F;
+    background: rgba(255,255,255,.85); border: 1px solid rgba(1,51,63,.14);
+    border-radius: 999px; padding: .2rem .6rem; cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.c4p__lg i { width: .7rem; height: .7rem; border-radius: .2rem; background: var(--c); }
+.c4p__lg:hover, .c4p__lg.is-on { transform: translateY(-1px); box-shadow: 0 0 0 2px var(--c); }
+.dark .c4p__lg { background: rgba(255,255,255,.92); }
+.c4p__zoom {
+    display: inline-flex; align-items: center; gap: .3rem;
+    font-size: .7rem; font-weight: 700; color: #fff; background: #00445B;
+    border-radius: 999px; padding: .25rem .7rem; text-decoration: none;
+}
+.c4p__zoom:hover { background: #D26714; }
+
+@media (max-width: 1024px) {
+    .c4p__map, .c4p__bar { width: 100%; }
+    .c4p__tip { min-width: 10.5rem; max-width: 14rem; }
+}
+@media (prefers-reduced-motion: reduce) { .c4p__tip, .c4p__a { transition: none; } }
+@media (max-height: 800px) {
+    .c4p__map, .c4p__bar { width: min(100%, calc((100vh - 20rem) * 1.5)); }
+}
+@media (max-height: 800px) {
+    .c4p__hint { display: none; }
+    .c4p__lg { font-size: .64rem; padding: .15rem .5rem; }
+}
