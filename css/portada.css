@@ -143,3 +143,14 @@
 /* en pantallas bajas se reduce para que el botón siga visible */
 @media (max-height: 760px) { .mv-mascota img { height: clamp(6rem, 24vh, 11rem); } }
 @media (prefers-reduced-motion: reduce) { .mv-mascota img { animation: none; } }
+
+/* ---------- CIERRE: que nada se encime ----------
+   El bloque del cierre es una columna flexible; la regla global
+   ".grid { min-height: 0 }" dejaba encoger el resumen de 4 tarjetas
+   y el botón quedaba encima. Ningún hijo se encoge, y si no cabe,
+   el bloque se desplaza desde arriba en lugar de recortarse. */
+.glass-panel :has(> .mv-mascota) { justify-content: safe center !important; }
+.glass-panel :has(> .mv-mascota) > * { flex-shrink: 0 !important; }
+/* cierre con más contenido (C9 · resumen del recorrido): animal más compacto */
+.glass-panel :has(> .mv-mascota):has(> .grid) .mv-mascota img { height: clamp(6rem, 22vh, 13rem); }
+.glass-panel :has(> .mv-mascota):has(> .grid) { gap: clamp(.6rem, 2vh, 1.5rem) !important; }
