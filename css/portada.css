@@ -154,3 +154,16 @@
 /* cierre con más contenido (C9 · resumen del recorrido): animal más compacto */
 .glass-panel :has(> .mv-mascota):has(> .grid) .mv-mascota img { height: clamp(6rem, 22vh, 13rem); }
 .glass-panel :has(> .mv-mascota):has(> .grid) { gap: clamp(.6rem, 2vh, 1.5rem) !important; }
+
+/* ---------- FONDO COMÚN DE LAS SLIDES ----------
+   Todas las condiciones usan la misma textura (assets/Fondo_1.png)
+   con el mismo velo que la C4, para que se vea igual en las 9. */
+.glass-panel:not(.mv-portada) {
+    background-image: linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.35)), url('../assets/Fondo_1.png') !important;
+    background-size: cover, cover !important;
+    background-position: center, center !important;
+    background-repeat: no-repeat, no-repeat !important;
+}
+.dark .glass-panel:not(.mv-portada) {
+    background-image: linear-gradient(rgba(1,32,40,.72), rgba(1,32,40,.72)), url('../assets/Fondo_1.png') !important;
+}
