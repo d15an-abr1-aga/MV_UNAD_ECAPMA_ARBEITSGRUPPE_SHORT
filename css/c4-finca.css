@@ -1,0 +1,104 @@
+/* C4 · Finca Integral ECAPMA · Acacías (Meta) · css/c4-finca.css (misma familia visual que c4-cp.css) */
+.cf4{--navy:#00445B;--ink:#01333F;--green:#035B3B;--orange:#D26714;--line:#DCE4E7;--card:#fff;--soft:#F3F6F7;
+  display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:.85rem;width:100%;color:var(--ink);font-size:clamp(.74rem,.62rem + .32vw,.9rem);line-height:1.4}
+.cf4 p,.cf4 li{font-size:1em!important;line-height:1.4!important}
+.cf4-tag{background:#035B3B!important}
+.cf4-main,.cf4-side{display:flex;flex-direction:column;gap:.75rem;min-width:0}
+/* la columna derecha toma la altura de la izquierda (foto + detalle) y el mapa ocupa el espacio que queda */
+.cf4-side{contain:size;min-height:0}
+.cf4-loc{flex:1;min-height:0;display:flex;flex-direction:column}
+.cf4-loc__in{flex:1;min-height:0}
+.cf4-map{height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+.cf4-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;box-shadow:0 2px 10px rgba(1,51,63,.06)}
+
+/* Vista de la finca + puntos */
+.cf4-hero{position:relative;margin:0 auto;width:min(100%,calc(38vh * 3.368));border-radius:16px;overflow:hidden;aspect-ratio:1536/456;box-shadow:0 6px 18px rgba(1,51,63,.15)}
+.cf4-hero>img,.glass-panel .cf4-hero>img{position:absolute;inset:0;width:100%;height:100%;max-height:none!important;object-fit:cover!important;margin:0}
+.cf4-hero__badge{position:absolute;left:.7rem;bottom:.7rem;z-index:2;display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .75rem;border-radius:999px;background:rgba(1,51,63,.85);color:#fff;font:700 .78em/1 Montserrat,sans-serif;backdrop-filter:blur(4px)}
+.cf4-pin{all:unset;cursor:pointer;position:absolute;z-index:3;translate:-50% -50%;display:flex;align-items:center}
+.cf4-pin__d{display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;background:#fff;color:var(--c);border:3px solid var(--c);box-shadow:0 3px 10px rgba(0,0,0,.35);transition:transform .25s,background .25s,color .25s}
+.cf4-pin__d::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #fff;opacity:0}
+.cf4-pin__t{position:absolute;left:50%;bottom:calc(100% + .4rem);translate:-50% 4px;white-space:nowrap;padding:.3rem .6rem;border-radius:8px;background:var(--c);color:#fff;font:700 .78em/1 Montserrat,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s,translate .25s;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.cf4-pin:hover .cf4-pin__d,.cf4-pin.is-on .cf4-pin__d{transform:scale(1.18);background:var(--c);color:#fff}
+.cf4-pin.is-on .cf4-pin__d::after{animation:cf4Ping 1.6s ease-out infinite}
+.cf4-pin--b .cf4-pin__t{bottom:auto;top:calc(100% + .4rem);translate:-50% -4px}
+.cf4-pin:hover .cf4-pin__t,.cf4-pin.is-on .cf4-pin__t{opacity:1;translate:-50% 0}
+@keyframes cf4Ping{0%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(1.6)}}
+
+/* Áreas: pestañas + detalle */
+.cf4-areas{display:flex;flex-direction:column;gap:.55rem}
+.cf4-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem}
+.cf4-tab{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:.4rem;padding:.45rem .5rem;border-radius:10px;background:var(--card);border:1px solid var(--line);border-bottom:3px solid var(--c);
+  font:700 .76em/1.15 Montserrat,sans-serif;color:var(--ink);transition:background .25s,color .25s,transform .25s;overflow:hidden}
+.cf4-tab__i{flex:0 0 auto;display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:8px;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c)}
+.cf4-tab:hover{transform:translateY(-2px)}
+.cf4-tab.is-on{background:var(--c);color:#fff}
+.cf4-tab.is-on .cf4-tab__i{background:rgba(255,255,255,.2);color:#fff}
+.cf4-tab.is-on::after{content:"";position:absolute;left:0;bottom:0;height:3px;background:rgba(255,255,255,.75);animation:cf4Bar var(--ms,5000ms) linear forwards}
+.cf4.is-held .cf4-tab.is-on::after{animation:none;width:100%}
+@keyframes cf4Bar{from{width:0}to{width:100%}}
+.cf4-panes{position:relative;display:grid}
+.cf4-pane{grid-area:1/1;display:grid;grid-template-columns:minmax(0,clamp(11rem,18vw,17rem)) minmax(0,1fr);gap:1rem;align-items:center;padding:.7rem;border-radius:14px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);
+  box-shadow:0 2px 10px rgba(1,51,63,.06);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .4s,transform .4s,visibility .4s}
+.cf4-pane.is-on{opacity:1;visibility:visible;transform:none}
+.cf4-pane img,.glass-panel .cf4-pane img{width:100%;aspect-ratio:2/1.15;height:auto;max-height:none!important;object-fit:cover!important;border-radius:10px;margin:0}
+.cf4-pane__h{display:flex;align-items:center;gap:.5rem;margin:0 0 .45rem;font:800 1.15em/1.2 Montserrat,sans-serif!important;color:var(--c)}
+.cf4-pane ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.35rem}
+.cf4-pane li{position:relative;padding-left:1.2rem;color:#2c444b}
+.cf4-pane li::before{content:"";position:absolute;left:0;top:.45em;width:.6em;height:.6em;border-radius:50%;background:var(--c)}
+
+/* Lateral */
+.cf4-intro{border-left:5px solid var(--green)}
+.cf4-intro p{margin:0;color:#33494f}
+.cf4-intro strong{color:var(--green)}
+.cf4-k{display:flex;align-items:center;gap:.35rem;margin:0 0 .4rem;font:700 .72em/1 Montserrat,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.cf4-loc__in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:.6rem;align-items:center}
+.cf4-map svg{display:block;width:100%;height:100%;max-height:100%;overflow:visible}
+.cf4-dep{fill:#DCE4E7;stroke:#fff;stroke-width:.8}
+.cf4-dep.is-meta{fill:#D26714;stroke:#fff;stroke-width:1.2;animation:cf4Meta 3s ease-in-out infinite}
+@keyframes cf4Meta{50%{fill:#E58A3F}}
+.cf4-sea{font:italic 600 18px Inter,sans-serif;fill:#7d97a0}
+.cf4-inbox{fill:#fff;stroke:#b9c7cc;stroke-dasharray:3 3}
+.cf4-intx{font:700 10px Inter,sans-serif;fill:#01333F;text-anchor:middle}
+.cf4-lbl{font:800 24px Montserrat,sans-serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#a24d0c;stroke-width:3px}
+.cf4-city__dot{fill:#035B3B;stroke:#fff;stroke-width:2}
+.cf4-city__halo{fill:none;stroke:#035B3B;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:cf4Halo 1.8s ease-out infinite}
+@keyframes cf4Halo{from{transform:scale(.6);opacity:1}to{transform:scale(2.4);opacity:0}}
+.cf4-city__t{font:800 28px Montserrat,sans-serif;fill:#035B3B;paint-order:stroke;stroke:#fff;stroke-width:6px}
+.cf4-city--ref .cf4-city__dot{fill:#5b7279;stroke-width:1.5}
+.cf4-city--ref .cf4-city__t{font-size:17px;stroke-width:4px;font-weight:600;fill:#5b7279}
+.cf4-north path{fill:#01333F}.cf4-north text{font:700 12px Inter,sans-serif;fill:#01333F;text-anchor:middle}
+.cf4-map__miss{font-size:.8em;color:#6b7f85;text-align:center;padding:1rem 0}
+.cf4-sat{position:relative;display:block;align-self:center;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.cf4-sat img,.glass-panel .cf4-sat img{display:block;width:100%;height:auto;max-height:none!important;margin:0;transition:transform .4s}
+.cf4-sat:hover img{transform:scale(1.05)}
+.cf4-sat__cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:.3rem;padding:.35rem .5rem;background:linear-gradient(transparent,rgba(1,30,38,.85));color:#fff;font:700 .72em/1.1 Montserrat,sans-serif}
+.cf4-pils{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem}
+.cf4-pil{display:flex;align-items:center;gap:.6rem;padding:.55rem .7rem;border-radius:10px;background:color-mix(in srgb,var(--c) 8%,#fff);border:1px solid color-mix(in srgb,var(--c) 22%,#fff);transition:transform .2s,box-shadow .2s}
+.cf4-pil:hover{transform:translateY(-2px);box-shadow:0 6px 14px color-mix(in srgb,var(--c) 25%,transparent)}
+.cf4-pil__i{flex:0 0 auto;display:grid;place-items:center;width:2em;height:2em;border-radius:50%;background:var(--c);color:#fff}
+.cf4-pil>span:last-child{display:flex;flex-direction:column;font-size:.8em;line-height:1.25;color:#4a6168;min-width:0}
+.cf4-pil strong{font-family:Montserrat,sans-serif;font-size:1.08em;color:var(--c)}
+
+/* Entrada */
+.cf4>*{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.cf4.is-in>*{opacity:1;transform:none}
+.cf4.is-in>.cf4-side{transition-delay:.15s}
+.cf4.is-in>.cf4-pils{transition-delay:.3s}
+
+@media (max-height:900px){.cf4{gap:.6rem;font-size:clamp(.7rem,.58rem + .3vw,.84rem)}.cf4-main,.cf4-side{gap:.55rem}.cf4-card{padding:.6rem .8rem}.cf4-pane{padding:.55rem}.cf4-pil{padding:.4rem .55rem}.cf4-pils{gap:.45rem}.cf4-hero{width:min(100%,calc(33vh * 3.368))}.cf4-pane{grid-template-columns:minmax(0,clamp(9rem,15vw,13rem)) minmax(0,1fr)}.cf4-pane__h{margin-bottom:.3rem}.cf4-pane ul{gap:.2rem}.cf4-tab{padding:.35rem .45rem}}
+@media (max-width:1100px){.cf4{grid-template-columns:1fr}.cf4-side{contain:none}.cf4-map svg{height:auto;max-height:40vh}.cf4-pils{grid-template-columns:repeat(2,minmax(0,1fr))}.cf4-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.cf4>*,.cf4-pane{transition:none}.cf4-pin.is-on .cf4-pin__d::after,.cf4-city__halo,.cf4-dep.is-meta,.cf4-tab.is-on::after{animation:none}}
+
+/* Modo oscuro */
+.dark .cf4{--card:#0f2c36;--line:#24505c;--soft:#163a45;color:#E4ECEE}
+.dark .cf4-intro p,.dark .cf4-pane li,.dark .cf4-pil>span:last-child{color:#C9D6DA}
+.dark .cf4-intro strong{color:#9be3bd}
+.dark .cf4-tab{color:#fff}
+.dark .cf4-tab__i{background:rgba(255,255,255,.1)}
+.dark .cf4-pil{background:color-mix(in srgb,var(--c) 20%,#0f2c36);border-color:color-mix(in srgb,var(--c) 40%,#0f2c36)}
+.dark .cf4-pil strong,.dark .cf4-pane__h{color:#fff}
+.dark .cf4-dep{fill:#2a4b55;stroke:#0f2c36}
+.dark .cf4-inbox{fill:#0f2c36}
+.dark .cf4-intx,.dark .cf4-north text{fill:#E4ECEE}.dark .cf4-north path{fill:#E4ECEE}
+.dark .cf4-city__t{fill:#9be3bd;stroke:#0f2c36}
