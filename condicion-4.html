@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/c4-cp.css?v=2" />
-<link rel="stylesheet" href="css/c4-finca.css?v=2" />
+<link rel="stylesheet" href="css/c4-finca.css?v=3" />
+<link rel="stylesheet" href="css/c4-micro.css?v=1" />
 
 <script>
   (function () {
@@ -1115,7 +1116,7 @@
 
 <!-- ══════════════════════════════════════════════
          FINCA INTEGRAL ECAPMA · ACACÍAS (META) (nueva · 05-dic-2026)
-         Requiere en condicion-4.html: css/c4-finca.css?v=2, js/c6-colombia.js?v=1 y js/c4-finca.js?v=1
+         Requiere en condicion-4.html: css/c4-finca.css?v=3, js/c6-colombia.js?v=1 y js/c4-finca.js?v=1
          Imágenes en assets/finca/
     ══════════════════════════════════════════════ -->
     <section class="slide" data-title="Finca Integral ECAPMA">
@@ -1133,7 +1134,7 @@
                     <div class="cf4-main">
                         <figure class="cf4-hero">
                             <img src="assets/finca/finca-vista.jpg" alt="Vista de la Finca Integral ECAPMA en Acacías, Meta">
-                            <span class="cf4-hero__badge"><span class="iconify" data-icon="lucide:map-pin" data-width="15"></span> Finca Integral ECAPMA · Acacías – Meta</span>
+                            <span class="cf4-hero__badge"><span class="iconify" data-icon="lucide:map-pin" data-width="15"></span> Finca Integral ECAPMA · Acacías – Meta · 5 ha</span>
                             <button type="button" class="cf4-pin cf4-pin--b" data-cf4-i="0" style="left:65%;top:28%;--c:#00445B" aria-label="Sistema producto pecuario"><span class="cf4-pin__d"><span class="iconify" data-icon="mdi:cow" data-width="16"></span></span><span class="cf4-pin__t">Sistema producto pecuario</span></button><button type="button" class="cf4-pin" data-cf4-i="1" style="left:60%;top:75%;--c:#1C6E8C" aria-label="Piscicultura"><span class="cf4-pin__d"><span class="iconify" data-icon="lucide:fish" data-width="16"></span></span><span class="cf4-pin__t">Piscicultura</span></button><button type="button" class="cf4-pin cf4-pin--b" data-cf4-i="2" style="left:21.5%;top:24%;--c:#035B3B" aria-label="Laboratorio agrícola"><span class="cf4-pin__d"><span class="iconify" data-icon="lucide:microscope" data-width="16"></span></span><span class="cf4-pin__t">Laboratorio agrícola</span></button><button type="button" class="cf4-pin cf4-pin--b" data-cf4-i="3" style="left:45.5%;top:17%;--c:#B7791F" aria-label="Producción agrícola"><span class="cf4-pin__d"><span class="iconify" data-icon="lucide:sprout" data-width="16"></span></span><span class="cf4-pin__t">Producción agrícola</span></button><button type="button" class="cf4-pin" data-cf4-i="4" style="left:11%;top:64%;--c:#01333F" aria-label="Infraestructura educativa"><span class="cf4-pin__d"><span class="iconify" data-icon="lucide:school" data-width="16"></span></span><span class="cf4-pin__t">Infraestructura educativa</span></button><button type="button" class="cf4-pin" data-cf4-i="5" style="left:82.4%;top:52%;--c:#2F7D4F" aria-label="Sostenibilidad ambiental"><span class="cf4-pin__d"><span class="iconify" data-icon="lucide:trees" data-width="16"></span></span><span class="cf4-pin__t">Sostenibilidad ambiental</span></button>
                         </figure>
                         <div class="cf4-areas">
@@ -1145,6 +1146,13 @@
                     <div class="cf4-side">
                         <div class="cf4-card cf4-intro">
                             <p>Espacio de <strong>formación, investigación y producción sostenible</strong> que integra sistemas pecuarios, agropecuarios, acuícolas y de innovación tecnológica, promoviendo el desarrollo rural, la seguridad alimentaria y el cuidado del ambiente.</p>
+                            <div class="cf4-dato">
+                                <div class="cf4-ha"><b>5</b><span>hectáreas</span></div>
+                                <div class="cf4-cad">
+                                    <p class="cf4-k">Aplica para todas las cadenas de la ECAPMA</p>
+                                    <div class="cf4-cads"><span style="--c:#00445B"><span class="iconify" data-icon="mdi:cow" data-width="14"></span>Pecuaria</span><span style="--c:#B7791F"><span class="iconify" data-icon="lucide:wheat" data-width="14"></span>Agrícola</span><span style="--c:#2F7D4F"><span class="iconify" data-icon="lucide:leaf" data-width="14"></span>Ambiental</span><span style="--c:#035B3B"><span class="iconify" data-icon="lucide:trees" data-width="14"></span>Agroforestal</span></div>
+                                </div>
+                            </div>
                         </div>
                         <div class="cf4-card cf4-loc">
                             <p class="cf4-k"><span class="iconify" data-icon="lucide:map" data-width="14"></span> Ubicación</p>
@@ -1175,10 +1183,8 @@
             </div>
         </div>
     </section>
-
-
     
-    <!-- Nueva slide: Microcertificaciones del programa -->
+    <!-- Microcertificaciones del programa (rediseño visual 05-dic-2026) · requiere css/c4-micro.css?v=1 y js/c4-micro.js?v=1 -->
     <section class="slide" data-title="Microcertificaciones">
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-3 shrink-0">
@@ -1196,106 +1202,20 @@
                 </div>
             </div>
 
-            <!-- ✅ Contenedor centrado verticalmente -->
-            <div class="flex-1 min-h-0 overflow-y-auto custom-scroll gsap-reveal w-full flex items-center justify-center">
-                <div class="w-full flex flex-col gap-3 justify-center">
-
-                    <p class="text-sm md:text-base text-center text-gray-700 dark:text-gray-300">
-                        El programa articula <strong class="text-unad-orange">6 microcertificaciones estratégicas</strong> con aliados nacionales de alto reconocimiento, fortaleciendo la empleabilidad y el continuum formativo del egresado.
-                    </p>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full">
-
-                        <!-- 1. PANACA -->
-                        <div class="bg-gradient-to-br from-unad-green/10 to-white/70 dark:from-unad-green/20 dark:to-black/40 p-4 rounded-2xl border-l-4 border-unad-green shadow-sm hover-card flex flex-col">
-                            <div class="flex items-center gap-2 mb-2.5">
-                                <span class="bg-unad-green/15 w-10 h-10 rounded-full flex items-center justify-center shrink-0">
-                                    <span class="iconify text-unad-green" data-icon="lucide:tractor" data-width="20"></span>
-                                </span>
-                                <div>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-unad-green">PANACA</p>
-                                    <h3 class="font-display font-bold text-[13.5px] text-unad-navy dark:text-white leading-tight">Del Aula al Campo</h3>
-                                </div>
-                            </div>
-                            <p class="text-[11.5px] text-gray-700 dark:text-gray-300 leading-snug">Formación vivencial en producción pecuaria y transferencia tecnológica.</p>
+            <!-- MICROCERTIFICACIONES (rediseño 05-dic-2026 · contenido sin cambios) · css/c4-micro.css + js/c4-micro.js -->
+            <div class="flex-1 min-h-0 overflow-y-auto custom-scroll gsap-reveal w-full pr-1 flex flex-col">
+                <div class="mc4 my-auto" data-mc4>
+                    <aside class="mc4-side">
+                        <div class="mc4-hero">
+                            <b class="mc4-hero__n">6</b>
+                            <p>El programa articula <strong>6 microcertificaciones estratégicas</strong> con aliados nacionales de alto reconocimiento, fortaleciendo la empleabilidad y el continuum formativo del egresado.</p>
                         </div>
-
-                        <!-- 2. ICA · Bienestar Animal -->
-                        <div class="bg-gradient-to-br from-unad-teal/10 to-white/70 dark:from-unad-teal/20 dark:to-black/40 p-4 rounded-2xl border-l-4 border-unad-teal shadow-sm hover-card flex flex-col">
-                            <div class="flex items-center gap-2 mb-2.5">
-                                <span class="bg-unad-teal/15 w-10 h-10 rounded-full flex items-center justify-center shrink-0">
-                                    <span class="iconify text-unad-teal" data-icon="lucide:heart" data-width="20"></span>
-                                </span>
-                                <div>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-unad-teal">ICA</p>
-                                    <h3 class="font-display font-bold text-[13.5px] text-unad-navy dark:text-white leading-tight">Bienestar Animal Aplicado</h3>
-                                </div>
-                            </div>
-                            <p class="text-[11.5px] text-gray-700 dark:text-gray-300 leading-snug">Certificación oficial en normatividad y buenas prácticas de bienestar animal.</p>
+                        <div class="mc4-als">
+                            <p class="mc4-k"><span class="iconify" data-icon="lucide:handshake" data-width="14"></span> Aliados nacionales</p>
+                            <button type="button" class="mc4-al" data-mc4-a="panaca" style="--c:#035B3B"><span class="mc4-al__i"><span class="iconify" data-icon="lucide:tractor" data-width="16"></span></span><b>PANACA</b><em>1</em></button><button type="button" class="mc4-al" data-mc4-a="ica" style="--c:#00445B"><span class="mc4-al__i"><span class="iconify" data-icon="lucide:shield-check" data-width="16"></span></span><b>ICA</b><em>2</em></button><button type="button" class="mc4-al" data-mc4-a="invima" style="--c:#D26714"><span class="mc4-al__i"><span class="iconify" data-icon="lucide:globe-2" data-width="16"></span></span><b>INVIMA</b><em>2</em></button><button type="button" class="mc4-al" data-mc4-a="vepa" style="--c:#01333F"><span class="mc4-al__i"><span class="iconify" data-icon="lucide:graduation-cap" data-width="16"></span></span><b>VEPA Colombia</b><em>1</em></button>
                         </div>
-
-                        <!-- 3. ICA · Diagnóstico Clínico -->
-                        <div class="bg-gradient-to-br from-unad-teal/10 to-white/70 dark:from-unad-teal/20 dark:to-black/40 p-4 rounded-2xl border-l-4 border-unad-teal shadow-sm hover-card flex flex-col">
-                            <div class="flex items-center gap-2 mb-2.5">
-                                <span class="bg-unad-teal/15 w-10 h-10 rounded-full flex items-center justify-center shrink-0">
-                                    <span class="iconify text-unad-teal" data-icon="lucide:stethoscope" data-width="20"></span>
-                                </span>
-                                <div>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-unad-teal">ICA</p>
-                                    <h3 class="font-display font-bold text-[13.5px] text-unad-navy dark:text-white leading-tight">Diagnóstico Clínico Veterinario</h3>
-                                </div>
-                            </div>
-                            <p class="text-[11.5px] text-gray-700 dark:text-gray-300 leading-snug">Actualización en métodos diagnósticos y normatividad sanitaria oficial.</p>
-                        </div>
-
-                        <!-- 4. INVIMA · One Health -->
-                        <div class="bg-gradient-to-br from-unad-orange/10 to-white/70 dark:from-unad-orange/20 dark:to-black/40 p-4 rounded-2xl border-l-4 border-unad-orange shadow-sm hover-card flex flex-col">
-                            <div class="flex items-center gap-2 mb-2.5">
-                                <span class="bg-unad-orange/15 w-10 h-10 rounded-full flex items-center justify-center shrink-0">
-                                    <span class="iconify text-unad-orange" data-icon="lucide:globe-2" data-width="20"></span>
-                                </span>
-                                <div>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-unad-orange">INVIMA</p>
-                                    <h3 class="font-display font-bold text-[13.5px] text-unad-navy dark:text-white leading-tight">One Health y Zoonosis</h3>
-                                </div>
-                            </div>
-                            <p class="text-[11.5px] text-gray-700 dark:text-gray-300 leading-snug">Enfoque integrador en salud pública veterinaria y control de zoonosis.</p>
-                        </div>
-
-                        <!-- 5. INVIMA · Epidemiología -->
-                        <div class="bg-gradient-to-br from-unad-orange/10 to-white/70 dark:from-unad-orange/20 dark:to-black/40 p-4 rounded-2xl border-l-4 border-unad-orange shadow-sm hover-card flex flex-col">
-                            <div class="flex items-center gap-2 mb-2.5">
-                                <span class="bg-unad-orange/15 w-10 h-10 rounded-full flex items-center justify-center shrink-0">
-                                    <span class="iconify text-unad-orange" data-icon="lucide:activity" data-width="20"></span>
-                                </span>
-                                <div>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-unad-orange">INVIMA</p>
-                                    <h3 class="font-display font-bold text-[13.5px] text-unad-navy dark:text-white leading-tight">Epidemiología Veterinaria Aplicada</h3>
-                                </div>
-                            </div>
-                            <p class="text-[11.5px] text-gray-700 dark:text-gray-300 leading-snug">Análisis de riesgos sanitarios y vigilancia epidemiológica en contexto real.</p>
-                        </div>
-
-                        <!-- 6. VEPA Colombia -->
-                        <div class="bg-gradient-to-br from-unad-navy/10 to-white/70 dark:from-unad-navy/20 dark:to-black/40 p-4 rounded-2xl border-l-4 border-unad-navy dark:border-gray-400 shadow-sm hover-card flex flex-col">
-                            <div class="flex items-center gap-2 mb-2.5">
-                                <span class="bg-unad-navy/15 dark:bg-white/10 w-10 h-10 rounded-full flex items-center justify-center shrink-0">
-                                    <span class="iconify text-unad-navy dark:text-white" data-icon="lucide:graduation-cap" data-width="20"></span>
-                                </span>
-                                <div>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-unad-navy dark:text-white">VEPA Colombia</p>
-                                    <h3 class="font-display font-bold text-[13.5px] text-unad-navy dark:text-white leading-tight">Diplomados clínicos avanzados</h3>
-                                </div>
-                            </div>
-                            <ul class="text-[11.5px] text-gray-700 dark:text-gray-300 leading-snug space-y-0.5">
-                                <li class="flex items-start gap-1.5"><span class="w-1 h-1 rounded-full bg-unad-navy dark:bg-white shrink-0 mt-[5px]"></span><span>Endocrinología canina/felina</span></li>
-                                <li class="flex items-start gap-1.5"><span class="w-1 h-1 rounded-full bg-unad-navy dark:bg-white shrink-0 mt-[5px]"></span><span>Urgencias veterinarias</span></li>
-                                <li class="flex items-start gap-1.5"><span class="w-1 h-1 rounded-full bg-unad-navy dark:bg-white shrink-0 mt-[5px]"></span><span>Medicina forense</span></li>
-                            </ul>
-                        </div>
-
-                    </div>
-
+                    </aside>
+                    <div class="mc4-grid"><article class="mc4-c" data-mc4-a="panaca" style="--c:#035B3B;--d:0.00s"><div class="mc4-c__top"><span class="mc4-c__al">PANACA</span><span class="mc4-c__n">01</span></div><div class="mc4-c__body"><span class="mc4-c__i"><span class="iconify" data-icon="lucide:tractor" data-width="22"></span></span><h3 class="mc4-c__h">Del Aula al Campo</h3><p>Formación vivencial en producción pecuaria y transferencia tecnológica.</p></div></article><article class="mc4-c" data-mc4-a="ica" style="--c:#00445B;--d:0.07s"><div class="mc4-c__top"><span class="mc4-c__al">ICA</span><span class="mc4-c__n">02</span></div><div class="mc4-c__body"><span class="mc4-c__i"><span class="iconify" data-icon="lucide:heart" data-width="22"></span></span><h3 class="mc4-c__h">Bienestar Animal Aplicado</h3><p>Certificación oficial en normatividad y buenas prácticas de bienestar animal.</p></div></article><article class="mc4-c" data-mc4-a="ica" style="--c:#00445B;--d:0.14s"><div class="mc4-c__top"><span class="mc4-c__al">ICA</span><span class="mc4-c__n">03</span></div><div class="mc4-c__body"><span class="mc4-c__i"><span class="iconify" data-icon="lucide:stethoscope" data-width="22"></span></span><h3 class="mc4-c__h">Diagnóstico Clínico Veterinario</h3><p>Actualización en métodos diagnósticos y normatividad sanitaria oficial.</p></div></article><article class="mc4-c" data-mc4-a="invima" style="--c:#D26714;--d:0.21s"><div class="mc4-c__top"><span class="mc4-c__al">INVIMA</span><span class="mc4-c__n">04</span></div><div class="mc4-c__body"><span class="mc4-c__i"><span class="iconify" data-icon="lucide:globe-2" data-width="22"></span></span><h3 class="mc4-c__h">One Health y Zoonosis</h3><p>Enfoque integrador en salud pública veterinaria y control de zoonosis.</p></div></article><article class="mc4-c" data-mc4-a="invima" style="--c:#D26714;--d:0.28s"><div class="mc4-c__top"><span class="mc4-c__al">INVIMA</span><span class="mc4-c__n">05</span></div><div class="mc4-c__body"><span class="mc4-c__i"><span class="iconify" data-icon="lucide:activity" data-width="22"></span></span><h3 class="mc4-c__h">Epidemiología Veterinaria Aplicada</h3><p>Análisis de riesgos sanitarios y vigilancia epidemiológica en contexto real.</p></div></article><article class="mc4-c" data-mc4-a="vepa" style="--c:#01333F;--d:0.35s"><div class="mc4-c__top"><span class="mc4-c__al">VEPA Colombia</span><span class="mc4-c__n">06</span></div><div class="mc4-c__body"><span class="mc4-c__i"><span class="iconify" data-icon="lucide:graduation-cap" data-width="22"></span></span><h3 class="mc4-c__h">Diplomados clínicos avanzados</h3><ul><li>Endocrinología canina/felina</li><li>Urgencias veterinarias</li><li>Medicina forense</li></ul></div></article></div>
                 </div>
             </div>
 
@@ -1781,6 +1701,6 @@
 <script src="js/c4-plano.js?v=1" defer></script>
 <script src="js/c4-cp.js?v=2" defer></script>
 <script src="js/c6-colombia.js?v=1" defer></script>
-<script src="js/c4-finca.js?v=1" defer></script>
+<script src="js/c4-finca.js?v=1" defer></script><script src="js/c4-micro.js?v=1" defer></script>
 </body>
 </html>
