@@ -1,0 +1,31 @@
+/* ══════════════════════════════════════════════════════════════
+   C7 · Vinculación, requisitos y perfiles (sin tabla) · css/c7-perfil.css
+   Tres tarjetas en fila + plan de vinculación a lo ancho.
+   ══════════════════════════════════════════════════════════════ */
+.v7-mod2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: stretch; max-width: 78rem; margin: 0 auto; }
+.v7-mod2 > .v7-box { height: 100%; }
+.v7-mod2 .v7-plan--wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.2rem; align-items: center; }
+.v7-plan--wide .v7-plan__txt { position: relative; z-index: 1; }
+.v7-plan--wide .v7-stack { position: relative; z-index: 1; display: flex !important; flex-direction: row !important; height: clamp(2.2rem, 5vh, 3rem); margin: 0; border-radius: 999px; overflow: hidden; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1rem; color: #fff; }
+.v7-plan--wide .v7-stack span { display: grid; place-items: center; }
+
+/* perfil: MV o MVZ */
+.v7-perfil { border-top: 4px solid #00445B; }
+.v7-perfil__ops { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: .5rem; margin: .6rem 0 .7rem; }
+.v7-perfil__op { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .25rem;
+    padding: .8rem .5rem; border-radius: 14px; background: #E6F0F2; border: 1px solid rgba(0,68,91,.18); }
+.v7-perfil__op--z { background: #E2EFE8; border-color: rgba(3,91,59,.2); }
+.v7-perfil__op b { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(1.4rem, 1rem + 1vw, 2rem); line-height: 1; color: #00445B; }
+.v7-perfil__op--z b { color: #035B3B; }
+.v7-perfil__op span { font-size: clamp(.78rem, .62rem + .3vw, .92rem); font-weight: 700; line-height: 1.25; color: #01333F; }
+.v7-perfil__o { align-self: center; font-family: 'Montserrat', sans-serif; font-weight: 800; font-style: italic; color: #D26714; font-size: 1.1rem; }
+.v7-perfil__t { margin: 0 !important; }
+.dark .v7-perfil__op { background: rgba(0,68,91,.35); border-color: rgba(255,255,255,.14); }
+.dark .v7-perfil__op--z { background: rgba(3,91,59,.35); }
+.dark .v7-perfil__op b, .dark .v7-perfil__op span { color: #fff; }
+
+@media (max-width: 1100px) {
+    .v7-mod2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .v7-mod2 .v7-plan--wide { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) { .v7-mod2 { grid-template-columns: 1fr; } }

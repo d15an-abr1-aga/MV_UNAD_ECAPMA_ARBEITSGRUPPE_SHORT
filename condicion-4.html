@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/c4-cp.css?v=2" />
 
 <script>
   (function () {
@@ -841,72 +842,103 @@
         </div>
     </section>
 
-
     <!-- ══════════════════════════════════════════════
-         14 · RUTA DEL COMPONENTE PRÁCTICO
+         COMPONENTE PRÁCTICO v2 (05-dic-2026): horas por nivel (C4) + cursos metodológicos y prácticos (antes en C1); rotaciones 70/30
+         Requiere en condicion-4.html: css/c4-cp.css?v=2 y js/c4-cp.js?v=2
     ══════════════════════════════════════════════ -->
-    <!-- Diapositiva "Saber Actuar" (imagen entregada en ajustes 26-nov-2026) -->
-   <!-- ===== SLIDE: Saber Actuar ===== -->
-<section class="slide" data-title="Saber Actuar">
+    <section class="slide" data-title="Componente práctico">
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-green" data-icon="lucide:trending-up" data-width="32"></span>
-                    Tránsito hacia el «Saber Actuar» en complejidad
+                    <span class="iconify text-unad-teal" data-icon="lucide:clock" data-width="32"></span>
+                    Componente práctico
                 </h2>
-                
+                <span class="cp4-pill">Híbrido presencial-virtual</span>
             </div>
-            <div class="flex-1 min-h-0 overflow-y-auto custom-scroll gsap-reveal pr-2 flex flex-col">
-                <div class="my-auto w-full">
-                <div class="ig ig-saber" data-ig="saber" data-ig-default="b">
-                    <div class="ig-head">
-                        <p class="ig-head__sub">Progresión y prácticas presenciales · de los fundamentos conceptuales a la aplicación contextualizada</p>
-                        <span class="ig-hint">Seleccione un nivel</span>
+            <div class="min-h-0 overflow-y-auto custom-scroll gsap-reveal pr-1 flex flex-col" style="flex:1 1 auto">
+                <div class="cp4 my-auto" data-cp4>
+
+                    <!-- Horas de trabajo directo por nivel -->
+                    <div class="cp4-card cp4-horas">
+                        <p class="cp4-h cp4-h--sub"><span class="cp4-h__i"><span class="iconify" data-icon="lucide:timer" data-width="16"></span></span>Cursos prácticos (P) en los 10 periodos: 26 cursos regulares y 3 Rotaciones Clínicas (6 cursos de rotación)</p>
+                        <div class="cp4-kpis cp4-kpis--4">
+                            <button type="button" class="cp4-kpi" style="--c:#2C7A8A" data-cp4-k="b"><b>432 h</b><span><strong>Nivel básico</strong>I–III · 7 cursos</span></button>
+                            <button type="button" class="cp4-kpi" style="--c:#00445B" data-cp4-k="i"><b>600 h</b><span><strong>Nivel intermedio</strong>IV–VI · 10 cursos</span></button>
+                            <button type="button" class="cp4-kpi" style="--c:#035B3B" data-cp4-k="a"><b>552 h</b><span><strong>Nivel avanzado</strong>VII–X · 9 cursos</span></button>
+                            <button type="button" class="cp4-kpi" style="--c:#D26714" data-cp4-k="r"><b>924 h · 37 %</b><span><strong>Rotaciones clínicas</strong>VIII–X · 6 cursos de inmersión profesional</span></button>
+                        </div>
+                        <div class="cp4-bar" aria-label="2.508 horas de trabajo directo">
+                            <span style="--w:17.2%;--c:#2C7A8A" data-cp4-k="b"></span><span style="--w:23.9%;--c:#00445B" data-cp4-k="i"></span><span style="--w:22%;--c:#035B3B" data-cp4-k="a"></span><span style="--w:36.9%;--c:#D26714" data-cp4-k="r"></span>
+                        </div>
+                        <div class="cp4-bar__leg"><span>0 h</span><b>Total: 2.508 h de trabajo directo</b><span>2.508 h</span></div>
                     </div>
-                    <div class="ig-saber__stage">
-                        <div>
-                            <div class="ig-stairs">
-                                <svg class="ig-stairs__arrow" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
-                                    <path d="M110 165 C 200 125, 360 85, 520 66"/>
-                                    <polygon points="518,50 556,62 522,82"/>
-                                </svg>
-                                <span class="ig-stairs__goal">Aplicación contextualizada<br> (Saber actuar)</span>
-                                <span class="ig-stairs__base">Fundamentos<br>conceptuales</span>
-                                <button class="ig-step ig-step--1" data-ig-key="b">
-                                    <span class="ig-step__name">Nivel básico</span>
-                                    <span class="ig-step__meta">Periodos I–III · 53 créditos</span>
-                                    <span class="ig-step__bloom">Recordar, comprender, aplicar</span>
-                                </button>
-                                <button class="ig-step ig-step--2" data-ig-key="i">
-                                    <span class="ig-step__name">Nivel intermedio</span>
-                                    <span class="ig-step__meta">Periodos IV–VI · 55 créditos</span>
-                                    <span class="ig-step__bloom">Aplicar, analizar</span>
-                                </button>
-                                <button class="ig-step ig-step--3" data-ig-key="a">
-                                    <span class="ig-step__name">Nivel avanzado</span>
-                                    <span class="ig-step__meta">Periodos VII–X · 66 créditos</span>
-                                    <span class="ig-step__bloom">Analizar, evaluar, crear · Saber actuar</span>
-                                </button>
+
+                    <div class="cp4-grid">
+                        <div class="cp4-col">
+                        <!-- Tipología de cursos -->
+                            <div class="cp4-card">
+                                <div class="cp4-kpis cp4-kpis--3">
+                                    <div class="cp4-kpi" style="--c:#00445B"><b data-cp4-count="29">29</b><span><strong>Prácticos (P)</strong>incluye las 3 Rotaciones Clínicas</span></div>
+                                    <div class="cp4-kpi" style="--c:#D26714"><b data-cp4-count="23">23</b><span><strong>Metodológicos (M)</strong>teoría y práctica articuladas</span></div>
+                                    <div class="cp4-kpi" style="--c:#035B3B"><b data-cp4-count="11">11</b><span><strong>Teóricos (T)</strong>fundamentación disciplinar</span></div>
+                                </div>
+                                <div class="cp4-bar cp4-bar--thin" aria-hidden="true"><span style="--w:46%;--c:#00445B"></span><span style="--w:36.5%;--c:#D26714"></span><span style="--w:17.5%;--c:#035B3B"></span></div>
+                                <p class="cp4-k">Desarrollados mediante:</p>
+                                <div class="cp4-vias">
+                                    <span><span class="iconify" data-icon="lucide:flask-conical" data-width="14"></span>Laboratorios</span>
+                                    <span><span class="iconify" data-icon="lucide:monitor-play" data-width="14"></span>Simuladores</span>
+                                    <span><span class="iconify" data-icon="lucide:stethoscope" data-width="14"></span>Prácticas clínicas</span>
+                                    <span><span class="iconify" data-icon="lucide:tractor" data-width="14"></span>Centros de producción</span>
+                                    <span><span class="iconify" data-icon="lucide:refresh-cw" data-width="14"></span>Rotaciones</span>
+                                    <span><span class="iconify" data-icon="lucide:hand-heart" data-width="14"></span>Docencia-servicio</span>
+                                </div>
                             </div>
-                            <div class="ig-credits" aria-label="Distribución de créditos por nivel">
-                                <div class="ig-credits__bar"><span style="width:30.5%"></span><span style="width:31.6%"></span><span style="width:37.9%"></span></div>
-                                <div class="ig-credits__legend"><span>53 créditos</span><span>55 créditos</span><span>66 créditos · total 174</span></div>
+
+                            <!-- Cursos prácticos (P) -->
+                            <div class="cp4-card cp4-tcard">
+                                <h3 class="cp4-h"><span class="cp4-h__i"><span class="iconify" data-icon="lucide:clock" data-width="16"></span></span>Cursos prácticos (P)</h3>
+                                <table class="cp4-tbl">
+                                    <thead><tr><th>Créditos</th><th>Horas del curso</th><th>Horas por práctica</th><th>Directo y presencial (50 %)</th><th>Independiente (50 %)</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><b>2</b></td><td>96 h</td><td>9,6 h</td><td>4,8 h</td><td>4,8 h</td></tr>
+                                        <tr><td><b>3</b></td><td>144 h</td><td>14,4 h</td><td>7,2 h</td><td>7,2 h</td></tr>
+                                        <tr><td><b>4</b></td><td>192 h</td><td>19,2 h</td><td>9,6 h</td><td>9,6 h</td></tr>
+                                    </tbody>
+                                </table>
+                                <p class="cp4-p"><strong>50 % / 50 %:</strong> en los cursos de naturaleza práctica, las horas de trabajo académico se distribuyen en <strong>50 % de trabajo directo y presencial</strong> y <strong>50 % de trabajo independiente</strong>, según los créditos de cada curso.</p>
+                                <p class="cp4-src">Fuente: Condición 3, Tabla 3.22. Distribución de horas por curso y por práctica (2026).</p>
                             </div>
                         </div>
-                        <div class="ig-detail" data-ig-detail aria-live="polite"></div>
+
+                        <!-- Rotaciones clínicas -->
+                        <div class="cp4-card cp4-rot" data-cp4-cycle="2200">
+                            <h3 class="cp4-h"><span class="cp4-h__i cp4-h__i--o"><span class="iconify" data-icon="lucide:refresh-cw" data-width="16"></span></span>Rotaciones clínicas · 70 % presencial</h3>
+                            <p class="cp4-note"><strong>Nota:</strong> El estudiante deberá realizar las rotaciones formativas en las seis áreas clínicas y de profundización establecidas por el programa, de acuerdo con la organización curricular y los escenarios de práctica definidos para tal fin.</p>
+                            <div class="cp4-rots">
+                                <button type="button" class="cp4-r"><span class="cp4-r__i"><span class="iconify" data-icon="lucide:paw-print" data-width="18"></span></span><span>Rotación Clínica de pequeños animales</span><em>P</em></button>
+                                <button type="button" class="cp4-r"><span class="cp4-r__i"><span class="iconify" data-icon="lucide:tractor" data-width="18"></span></span><span>Rotación sistemas de producción animal</span><em>P</em></button>
+                                <button type="button" class="cp4-r"><span class="cp4-r__i"><span class="iconify" data-icon="lucide:shield-check" data-width="18"></span></span><span>Rotación One health y vigilancia sanitaria</span><em>P</em></button>
+                                <button type="button" class="cp4-r"><span class="cp4-r__i"><span class="iconify" data-icon="lucide:activity" data-width="18"></span></span><span>Rotación Clínica en Medicina y cirugía equina</span><em>P</em></button>
+                                <button type="button" class="cp4-r"><span class="cp4-r__i"><span class="iconify" data-icon="lucide:dna" data-width="18"></span></span><span>Rotación Reproducción y biotecnología veterinaria</span><em>P</em></button>
+                                <button type="button" class="cp4-r"><span class="cp4-r__i"><span class="iconify" data-icon="lucide:target" data-width="18"></span></span><span>Rotación de profundización</span><em>P</em></button>
+                            </div>
+                            <div class="cp4-split" aria-hidden="true">
+                                <span style="--w:70%;--c:#035B3B"><b>70 %</b> presencial</span><span style="--w:30%;--c:#9AA9AE"><b>30 %</b> independiente</span>
+                            </div>
+                            <p class="cp4-p">Por la naturaleza de estas experiencias, las rotaciones tendrán una exigencia de <strong>presencialidad del 70 %</strong> en la clínica o escenario de práctica que el programa disponga, mientras que el <strong>30 %</strong> restante corresponderá al trabajo independiente.</p>
+                        </div>
                     </div>
-                    <p class="ig-note"><em>Nota.</em> Basado en la matriz de consistencia curricular del programa (2026). Niveles según la taxonomía de Bloom.</p>
-                </div>
+
                 </div>
             </div>
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
                     <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
-                    <p class="text-xs text-gray-700 dark:text-gray-300">Progresión de las prácticas por niveles de complejidad.</p>
+                    <p class="text-xs text-gray-700 dark:text-gray-300">Suficiencia del tiempo de práctica directa y presencial; número y naturaleza de los cursos metodológicos y prácticos, y coherencia del modelo híbrido.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
                     <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
-                    <p class="text-xs text-gray-700 dark:text-gray-300">Niveles básico (I–III, 53 créditos), intermedio (IV–VI, 55) y avanzado (VII–X, 66), según la matriz de consistencia curricular (2026).</p>
+                    <p class="text-xs text-gray-700 dark:text-gray-300">Malla curricular (63 cursos: 29 P, 23 M, 11 T); Condición 4, Tabla 4.12; Condición 3, Tablas 3.22 y 3.23 (2026).</p>
                 </div>
             </div>
         </div>
@@ -1075,89 +1107,6 @@
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
                     <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Planos arquitectónicos y presupuesto estimado de las clínicas veterinarias.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ══════════════════════════════════════════════
-         16 · PROTOCOLOS Y ESTÁNDARES
-    ══════════════════════════════════════════════ -->
-    <!-- Diapositiva "Componente práctico 2.508 h" (imagen entregada en ajustes 26-nov-2026) -->
-    <!-- ══════════════════════════════════════════════
-         COMPONENTE PRÁCTICO: 2.508 H (infografía en código · ajustes 26-nov-2026)
-    ══════════════════════════════════════════════ -->
-    <section class="slide" data-title="Componente práctico 2.508 h">
-        <div class="glass-panel">
-            <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
-                <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal" data-icon="lucide:clock" data-width="32"></span>
-                    Componente práctico: 2.508 h de trabajo directo
-                </h2>
-                
-            </div>
-            <div class="flex-1 min-h-0 overflow-y-auto custom-scroll gsap-reveal pr-2 flex flex-col">
-                <div class="my-auto w-full">
-                <div class="ig ig-practico" data-ig="practico" data-ig-default="r">
-                    <div class="ig-head">
-                        <p class="ig-head__sub">Cursos prácticos (P) en los 10 periodos: 26 cursos regulares y 3 Rotaciones Clínicas (6 cursos de rotación)</p>
-                        <span class="ig-pill">Híbrido presencial-virtual</span>
-                    </div>
-                    <div class="ig-kpis">
-                        <button class="ig-kpi ig-kpi--b" data-ig-key="b"><div class="ig-kpi__v">432 h</div><div class="ig-kpi__l">Nivel básico</div><div class="ig-kpi__s">I–III · 7 cursos</div></button>
-                        <button class="ig-kpi ig-kpi--i" data-ig-key="i"><div class="ig-kpi__v">600 h</div><div class="ig-kpi__l">Nivel intermedio</div><div class="ig-kpi__s">IV–VI · 10 cursos</div></button>
-                        <button class="ig-kpi ig-kpi--a" data-ig-key="a"><div class="ig-kpi__v">552 h</div><div class="ig-kpi__l">Nivel avanzado</div><div class="ig-kpi__s">VII–X · 9 cursos</div></button>
-                        <button class="ig-kpi ig-kpi--r" data-ig-key="r"><div class="ig-kpi__v">924 h · 37 %</div><div class="ig-kpi__l">Rotaciones clínicas</div><div class="ig-kpi__s">VIII–X · 6 cursos de inmersión profesional</div></button>
-                    </div>
-                    <div class="ig-total" aria-label="2.508 horas de trabajo directo">
-                        <div class="ig-total__bar"><span style="width:17.2%" data-ig-key="b"></span><span style="width:23.9%" data-ig-key="i"></span><span style="width:22%" data-ig-key="a"></span><span style="width:36.9%" data-ig-key="r"></span></div>
-                        <div class="ig-total__legend"><span>0 h</span><span><b>Total: 2.508 h de trabajo directo</b></span><span>2.508 h</span></div>
-                    </div>
-                    <div class="ig-pract">
-                        <div class="ig-card ig-card--light">
-                            <p class="ig-card__t">Cursos prácticos regulares</p>
-                            <p class="ig-card__s">26 cursos · 1.584 h directas</p>
-                            <div class="ig-fact"><span class="ig-fact__v">➔</span><span class="ig-fact__t">prácticas formativas por curso, in situ: laboratorio, consultorio, quirófano, unidad productiva o campo</span></div>
-                            <div class="ig-fact"><span class="ig-fact__v">50 / 50</span><span class="ig-fact__t">trabajo directo presencial y trabajo independiente</span></div>
-                            <table class="ig-hours" aria-label="Horas por curso según créditos (Tabla 3.22)">
-                                <thead><tr><th>Créditos</th><th>Directas</th><th>Por práctica</th><th>Independientes</th></tr></thead>
-                                <tbody>
-                                    <tr data-ig-key="c2"><td>2</td><td>48 h</td><td>4,8 h</td><td>48 h</td></tr>
-                                    <tr data-ig-key="c3"><td>3</td><td>72 h</td><td>7,2 h</td><td>72 h</td></tr>
-                                    <tr data-ig-key="c4"><td>4</td><td>96 h</td><td>9,6 h</td><td>96 h</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="ig-card ig-card--dark">
-                            <p class="ig-card__t">Rotaciones clínicas: inmersión profesional</p>
-                            <p class="ig-card__s">Rotación Clínica I (VIII) · II (IX) · III (X) · en cada una se inscriben 2 cursos, a elección del estudiante, hasta completar los 6</p>
-                            <div class="ig-rot-areas">
-<button class="ig-rot-area" data-ig-key="r"><b>Curso 1</b>Clínica de pequeños animales</button>
-<button class="ig-rot-area" data-ig-key="r"><b>Curso 2</b>Medicina y cirugía equina</button>
-<button class="ig-rot-area" data-ig-key="r"><b>Curso 3</b>Sistemas de producción animal</button>
-<button class="ig-rot-area" data-ig-key="r"><b>Curso 4</b>Reproducción y biotecnología</button>
-<button class="ig-rot-area" data-ig-key="r"><b>Curso 5</b>One Health y vigilancia sanitaria</button>
-<button class="ig-rot-area" data-ig-key="r"><b>Curso 6</b>Profundización</button>
-                            </div>
-                            <p>Cada rotación: 2 cursos × 154 h = <span class="ig-hl">308 h</span> de trabajo directo (8 créditos), en escenarios externos con convenio.</p>
-                            <div class="ig-split" aria-hidden="true"><span></span><span></span></div>
-                            <p><b>80 %</b> presencial en el escenario de práctica · <b>20 %</b> trabajo independiente (casos clínicos, historias clínicas, bitácoras).</p>
-                            <p style="margin-top:.35rem;opacity:.85">Requisito de ingreso: haber cursado al menos el <b>80 %</b> de los créditos del programa.</p>
-                        </div>
-                    </div>
-                    <div class="ig-detail mt-3" data-ig-detail aria-live="polite"></div>
-                    <p class="ig-note">Fuente: Condición 4, Tabla 4.12 · Condición 3, Tablas 3.22 y 3.23 (2026).</p>
-                </div>
-                </div>
-            </div>
-            <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
-                <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
-                    <p class="text-xs text-gray-700 dark:text-gray-300">Suficiencia del tiempo de práctica directa y presencial.</p>
-                </div>
-                <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
-                    <p class="text-xs text-gray-700 dark:text-gray-300">Condición 4, Tabla 4.12; Condición 3, Tablas 3.22 y 3.23 (2026).</p>
                 </div>
             </div>
         </div>
@@ -1849,5 +1798,6 @@
 </script>
 <script src="js/c4-infografias.js?v=1" defer></script>
 <script src="js/c4-plano.js?v=1" defer></script>
+<script src="js/c4-cp.js?v=2" defer></script>
 </body>
 </html>

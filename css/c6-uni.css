@@ -1,0 +1,51 @@
+/* ══════════════════════════════════════════════════════════════
+   C6 · Internacionalización — universidades internacionales con
+   las que se puede articular el programa (css/c6-uni.css · js/c6-uni.js)
+   Va bajo la órbita de UNAD Global; la lista de tarjetas sigue a la derecha.
+   ══════════════════════════════════════════════════════════════ */
+.v6-int--uni { grid-template-rows: auto auto; align-items: start; }
+.v6-int--uni .v6-orb { grid-column: 1; grid-row: 1; width: min(100%, 19rem); align-self: end; }
+.v6-int--uni .v6-int__list { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+
+.v6-uni { grid-column: 1; grid-row: 2; margin-top: .9rem; padding: .6rem .6rem .55rem; border-radius: 18px;
+    background: rgba(255,255,255,.94); border: 1px solid rgba(1,51,63,.12); box-shadow: 0 16px 30px -26px rgba(1,51,63,.7); }
+.dark .v6-uni { background: rgba(1,32,40,.94); border-color: rgba(255,255,255,.14); }
+.v6 .v6-uni__t { margin: 0 0 .45rem !important; display: flex; align-items: center; justify-content: center; gap: .35rem;
+    text-align: center; font-size: .66rem !important; line-height: 1.3 !important; }
+.v6-uni__g { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .35rem; }
+.v6-uni__c { --c: #00445B; display: flex; flex-direction: column; align-items: center; gap: .2rem;
+    padding: .4rem .2rem .35rem; border-radius: 12px; background: #fff; border: 1px solid rgba(1,51,63,.10);
+    border-bottom: 3px solid var(--c); cursor: pointer; transition: transform .25s ease, box-shadow .25s ease; }
+.v6-uni__c:hover, .v6-uni__c.is-on { transform: translateY(-3px); box-shadow: 0 12px 20px -12px rgba(1,51,63,.55), 0 0 0 2px var(--c); }
+.dark .v6-uni__c { background: #f7f6f1; }        /* los escudos necesitan fondo claro */
+.glass-panel .v6-uni__c img { display: block; height: clamp(2.2rem, 5.6vh, 3.2rem) !important; width: auto !important;
+    max-width: 92% !important; max-height: none !important; object-fit: contain !important; margin: 0 auto !important; }
+.v6-uni__s { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: .66rem; line-height: 1.1; color: #01333F; text-align: center; }
+.v6-uni__p { padding: .05rem .4rem; border-radius: 999px; background: color-mix(in srgb, var(--c) 13%, #fff);
+    color: var(--c); font-size: .56rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+.v6-uni__c--mx { --c: #035B3B; } .v6-uni__c--hn { --c: #00445B; } .v6-uni__c--ve { --c: #D26714; }
+.v6 .v6-uni__cap { margin: .45rem 0 0 !important; min-height: 1.3em; text-align: center; font-weight: 700;
+    font-size: clamp(.74rem, .6rem + .25vw, .86rem) !important; line-height: 1.3 !important; color: #01333F; }
+.dark .v6 .v6-uni__cap, .dark .v6-uni__cap { color: #fff; }
+.v5-on .v6-uni__c { animation: v6UniIn .5s ease both; }
+.v5-on .v6-uni__c:nth-child(2) { animation-delay: .07s; } .v5-on .v6-uni__c:nth-child(3) { animation-delay: .14s; }
+.v5-on .v6-uni__c:nth-child(4) { animation-delay: .21s; } .v5-on .v6-uni__c:nth-child(5) { animation-delay: .28s; }
+@keyframes v6UniIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 1200px) {
+    .v6-int--uni { grid-template-columns: 1fr; }
+    .v6-int--uni .v6-orb, .v6-int--uni .v6-int__list, .v6-uni { grid-column: 1; grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .v6-uni__c { animation: none !important; transition: none; } }
+
+/* pestañas: Universidades | Gremios y consejo */
+.v6-uni__tabs { display: flex; justify-content: center; gap: .35rem; margin-bottom: .4rem; }
+.v6-uni__tab { display: inline-flex; align-items: center; gap: .3rem; padding: .22rem .7rem; border-radius: 999px;
+    font-size: .7rem; font-weight: 800; color: #01333F; background: #EDF3F4; border: 1px solid rgba(1,51,63,.14); cursor: pointer; transition: background .2s, color .2s; }
+.v6-uni__tab b { display: inline-grid; place-items: center; min-width: 1.2rem; height: 1.2rem; border-radius: 999px; background: rgba(1,51,63,.12); font-size: .62rem; }
+.v6-uni__tab.is-on { background: #00445B; color: #fff; border-color: #00445B; }
+.v6-uni__tab.is-on b { background: #D26714; color: #fff; }
+.dark .v6-uni__tab { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.16); }
+.dark .v6-uni__tab.is-on { background: #D26714; border-color: #D26714; }
+.v6-uni__c[hidden] { display: none !important; }
+.v6-uni.is-g .v6-uni__g { grid-template-columns: repeat(3, minmax(0, 8.5rem)); justify-content: center; }
+.v6-uni__c--co { --c: #D26714; }

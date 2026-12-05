@@ -1,0 +1,66 @@
+/* ══════════════════════════════════════════════════════════════
+   C2 · Oportunidades laborales (sin viabilidad) + Viabilidad financiera
+   Ilustración 3 (ingresos/egresos) y Tabla 1 (supuestos) en código.
+   css/c2-viab.css · js/c2-viab.js
+   ══════════════════════════════════════════════════════════════ */
+/* slide de oportunidades: dos tarjetas + foto */
+.v2-viab--2 { grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(14rem, .9fr) !important; max-width: 76rem; margin: 0 auto; }
+
+/* slide de viabilidad */
+.v2f { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(16rem, 1fr); gap: 1rem; align-items: stretch; }
+.v2f-chart { margin: 0; padding: .65rem .9rem .45rem; border-radius: 22px; background: var(--card, #fff); border: 1px solid var(--line, rgba(1,51,63,.12));
+    box-shadow: 0 16px 34px -26px rgba(1,51,63,.7); display: flex; flex-direction: column; gap: .4rem; }
+.v2f-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+.v2f-head .v2-fig__t { margin: 0 !important; text-align: left; }
+.v2f-lg { display: flex; gap: .35rem; }
+.v2f-lg__b { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .65rem; border-radius: 999px; border: 1px solid rgba(1,51,63,.15);
+    background: #fff; font-size: .74rem; font-weight: 800; color: #01333F; cursor: pointer; transition: opacity .2s, box-shadow .2s; }
+.v2f-lg__b i { width: .75rem; height: .75rem; border-radius: 3px; }
+.v2f-lg__b--i i { background: #00A651; } .v2f-lg__b--e i { background: #ED7D31; }
+.v2f-lg__b.is-off { opacity: .4; text-decoration: line-through; }
+.v2f-plot { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .4rem; height: clamp(10rem, 28vh, 19rem); padding-bottom: 3rem; }
+.v2f-y { position: relative; width: 4.6rem; }
+.v2f-y span { position: absolute; right: 0; transform: translateY(50%); font-size: .66rem; font-weight: 600; color: var(--muted, #5b6b70); white-space: nowrap; }
+.v2f-area { position: relative; border-left: 2px solid #9aa7aa; border-bottom: 2px solid #9aa7aa; }
+.v2f-grid i { position: absolute; left: 0; right: 0; height: 1px; background: rgba(143,154,157,.35); }
+.v2f-cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 2px; }
+.v2f-col { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 2px; cursor: pointer; border-radius: 6px 6px 0 0; outline: none; transition: background .2s; }
+.v2f-col:hover, .v2f-col:focus-visible, .v2f-col.is-on { background: rgba(0,68,91,.07); }
+.v2f-bar { width: 34%; height: var(--h); border-radius: 3px 3px 0 0; transform: scaleY(0); transform-origin: bottom; transition: transform .9s cubic-bezier(.2,.8,.2,1) var(--d), opacity .25s; }
+.v2f-bar--i { background: #00A651; } .v2f-bar--e { background: #ED7D31; }
+.v5-on .v2f-bar { transform: scaleY(1); }
+[data-v2f].no-i .v2f-bar--i, [data-v2f].no-e .v2f-bar--e { opacity: .08; }
+.v2f-x { position: absolute; top: calc(100% + .4rem); left: 50%; transform: translateX(-50%) rotate(-55deg); transform-origin: top center; translate: -.4rem 0;
+    font-size: .64rem; font-weight: 700; color: #2f3f44; white-space: nowrap; }
+.v2f-col.is-on .v2f-x { color: #D26714; }
+.v2f-tip { position: absolute; top: .4rem; left: .6rem; padding: .45rem .65rem; border-radius: 12px; background: #01333F; color: #fff;
+    box-shadow: 0 12px 24px -12px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: .1rem; min-width: 11rem; pointer-events: none; transition: opacity .2s; }
+.v2f-tip__p { font-family: 'Montserrat', sans-serif; font-size: .8rem; color: #F4B27A; }
+.v2f-tip__r { display: flex; align-items: center; gap: .35rem; font-size: .74rem; font-weight: 600; }
+.v2f-tip__r i { width: .6rem; height: .6rem; border-radius: 2px; } .v2f-tip__r--i i { background: #00A651; } .v2f-tip__r--e i { background: #ED7D31; }
+.v2f-tip__r em { margin-left: auto; padding-left: .6rem; font-style: normal; font-weight: 800; }
+.v2f-chart figcaption { text-align: center; }
+
+/* supuestos (Tabla 1) */
+.v2f-sup { margin-top: .7rem; padding: .55rem .7rem .6rem; border-radius: 20px; background: var(--card, #fff); border: 1px solid var(--line, rgba(1,51,63,.12)); box-shadow: 0 16px 30px -26px rgba(1,51,63,.7); }
+.v6 .v2f-sup__h { margin: 0 0 .55rem !important; display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.v2f-sup__h span:last-child { margin-left: auto; font-size: .62rem; letter-spacing: .04em; text-transform: none; color: var(--muted, #5b6b70); font-weight: 600; }
+.v2f-sup__g { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .35rem; }
+.v2f-sup__t { display: flex; flex-direction: column; gap: .1rem; padding: .32rem .5rem; border-radius: 10px; background: var(--cream, #F6F4EE);
+    border-left: 3px solid #035B3B; transition: transform .2s, box-shadow .2s; }
+.v2f-sup__t:nth-child(3n+2) { border-left-color: #00445B; } .v2f-sup__t:nth-child(3n) { border-left-color: #D26714; }
+.v2f-sup__t:hover { transform: translateY(-3px); box-shadow: 0 10px 18px -12px rgba(1,51,63,.5); }
+.v2f-sup__t > .iconify, .v2f-sup__t > svg { display: none; }
+.v2f-sup__t small { font-size: .66rem; font-weight: 700; line-height: 1.2; color: var(--muted, #5b6b70); }
+.v2f-sup__t b { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(.9rem, .7rem + .4vw, 1.12rem); line-height: 1.1; color: #01333F; }
+.dark .v2f-sup__t b, .dark .v2f-x, .dark .v2f-lg__b { color: #fff; }
+.dark .v2f-lg__b { background: rgba(255,255,255,.08); }
+.dark .v2f-col:hover, .dark .v2f-col.is-on { background: rgba(255,255,255,.07); }
+
+@media (max-width: 1200px) {
+    .v2f { grid-template-columns: 1fr; }
+    .v2f-sup__g { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .v2-viab--2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 700px) { .v2f-sup__g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .v2-viab--2 { grid-template-columns: 1fr !important; } }
+@media (prefers-reduced-motion: reduce) { .v2f-bar { transition: none; transform: none; } }
