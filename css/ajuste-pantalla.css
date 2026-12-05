@@ -1,0 +1,14 @@
+/* =====================================================================
+   ajuste-pantalla.css · común a todas las condiciones (C1–C9)
+   · Letra base proporcional al tamaño de la pantalla.
+   · El cuerpo de cada slide se centra y se escala (js/ajuste-pantalla.js)
+     para llenar el espacio sin desbordarse.
+   ===================================================================== */
+html { font-size: clamp(14px, calc(.35vw + .35vh + 5px), 19px); }   /* ≈14 px en portátil · ≈15,5 px en 1080p · ≈19 px en 2K+ */
+
+/* Cuerpo de la slide ajustable: centrado vertical con márgenes automáticos */
+.fit-box { display: flex !important; flex-direction: column !important; align-items: stretch !important; justify-content: flex-start !important; }
+.fit-box > * { flex-shrink: 0 !important; min-height: 0 !important; }
+.fit-box > .h-full, .fit-box > .min-h-full { height: auto !important; min-height: 0 !important; }
+.fit-box > :first-child { margin-top: auto !important; }
+.fit-box > :last-child { margin-bottom: auto !important; }

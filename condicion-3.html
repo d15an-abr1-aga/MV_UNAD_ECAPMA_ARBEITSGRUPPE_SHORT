@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="js/guarda-scroll.js?v=5"></script>
 <title>Condición 3 · Consistencia Curricular</title>
 <meta name="description" content="Condición 3: Consistencia Curricular del programa de Medicina Veterinaria - UNAD" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,6 +30,8 @@
 <link rel="stylesheet" href="css/c3-visual.css?v=1" />
 <script src="js/nav.js" defer></script>
 <link rel="stylesheet" href="css/portada.css?v=1" />
+<link rel="stylesheet" href="css/c1-rap.css?v=2" />
+<link rel="stylesheet" href="css/ajuste-pantalla.css?v=5" />
 </head>
 <body>
 
@@ -607,9 +610,8 @@
         </div>
     </section>
     
-
-    <!-- Diapositiva 7: Alineación Competencias / RAPs -->
-<section class="slide" data-title="Alineación Curricular">
+  <!-- Diapositiva 7: Alineación Competencias / RAPs (rediseño 05-dic-2026) · requiere css/c1-rap.css?v=3 y js/c1-rap.js?v=1 -->
+<section class="slide" data-title="Alineación Curricular" data-fit-max="1.55">
     <div class="glass-panel">
 
         <!-- ENCABEZADO -->
@@ -621,207 +623,52 @@
             <span class="role-label bg-unad-teal text-white px-3 py-1 rounded-full">4 Competencias · 5 RAPs</span>
         </header>
 
-        <div class="flex-1 min-h-0 overflow-y-auto custom-scroll gsap-reveal w-full">
-            <div class="min-h-full flex flex-col justify-center gap-2 py-1">
-
-                <!-- ENCABEZADO DE COLUMNAS -->
-                <div class="grid grid-cols-12 gap-2 px-2">
-                    <div class="col-span-3 flex items-center gap-1.5 text-unad-teal dark:text-teal-300">
-                        <span class="iconify" data-icon="lucide:award" data-width="14"></span>
-                        <span class="role-label">Competencias del Egresado</span>
+        <!-- ALINEACIÓN CURRICULAR (rediseño interactivo 05-dic-2026 · contenido sin cambios) · css/c1-rap.css + js/c1-rap.js -->
+        <div class="flex-1 min-h-0 overflow-y-auto custom-scroll gsap-reveal w-full pr-1 flex flex-col">
+            <div class="rp1 my-auto" data-rp1 data-rp1-ms="7000">
+                <div class="rp1-cols">
+                    <div class="rp1-left">
+                        <p class="rp1-k"><span class="iconify" data-icon="lucide:award" data-width="14"></span> Competencias del Egresado → <span class="iconify" data-icon="lucide:target" data-width="14"></span> Resultados de Aprendizaje (RAP)</p>
+                        <div class="rp1-c" style="--c:#00445B" data-rp1-c>
+                            <div class="rp1-c__h"><span class="rp1-c__n">1</span><div><p class="rp1-c__k">Competencia · NP1</p><h3 class="rp1-c__t">Procesos biológicos, fisiológicos, inmunológicos y patológicos</h3></div><span class="rp1-c__ic"><span class="iconify" data-icon="lucide:microscope" data-width="22"></span></span></div>
+                            <div class="rp1-c__raps"><button type="button" class="rp1-rb" data-rp1-i="0"><span class="rp1-rb__n">RAP 1</span><b>Identificar</b><em>12 cursos</em></button><button type="button" class="rp1-rb" data-rp1-i="1"><span class="rp1-rb__n">RAP 2</span><b>Analizar</b><em>10 cursos</em></button></div>
+                        </div><div class="rp1-c" style="--c:#01333F" data-rp1-c>
+                            <div class="rp1-c__h"><span class="rp1-c__n">2</span><div><p class="rp1-c__k">Competencia · NP1</p><h3 class="rp1-c__t">Procedimientos clínicos, terapéuticos, anestésicos y quirúrgicos</h3></div><span class="rp1-c__ic"><span class="iconify" data-icon="lucide:stethoscope" data-width="22"></span></span></div>
+                            <div class="rp1-c__raps"><button type="button" class="rp1-rb" data-rp1-i="2"><span class="rp1-rb__n">RAP 3</span><b>Ejecutar</b><em>6 cursos</em></button></div>
+                        </div><div class="rp1-c" style="--c:#035B3B" data-rp1-c>
+                            <div class="rp1-c__h"><span class="rp1-c__n">3</span><div><p class="rp1-c__k">Competencia · NP2</p><h3 class="rp1-c__t">Factores epidemiológicos, sanitarios y ambientales</h3></div><span class="rp1-c__ic"><span class="iconify" data-icon="lucide:shield-plus" data-width="22"></span></span></div>
+                            <div class="rp1-c__raps"><button type="button" class="rp1-rb" data-rp1-i="3"><span class="rp1-rb__n">RAP 4</span><b>Argumentar</b><em>8 cursos</em></button></div>
+                        </div><div class="rp1-c" style="--c:#D26714" data-rp1-c>
+                            <div class="rp1-c__h"><span class="rp1-c__n">4</span><div><p class="rp1-c__k">Competencia · NP2</p><h3 class="rp1-c__t">Salud y bienestar de las poblaciones animales</h3></div><span class="rp1-c__ic"><span class="iconify" data-icon="lucide:heart-handshake" data-width="22"></span></span></div>
+                            <div class="rp1-c__raps"><button type="button" class="rp1-rb" data-rp1-i="4"><span class="rp1-rb__n">RAP 5</span><b>Evaluar</b><em>11 cursos</em></button></div>
+                        </div>
                     </div>
-                    <div class="col-span-4 flex items-center gap-1.5 text-unad-navy dark:text-blue-300">
-                        <span class="iconify" data-icon="lucide:target" data-width="14"></span>
-                        <span class="role-label">Resultados de Aprendizaje (RAP)</span>
-                    </div>
-                    <div class="col-span-5 flex items-center gap-1.5 text-unad-orange">
-                        <span class="iconify" data-icon="lucide:library" data-width="14"></span>
-                        <span class="role-label">Red Curricular · Conglomerado de Cursos</span>
+                    <div class="rp1-right">
+                        <div class="rp1-panes" aria-live="polite"><article class="rp1-p" data-rp1-i="0" style="--c:#00445B">
+                            <header class="rp1-p__h"><span class="rp1-p__ic"><span class="iconify" data-icon="lucide:search" data-width="22"></span></span><div><p class="rp1-p__k">RAP 1 · Competencia 1 · NP1</p><h3 class="rp1-p__v">Identificar</h3></div><span class="rp1-p__nn">RAP 1</span></header>
+                            <p class="rp1-p__t">Identificar la organización estructural y funcional de los organismos animales con los procesos biológicos, fisiológicos, inmunológicos, etiológicos y fisiopatológicos, para interpretar el mantenimiento de la salud y la presentación de enfermedades animales.</p>
+                            <div class="rp1-net"><p class="rp1-net__k"><span class="iconify" data-icon="lucide:library" data-width="14"></span> Red curricular · RAP 1 · Cursos (12) <span class="rp1-net__cp">⚑ 3 puntos de control</span></p><div class="rp1-chips"><span class="rp1-ch rp1-ch--cp" title="Punto de control del RAP">⚑ Anatomía Veterinaria comparada</span><span class="rp1-ch rp1-ch--cp" title="Punto de control del RAP">⚑ Biología del desarrollo y fisiología animal</span><span class="rp1-ch rp1-ch--cp" title="Punto de control del RAP">⚑ Patología general y sistémica</span><span class="rp1-ch">Introducción a la Medicina Veterinaria</span><span class="rp1-ch">Biología celular y molecular</span><span class="rp1-ch">Química orgánica</span><span class="rp1-ch">Bioquímica metabólica</span><span class="rp1-ch">Inmunología Veterinaria</span><span class="rp1-ch">Microbiología veterinaria</span><span class="rp1-ch">Parasitología veterinaria</span><span class="rp1-ch">Virología veterinaria</span><span class="rp1-ch">Genética y Genómica Aplicada a la Medicina Veterinaria</span></div></div>
+                        </article><article class="rp1-p" data-rp1-i="1" style="--c:#00445B">
+                            <header class="rp1-p__h"><span class="rp1-p__ic"><span class="iconify" data-icon="lucide:activity" data-width="22"></span></span><div><p class="rp1-p__k">RAP 2 · Competencia 1 · NP1</p><h3 class="rp1-p__v">Analizar</h3></div><span class="rp1-p__nn">RAP 2</span></header>
+                            <p class="rp1-p__t">Analizar la información obtenida mediante la anamnesis, el examen clínico, la evaluación semiológica y las ayudas diagnósticas, para establecer diagnósticos diferenciales y orientar decisiones clínicas fundamentadas en diferentes especies y contextos de la práctica veterinaria.</p>
+                            <div class="rp1-net"><p class="rp1-net__k"><span class="iconify" data-icon="lucide:library" data-width="14"></span> Red curricular · RAP 2 · Cursos (10) <span class="rp1-net__cp">⚑ 3 puntos de control</span></p><div class="rp1-chips"><span class="rp1-ch rp1-ch--cp" title="Punto de control del RAP">⚑ Semiología y Competencias Clínicas Veterinarias</span><span class="rp1-ch rp1-ch--cp" title="Punto de control del RAP">⚑ Patología diagnóstica y de laboratorio clínico</span><span class="rp1-ch rp1-ch--cp" title="Punto de control del RAP">⚑ Medicina interna de pequeños animales</span><span class="rp1-ch">Imagenología Veterinaria</span><span class="rp1-ch">Toxicología veterinaria</span><span class="rp1-ch">Medicina interna de rumiantes</span><span class="rp1-ch">Medicina Interna en Equinos</span><span class="rp1-ch">Medicina de fauna silvestre y exótica</span><span class="rp1-ch">Rotación Clínica de pequeños animales</span><span class="rp1-ch">Rotación Clínica en Medicina y cirugía equina</span></div></div>
+                        </article><article class="rp1-p" data-rp1-i="2" style="--c:#01333F">
+                            <header class="rp1-p__h"><span class="rp1-p__ic"><span class="iconify" data-icon="lucide:syringe" data-width="22"></span></span><div><p class="rp1-p__k">RAP 3 · Competencia 2 · NP1</p><h3 class="rp1-p__v">Ejecutar</h3></div><span class="rp1-p__nn">RAP 3</span></header>
+                            <p class="rp1-p__t">Ejecutar procedimientos clínicos, terapéuticos, anestésicos y quirúrgicos propios de la medicina veterinaria, para contribuir al manejo de las alteraciones de la salud animal con fundamento científico y técnico, considerando el diagnóstico, el pronóstico, el bienestar animal, la bioseguridad, la ética profesional y la normatividad vigente.</p>
+                            <div class="rp1-net"><p class="rp1-net__k"><span class="iconify" data-icon="lucide:library" data-width="14"></span> Red curricular · RAP 3 · Cursos (6) <span class="rp1-net__cp">⚑ 3 puntos de control</span></p><div class="rp1-chips"><span class="rp1-ch rp1-ch--cp" title="Punto de control del RAP">⚑ Farmacología veterinaria</span><span class="rp1-ch rp1-ch--cp" title="Punto de control del RAP">⚑ Cirugía, anestesiología y manejo del dolor</span><span class="rp1-ch rp1-ch--cp" title="Punto de control del RAP">⚑ Medicina de urgencias y cuidados intensivos</span><span class="rp1-ch">Nutrición clínica</span><span class="rp1-ch">Bioética y legislación Veterinaria</span><span class="rp1-ch">Rotación de profundización</span></div></div>
+                        </article><article class="rp1-p" data-rp1-i="3" style="--c:#035B3B">
+                            <header class="rp1-p__h"><span class="rp1-p__ic"><span class="iconify" data-icon="lucide:shield-check" data-width="22"></span></span><div><p class="rp1-p__k">RAP 4 · Competencia 3 · NP2</p><h3 class="rp1-p__v">Argumentar</h3></div><span class="rp1-p__nn">RAP 4</span></header>
+                            <p class="rp1-p__t">Argumentar acciones de prevención, vigilancia, control y gestión del riesgo frente a enfermedades animales y zoonóticas, mediante el análisis de información epidemiológica, sanitaria, social y ambiental, apoyado en herramientas tecnológicas pertinentes, para contribuir a la salud pública veterinaria y a la protección de los ecosistemas bajo el enfoque de Una Salud.</p>
+                            <div class="rp1-net"><p class="rp1-net__k"><span class="iconify" data-icon="lucide:library" data-width="14"></span> Red curricular · RAP 4 · Cursos (8) <span class="rp1-net__cp">⚑ 3 puntos de control</span></p><div class="rp1-chips"><span class="rp1-ch rp1-ch--cp" title="Punto de control del RAP">⚑ Fundamentos del enfoque One Health</span><span class="rp1-ch rp1-ch--cp" title="Punto de control del RAP">⚑ Epidemiología y salud pública Veterinaria</span><span class="rp1-ch rp1-ch--cp" title="Punto de control del RAP">⚑ Rotación One Health y vigilancia sanitaria</span><span class="rp1-ch">Estadística Descriptiva Aplicada a las Ciencias Agrarias</span><span class="rp1-ch">Transformación Digital y Tecnologías Emergentes en Medicina Veterinaria</span><span class="rp1-ch">Herramientas digitales para la gestión del conocimiento</span><span class="rp1-ch">Fundamentos en gestión integral</span><span class="rp1-ch">Sociología rural</span></div></div>
+                        </article><article class="rp1-p" data-rp1-i="4" style="--c:#D26714">
+                            <header class="rp1-p__h"><span class="rp1-p__ic"><span class="iconify" data-icon="lucide:scale" data-width="22"></span></span><div><p class="rp1-p__k">RAP 5 · Competencia 4 · NP2</p><h3 class="rp1-p__v">Evaluar</h3></div><span class="rp1-p__nn">RAP 5</span></header>
+                            <p class="rp1-p__t">Evaluar la salud y el bienestar de las poblaciones animales a partir del análisis integrado de factores sanitarios, nutricionales, genéticos, reproductivos, productivos y ambientales, para formular alternativas que contribuyan a la sostenibilidad de los sistemas pecuarios, la inocuidad de los alimentos de origen animal y la solución de problemáticas propias de la medicina veterinaria.</p>
+                            <div class="rp1-net"><p class="rp1-net__k"><span class="iconify" data-icon="lucide:library" data-width="14"></span> Red curricular · RAP 5 · Cursos (11) <span class="rp1-net__cp">⚑ 3 puntos de control</span></p><div class="rp1-chips"><span class="rp1-ch rp1-ch--cp" title="Punto de control del RAP">⚑ Etología y bienestar animal</span><span class="rp1-ch rp1-ch--cp" title="Punto de control del RAP">⚑ Medicina y producción porcina</span><span class="rp1-ch rp1-ch--cp" title="Punto de control del RAP">⚑ Rotación sistemas de producción animal</span><span class="rp1-ch">Biotecnologías y Manejo Reproductivo</span><span class="rp1-ch">Medicina y producción aviar</span><span class="rp1-ch">Mercadeo Agropecuario</span><span class="rp1-ch">Diseño experimental</span><span class="rp1-ch">Diseño y evaluación de proyectos</span><span class="rp1-ch">Fundamentos y Generalidades de Investigación</span><span class="rp1-ch">Rotación Reproducción y biotecnología veterinaria</span><span class="rp1-ch">Trabajo de Grado</span></div></div>
+                        </article></div>
+                        <div class="rp1-dots" aria-hidden="true"><i data-rp1-i="0"></i><i data-rp1-i="1"></i><i data-rp1-i="2"></i><i data-rp1-i="3"></i><i data-rp1-i="4"></i></div>
                     </div>
                 </div>
-
-                                <!-- ============ COMPETENCIA 1 · TEAL ============ -->
-                <div class="grid grid-cols-12 gap-2 bg-white/75 dark:bg-black/45 rounded-xl border-l-4 border-unad-teal shadow-sm hover-card overflow-hidden">
-                    <div class="col-span-3 bg-gradient-to-br from-unad-teal to-blue-700 text-white p-3 flex flex-col justify-center relative">
-                        <span class="iconify absolute top-2 right-2 text-white/25" data-icon="lucide:microscope" data-width="36" aria-hidden="true"></span>
-                        <div class="flex items-center gap-2 mb-1.5 relative z-10">
-                            <span class="bg-white/25 w-6 h-6 rounded-full flex items-center justify-center w-bold t-micro shrink-0">1</span>
-                            <span class="role-label text-white/85">Competencia · NP1</span>
-                        </div>
-                        <h3 class="role-card-title leading-snug relative z-10">Procesos biológicos, fisiológicos, inmunológicos y patológicos</h3>
-                    </div>
-                    <div class="col-span-4 p-3 flex flex-col gap-2 justify-center border-r border-dashed border-gray-300 dark:border-gray-600">
-                        <div class="">
-                            <div class="flex items-center gap-1.5 mb-0.5">
-                                <span class="role-label bg-unad-teal text-white px-1.5 py-[2px] rounded-full inline-flex items-center gap-1">
-                                    <span class="iconify" data-icon="lucide:search" data-width="10"></span>RAP 1
-                                </span>
-                                <span class="t-small w-bold text-unad-teal dark:text-teal-300">Identificar</span>
-                            </div>
-                            <p class="t-small text-gray-800 dark:text-gray-200 leading-snug">Identificar la organización estructural y funcional de los organismos animales con los procesos biológicos, fisiológicos, inmunológicos, etiológicos y fisiopatológicos, para interpretar el mantenimiento de la salud y la presentación de enfermedades animales.</p>
-                        </div>
-                        <div class="border-t border-gray-200 dark:border-gray-700 pt-2">
-                            <div class="flex items-center gap-1.5 mb-0.5">
-                                <span class="role-label bg-unad-teal text-white px-1.5 py-[2px] rounded-full inline-flex items-center gap-1">
-                                    <span class="iconify" data-icon="lucide:activity" data-width="10"></span>RAP 2
-                                </span>
-                                <span class="t-small w-bold text-unad-teal dark:text-teal-300">Analizar</span>
-                            </div>
-                            <p class="t-small text-gray-800 dark:text-gray-200 leading-snug">Analizar la información obtenida mediante la anamnesis, el examen clínico, la evaluación semiológica y las ayudas diagnósticas, para establecer diagnósticos diferenciales y orientar decisiones clínicas fundamentadas en diferentes especies y contextos de la práctica veterinaria.</p>
-                        </div>
-                    </div>
-                    <div class="col-span-5 p-3 flex flex-col justify-center">
-                        <div class="">
-                            <span class="role-label text-unad-teal dark:text-teal-300 block mb-1">RAP 1 · Cursos (12)</span>
-                            <div class="flex flex-wrap gap-1">
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium">Introducción a la Medicina Veterinaria</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium">Biología celular y molecular</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium">Química orgánica</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium">Bioquímica metabólica</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium ring-1 ring-unad-teal" title="Punto de control del RAP">⚑ Anatomía Veterinaria comparada</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium ring-1 ring-unad-teal" title="Punto de control del RAP">⚑ Biología del desarrollo y fisiología animal</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium">Inmunología Veterinaria</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium">Microbiología veterinaria</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium">Parasitología veterinaria</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium">Virología veterinaria</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium ring-1 ring-unad-teal" title="Punto de control del RAP">⚑ Patología general y sistémica</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium">Genética y Genómica Aplicada a la Medicina Veterinaria</span>
-                            </div>
-                        </div>
-                        <div class="border-t border-gray-200 dark:border-gray-700 pt-1.5 mt-1.5">
-                            <span class="role-label text-unad-teal dark:text-teal-300 block mb-1">RAP 2 · Cursos (10)</span>
-                            <div class="flex flex-wrap gap-1">
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium ring-1 ring-unad-teal" title="Punto de control del RAP">⚑ Semiología y Competencias Clínicas Veterinarias</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium ring-1 ring-unad-teal" title="Punto de control del RAP">⚑ Patología diagnóstica y de laboratorio clínico</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium">Imagenología Veterinaria</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium">Toxicología veterinaria</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium ring-1 ring-unad-teal" title="Punto de control del RAP">⚑ Medicina interna de pequeños animales</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium">Medicina interna de rumiantes</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium">Medicina Interna en Equinos</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium">Medicina de fauna silvestre y exótica</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium">Rotación Clínica de pequeños animales</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-teal/10 border border-unad-teal/25 text-unad-teal dark:text-teal-300 w-medium">Rotación Clínica en Medicina y cirugía equina</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ============ COMPETENCIA 2 · NAVY ============ -->
-                <div class="grid grid-cols-12 gap-2 bg-white/75 dark:bg-black/45 rounded-xl border-l-4 border-unad-navy shadow-sm hover-card overflow-hidden">
-                    <div class="col-span-3 bg-gradient-to-br from-unad-navy to-blue-900 text-white p-3 flex flex-col justify-center relative">
-                        <span class="iconify absolute top-2 right-2 text-white/25" data-icon="lucide:stethoscope" data-width="36" aria-hidden="true"></span>
-                        <div class="flex items-center gap-2 mb-1.5 relative z-10">
-                            <span class="bg-white/25 w-6 h-6 rounded-full flex items-center justify-center w-bold t-micro shrink-0">2</span>
-                            <span class="role-label text-white/85">Competencia · NP1</span>
-                        </div>
-                        <h3 class="role-card-title leading-snug relative z-10">Procedimientos clínicos, terapéuticos, anestésicos y quirúrgicos</h3>
-                    </div>
-                    <div class="col-span-4 p-3 flex flex-col gap-2 justify-center border-r border-dashed border-gray-300 dark:border-gray-600">
-                        <div class="">
-                            <div class="flex items-center gap-1.5 mb-0.5">
-                                <span class="role-label bg-unad-navy text-white px-1.5 py-[2px] rounded-full inline-flex items-center gap-1">
-                                    <span class="iconify" data-icon="lucide:syringe" data-width="10"></span>RAP 3
-                                </span>
-                                <span class="t-small w-bold text-unad-navy dark:text-blue-300">Ejecutar</span>
-                            </div>
-                            <p class="t-small text-gray-800 dark:text-gray-200 leading-snug">Ejecutar procedimientos clínicos, terapéuticos, anestésicos y quirúrgicos propios de la medicina veterinaria, para contribuir al manejo de las alteraciones de la salud animal con fundamento científico y técnico, considerando el diagnóstico, el pronóstico, el bienestar animal, la bioseguridad, la ética profesional y la normatividad vigente.</p>
-                        </div>
-                    </div>
-                    <div class="col-span-5 p-3 flex flex-col justify-center">
-                        <div class="">
-                            <span class="role-label text-unad-navy dark:text-blue-300 block mb-1">RAP 3 · Cursos (6)</span>
-                            <div class="flex flex-wrap gap-1">
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-navy/10 border border-unad-navy/25 text-unad-navy dark:text-blue-300 w-medium ring-1 ring-unad-navy" title="Punto de control del RAP">⚑ Farmacología veterinaria</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-navy/10 border border-unad-navy/25 text-unad-navy dark:text-blue-300 w-medium">Nutrición clínica</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-navy/10 border border-unad-navy/25 text-unad-navy dark:text-blue-300 w-medium ring-1 ring-unad-navy" title="Punto de control del RAP">⚑ Cirugía, anestesiología y manejo del dolor</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-navy/10 border border-unad-navy/25 text-unad-navy dark:text-blue-300 w-medium ring-1 ring-unad-navy" title="Punto de control del RAP">⚑ Medicina de urgencias y cuidados intensivos</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-navy/10 border border-unad-navy/25 text-unad-navy dark:text-blue-300 w-medium">Bioética y legislación Veterinaria</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-navy/10 border border-unad-navy/25 text-unad-navy dark:text-blue-300 w-medium">Rotación de profundización</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ============ COMPETENCIA 3 · GREEN ============ -->
-                <div class="grid grid-cols-12 gap-2 bg-white/75 dark:bg-black/45 rounded-xl border-l-4 border-unad-green shadow-sm hover-card overflow-hidden">
-                    <div class="col-span-3 bg-gradient-to-br from-unad-green to-emerald-700 text-white p-3 flex flex-col justify-center relative">
-                        <span class="iconify absolute top-2 right-2 text-white/25" data-icon="lucide:shield-plus" data-width="36" aria-hidden="true"></span>
-                        <div class="flex items-center gap-2 mb-1.5 relative z-10">
-                            <span class="bg-white/25 w-6 h-6 rounded-full flex items-center justify-center w-bold t-micro shrink-0">3</span>
-                            <span class="role-label text-white/85">Competencia · NP2</span>
-                        </div>
-                        <h3 class="role-card-title leading-snug relative z-10">Factores epidemiológicos, sanitarios y ambientales</h3>
-                    </div>
-                    <div class="col-span-4 p-3 flex flex-col gap-2 justify-center border-r border-dashed border-gray-300 dark:border-gray-600">
-                        <div class="">
-                            <div class="flex items-center gap-1.5 mb-0.5">
-                                <span class="role-label bg-unad-green text-white px-1.5 py-[2px] rounded-full inline-flex items-center gap-1">
-                                    <span class="iconify" data-icon="lucide:shield-check" data-width="10"></span>RAP 4
-                                </span>
-                                <span class="t-small w-bold text-unad-green dark:text-emerald-300">Argumentar</span>
-                            </div>
-                            <p class="t-small text-gray-800 dark:text-gray-200 leading-snug">Argumentar acciones de prevención, vigilancia, control y gestión del riesgo frente a enfermedades animales y zoonóticas, mediante el análisis de información epidemiológica, sanitaria, social y ambiental, apoyado en herramientas tecnológicas pertinentes, para contribuir a la salud pública veterinaria y a la protección de los ecosistemas bajo el enfoque de Una Salud.</p>
-                        </div>
-                    </div>
-                    <div class="col-span-5 p-3 flex flex-col justify-center">
-                        <div class="">
-                            <span class="role-label text-unad-green dark:text-emerald-300 block mb-1">RAP 4 · Cursos (8)</span>
-                            <div class="flex flex-wrap gap-1">
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-green/10 border border-unad-green/25 text-unad-green dark:text-emerald-300 w-medium ring-1 ring-unad-green" title="Punto de control del RAP">⚑ Fundamentos del enfoque One Health</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-green/10 border border-unad-green/25 text-unad-green dark:text-emerald-300 w-medium ring-1 ring-unad-green" title="Punto de control del RAP">⚑ Epidemiología y salud pública Veterinaria</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-green/10 border border-unad-green/25 text-unad-green dark:text-emerald-300 w-medium">Estadística Descriptiva Aplicada a las Ciencias Agrarias</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-green/10 border border-unad-green/25 text-unad-green dark:text-emerald-300 w-medium">Transformación Digital y Tecnologías Emergentes en Medicina Veterinaria</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-green/10 border border-unad-green/25 text-unad-green dark:text-emerald-300 w-medium">Herramientas digitales para la gestión del conocimiento</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-green/10 border border-unad-green/25 text-unad-green dark:text-emerald-300 w-medium">Fundamentos en gestión integral</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-green/10 border border-unad-green/25 text-unad-green dark:text-emerald-300 w-medium">Sociología rural</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-green/10 border border-unad-green/25 text-unad-green dark:text-emerald-300 w-medium ring-1 ring-unad-green" title="Punto de control del RAP">⚑ Rotación One Health y vigilancia sanitaria</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ============ COMPETENCIA 4 · ORANGE ============ -->
-                <div class="grid grid-cols-12 gap-2 bg-white/75 dark:bg-black/45 rounded-xl border-l-4 border-unad-orange shadow-sm hover-card overflow-hidden">
-                    <div class="col-span-3 bg-gradient-to-br from-unad-orange to-orange-600 text-white p-3 flex flex-col justify-center relative">
-                        <span class="iconify absolute top-2 right-2 text-white/25" data-icon="lucide:heart-handshake" data-width="36" aria-hidden="true"></span>
-                        <div class="flex items-center gap-2 mb-1.5 relative z-10">
-                            <span class="bg-white/25 w-6 h-6 rounded-full flex items-center justify-center w-bold t-micro shrink-0">4</span>
-                            <span class="role-label text-white/85">Competencia · NP2</span>
-                        </div>
-                        <h3 class="role-card-title leading-snug relative z-10">Salud y bienestar de las poblaciones animales</h3>
-                    </div>
-                    <div class="col-span-4 p-3 flex flex-col gap-2 justify-center border-r border-dashed border-gray-300 dark:border-gray-600">
-                        <div class="">
-                            <div class="flex items-center gap-1.5 mb-0.5">
-                                <span class="role-label bg-unad-orange text-white px-1.5 py-[2px] rounded-full inline-flex items-center gap-1">
-                                    <span class="iconify" data-icon="lucide:scale" data-width="10"></span>RAP 5
-                                </span>
-                                <span class="t-small w-bold text-unad-orange">Evaluar</span>
-                            </div>
-                            <p class="t-small text-gray-800 dark:text-gray-200 leading-snug">Evaluar la salud y el bienestar de las poblaciones animales a partir del análisis integrado de factores sanitarios, nutricionales, genéticos, reproductivos, productivos y ambientales, para formular alternativas que contribuyan a la sostenibilidad de los sistemas pecuarios, la inocuidad de los alimentos de origen animal y la solución de problemáticas propias de la medicina veterinaria.</p>
-                        </div>
-                    </div>
-                    <div class="col-span-5 p-3 flex flex-col justify-center">
-                        <div class="">
-                            <span class="role-label text-unad-orange block mb-1">RAP 5 · Cursos (11)</span>
-                            <div class="flex flex-wrap gap-1">
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-orange/10 border border-unad-orange/25 text-unad-orange w-medium ring-1 ring-unad-orange" title="Punto de control del RAP">⚑ Etología y bienestar animal</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-orange/10 border border-unad-orange/25 text-unad-orange w-medium">Biotecnologías y Manejo Reproductivo</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-orange/10 border border-unad-orange/25 text-unad-orange w-medium">Medicina y producción aviar</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-orange/10 border border-unad-orange/25 text-unad-orange w-medium ring-1 ring-unad-orange" title="Punto de control del RAP">⚑ Medicina y producción porcina</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-orange/10 border border-unad-orange/25 text-unad-orange w-medium">Mercadeo Agropecuario</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-orange/10 border border-unad-orange/25 text-unad-orange w-medium">Diseño experimental</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-orange/10 border border-unad-orange/25 text-unad-orange w-medium">Diseño y evaluación de proyectos</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-orange/10 border border-unad-orange/25 text-unad-orange w-medium">Fundamentos y Generalidades de Investigación</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-orange/10 border border-unad-orange/25 text-unad-orange w-medium">Rotación Reproducción y biotecnología veterinaria</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-orange/10 border border-unad-orange/25 text-unad-orange w-medium ring-1 ring-unad-orange" title="Punto de control del RAP">⚑ Rotación sistemas de producción animal</span>
-                                <span class="t-micro px-1.5 py-[2px] rounded-full bg-unad-orange/10 border border-unad-orange/25 text-unad-orange w-medium">Trabajo de Grado</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <p class="t-caption text-gray-500 dark:text-gray-400 px-2">⚑ Punto de control del RAP (hoja Puntos de Control RAP). Los cursos de rotación se inscriben, a elección del estudiante, en las Rotaciones Clínicas I, II y III. Fuente: Anexo 3.8 · Consistencia Curricular.</p>
-
+                <p class="rp1-cap">⚑ Punto de control del RAP (hoja Puntos de Control RAP). Los cursos de rotación se inscriben, a elección del estudiante, en las Rotaciones Clínicas I, II y III. Fuente: Anexo 3.8 · Consistencia Curricular.</p>
             </div>
         </div>
 
@@ -1042,5 +889,7 @@
 <script src="js/embed-mode.js"></script>
 <script src="js/c5-visual.js?v=4" defer></script>
 <script src="js/c6-visual.js?v=3" defer></script>
+<script src="js/c1-rap.js?v=1" defer></script>
+<script src="js/ajuste-pantalla.js?v=5" defer></script>
 </body>
 </html>
