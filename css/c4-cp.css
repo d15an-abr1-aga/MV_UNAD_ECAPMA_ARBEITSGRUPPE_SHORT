@@ -91,3 +91,21 @@ button.cp4-kpi{cursor:pointer}
 .dark .cp4-r__i{background:#0f2c36}
 .dark .cp4-r.is-on,.dark .cp4-r:hover{background:#4a2c14}
 .dark .cp4-note{background:rgba(255,255,255,.06)}
+
+/* ── v3 · 06-dic-2026: requisito de ingreso y 6 áreas agrupadas en 3 Rotaciones Clínicas ── */
+.cp4-req{display:flex;align-items:flex-start;gap:.45rem;margin:0 0 .55rem!important;padding:.45rem .7rem;border-radius:8px;background:rgba(210,103,20,.1);border-left:3px solid var(--orange);color:#5a3410;font-size:.9em!important}
+.cp4-req .iconify{flex:0 0 auto;margin-top:.15em;color:var(--orange)}
+.cp4-req strong{color:var(--orange)}
+.cp4-rots--g{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.cp4-r--g{flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;text-align:left!important;gap:.35rem!important;padding:.55rem .6rem!important}
+.cp4-rg__h{display:flex;flex-direction:column;gap:.1rem;padding-bottom:.35rem;border-bottom:1px dashed var(--line)}
+.cp4-rg__h b{font:800 1em/1.2 Montserrat,sans-serif;color:var(--orange)}
+.cp4-rg__h small{font:600 .78em/1.25 Inter,sans-serif;color:#5b7279}
+.cp4-ra{display:flex;align-items:flex-start;gap:.35rem;font:600 .92em/1.25 Montserrat,sans-serif;color:var(--navy)}
+.cp4-ra .iconify{flex:0 0 auto;margin-top:.1em;color:var(--orange)}
+.cp4-r--g.is-on .cp4-rg__h small{color:#7a4a1f}
+.cp4-split>span{font-size:.8em}
+@media (max-width:1000px){.cp4-rots--g{grid-template-columns:1fr!important}}
+.dark .cp4-req{background:rgba(210,103,20,.2);color:#f3d7bf}
+.dark .cp4-ra{color:#fff}
+.dark .cp4-rg__h small{color:#C9D6DA}
