@@ -320,6 +320,35 @@
   .det-tl__sub { flex-basis:100%; display:block; font-size:.56rem; font-weight:500; opacity:.75; }
   @media (max-width: 900px) { .det-evid__grid { grid-template-columns: 1fr; } }
 
+  /* ── Rutas formativas de profundización (Tabla 3.17) ── */
+  .rf-campos { margin-top:.75rem; }
+  .rf-campos__list { display:flex; flex-wrap:wrap; gap:.35rem; }
+  .rf-campo {
+    display:inline-flex; flex-direction:column; align-items:flex-start; gap:.05rem; cursor:pointer; text-align:left;
+    font: 700 .72rem/1.2 'Montserrat',sans-serif; color: var(--ruta-color);
+    padding:.35rem .65rem; border-radius:.6rem; border:1.5px solid var(--ruta-color);
+    background: color-mix(in srgb, var(--ruta-color) 7%, white); transition: background .15s, color .15s, transform .15s;
+  }
+  .rf-campo small { font: 500 .6rem/1.2 'Inter',sans-serif; color:#64748b; }
+  .rf-campo:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--ruta-color) 15%, white); }
+  .rf-campo.is-on { background: var(--ruta-color); color:#fff; }
+  .rf-campo.is-on small { color: rgba(255,255,255,.85); }
+  .rf-campo.is-sin { border-style:dashed; }
+  html.dark .rf-campo { background: color-mix(in srgb, var(--ruta-color) 18%, #0a1922); color: color-mix(in srgb, var(--ruta-color) 55%, white); }
+  html.dark .rf-campo.is-on { background: var(--ruta-color); color:#fff; }
+  html.dark .rf-campo small { color:#94a3b8; }
+  .rf-esc { margin-top:1rem; border-top:1px solid rgba(0,68,91,.12); padding-top:.75rem; }
+  html.dark .rf-esc { border-color: rgba(255,255,255,.1); }
+  .rf-esc h4 { color: var(--ruta-color) !important; }
+  .rf-esc__list { display:flex; flex-wrap:wrap; gap:.4rem; }
+  .rf-esc__list span {
+    display:inline-flex; align-items:center; gap:.35rem; font: 600 .74rem/1.25 'Inter',sans-serif; color:#01333F;
+    padding:.4rem .75rem; border-radius:999px; background:#fff; border:1px solid color-mix(in srgb, var(--ruta-color) 35%, transparent);
+    box-shadow: 0 2px 6px -3px color-mix(in srgb, var(--ruta-color) 50%, transparent);
+  }
+  .rf-esc__list span::before { content:""; width:7px; height:7px; border-radius:50%; background: var(--ruta-color); }
+  html.dark .rf-esc__list span { background: rgba(0,0,0,.35); color:#e2e8f0; }
+
   /* ════════════ Panel de detalle (debajo) ════════════ */
   .detalle { padding: 1rem 1.15rem; min-height: 132px; }
   .detalle h3 { font-family:'Montserrat',sans-serif; font-weight:800; font-size:1rem; margin:0; line-height:1.25; color:#01333F; display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; }
@@ -583,7 +612,7 @@
       <div class="tabs" id="rutas-tabs" role="tablist">
         <button type="button" class="tab" data-tab="rap" role="tab"><span class="iconify" data-icon="lucide:target" data-width="13"></span>Resultados de aprendizaje</button>
         <button type="button" class="tab" data-tab="prereq" role="tab"><span class="iconify" data-icon="lucide:git-branch" data-width="13"></span>Prerrequisitos</button>
-        <button type="button" class="tab" data-tab="trans" role="tab"><span class="iconify" data-icon="lucide:route" data-width="13"></span>Rutas transversales</button>
+        <button type="button" class="tab" data-tab="rf" role="tab"><span class="iconify" data-icon="lucide:graduation-cap" data-width="13"></span>Rutas formativas de profundización</button>
       </div>
       <div class="legend">
         <span class="legend__label">Tipo</span>
@@ -716,7 +745,7 @@
 
 <script src="js/embed-mode.js"></script>
 <script src="js/theme.js"></script>
-<script src="js/malla-data.js?v=5"></script>
-<script src="js/malla.js?v=5"></script>
+<script src="js/malla-data.js?v=6"></script>
+<script src="js/malla.js?v=6"></script>
 </body>
 </html>

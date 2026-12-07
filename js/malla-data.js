@@ -14,7 +14,8 @@
      · Puntos de control → hoja "C3. Puntos de Control RAP".
      · EVIDENCIAS     → hoja "C3. Evidencia de los RAP", tal como está en la
                         matriz (RAP 1 y RAP 2 comparten la misma fila).
-     · RUTAS          → rutas de prerrequisitos (flechas) y rutas transversales
+     · RUTAS          → rutas de prerrequisitos (flechas), rutas formativas de
+                        profundización (Condición 3, Tabla 3.17) y rutas transversales
                         (hojas RUTA IDIOMA, INVESTIGACIÓN, RUTA DE INNOVACIÓN,
                         SABER PRO y RUTA SISSU).
 
@@ -451,6 +452,83 @@
     sissu:    { grupo: 'trans', nombre: 'Ruta SISSU', color: '#CA8A04',
                 ids: ['intro-mv', 'catedra-unadista', 'servicio-social', 'epidemiologia', 'rot-one-health'] }
   };
+
+
+  /* ── Rutas formativas de profundización · Condición 3, Tabla 3.17 ─────
+     Cada red curricular agrupa campos de profundización; cada campo se
+     asocia a los cursos de la malla que lo desarrollan (ids). Un campo sin
+     curso obligatorio lleva "nota" (se desarrolla en electivos o de forma
+     transversal). Asociación campo → curso: propuesta para validar.     */
+  function rf(nombre, color, campos, escenarios) {
+    var ids = [];
+    campos.forEach(function (c) { c.color = color; c.ids.forEach(function (id) { if (ids.indexOf(id) < 0) ids.push(id); }); });
+    return { grupo: 'rf', nombre: nombre, color: color, ids: ids, modulos: campos, escenarios: escenarios, ladoTitulo: 'Campos de profundización' };
+  }
+  var RUTAS_FORMATIVAS = {
+    'rf-biomedicas': rf('Red de Ciencias Básicas y Biomédicas Veterinarias', '#0E7490', [
+      { nombre: 'Microbiología', ids: ['microbiologia', 'virologia', 'parasitologia'] },
+      { nombre: 'Inmunología', ids: ['inmunologia'] },
+      { nombre: 'Genética', ids: ['genetica'] },
+      { nombre: 'Fisiopatología', ids: ['bio-desarrollo', 'patologia-general'] },
+      { nombre: 'Patología', ids: ['patologia-general', 'patologia-diagnostica'] },
+      { nombre: 'Farmacología', ids: ['farmacologia'] },
+      { nombre: 'Toxicología', ids: ['toxicologia'] },
+      { nombre: 'Ciencias de laboratorio aplicadas a la Medicina Veterinaria', ids: ['bio-celular', 'quimica-organica', 'bioquimica'] }
+    ], ['Laboratorios', 'Semilleros de investigación', 'Análisis de casos biomédicos', 'Proyectos experimentales', 'Actividades de diagnóstico']),
+    'rf-valoracion': rf('Red de Valoración Clínica y Diagnóstico Veterinario', '#6D28D9', [
+      { nombre: 'Semiología', ids: ['semiologia'] },
+      { nombre: 'Laboratorio clínico', ids: ['patologia-diagnostica'] },
+      { nombre: 'Imagenología', ids: ['imagenologia'] },
+      { nombre: 'Diagnóstico diferencial', ids: ['semiologia', 'patologia-diagnostica', 'mi-pequenos', 'mi-rumiantes', 'mi-equinos'] },
+      { nombre: 'Medicina interna', ids: ['mi-pequenos', 'mi-rumiantes', 'mi-equinos'] },
+      { nombre: 'Biomecánica', ids: [], nota: 'Electivo disciplinar común (Biomecánica, ECISA)' },
+      { nombre: 'Rehabilitación', ids: [], nota: 'Transversal en medicina interna y rotaciones' },
+      { nombre: 'Atención de diferentes especies', ids: ['fauna-silvestre', 'rot-pequenos', 'rot-equina'] }
+    ], ['Clínicas y hospitales veterinarios', 'Laboratorios diagnósticos', 'Centros de imagenología', 'Simulación clínica', 'Estudios de caso', 'Rotaciones']),
+    'rf-intervencion': rf('Red de Intervención Clínica, Terapéutica y Quirúrgica', '#BE185D', [
+      { nombre: 'Terapéutica', ids: ['farmacologia', 'nutricion'] },
+      { nombre: 'Anestesiología', ids: ['cirugia'] },
+      { nombre: 'Cirugía', ids: ['cirugia'] },
+      { nombre: 'Manejo del dolor', ids: ['cirugia'] },
+      { nombre: 'Urgencias', ids: ['urgencias'] },
+      { nombre: 'Cuidados intensivos', ids: ['urgencias'] },
+      { nombre: 'Rehabilitación', ids: [], nota: 'Transversal en cirugía, urgencias y rotaciones' },
+      { nombre: 'Seguimiento clínico', ids: ['rot-pequenos', 'rot-equina', 'rot-profundizacion'] }
+    ], ['Clínicas', 'Hospitales', 'Centros veterinarios', 'Escenarios de simulación', 'Prácticas quirúrgicas supervisadas', 'Rotación clínica']),
+    'rf-salud-publica': rf('Red de Salud Pública Veterinaria, Una Salud y Vigilancia Sanitaria', '#15803D', [
+      { nombre: 'Epidemiología', ids: ['epidemiologia', 'estadistica'] },
+      { nombre: 'Zoonosis', ids: ['one-health', 'epidemiologia'] },
+      { nombre: 'Inocuidad de los alimentos', ids: [], nota: 'Electivo DE · Línea II (Inocuidad alimentaria)' },
+      { nombre: 'Vigilancia sanitaria', ids: ['rot-one-health'] },
+      { nombre: 'Bioseguridad', ids: ['one-health', 'rot-one-health'] },
+      { nombre: 'Resistencia a los antimicrobianos', ids: ['farmacologia', 'microbiologia'] },
+      { nombre: 'Telesalud', ids: ['transformacion-digital'], nota: 'También electivo DC (Telesalud, ECISA)' },
+      { nombre: 'Comunicación', ids: ['comp-comunicativas'] },
+      { nombre: 'Gestión del riesgo', ids: ['gestion-integral'] }
+    ], ['Entidades sanitarias', 'Laboratorios', 'Plantas de beneficio y procesamiento', 'Instituciones de salud pública', 'Observatorios', 'Proyectos comunitarios', 'Rotaciones en Una Salud']),
+    'rf-bienestar': rf('Red de Bienestar Animal, Reproducción, Sistemas Pecuarios e Investigación', '#C2410C', [
+      { nombre: 'Etología', ids: ['etologia'] },
+      { nombre: 'Bienestar animal', ids: ['etologia'] },
+      { nombre: 'Reproducción', ids: ['biotecnologias', 'rot-reproduccion'] },
+      { nombre: 'Biotecnologías reproductivas', ids: ['biotecnologias', 'rot-reproduccion'] },
+      { nombre: 'Salud poblacional', ids: ['aviar', 'porcina'] },
+      { nombre: 'Sistemas pecuarios', ids: ['aviar', 'porcina', 'rot-produccion'] },
+      { nombre: 'Gestión de unidades productivas', ids: ['mercadeo', 'rot-produccion'] },
+      { nombre: 'Inocuidad', ids: [], nota: 'Electivo DE · Línea II (Inocuidad alimentaria)' }
+    ], ['Unidades pecuarias', 'Centros de reproducción', 'Sistemas de producción', 'Laboratorios', 'Asociaciones de productores', 'Proyectos territoriales']),
+    'rf-transversal': rf('Articulación transversal de las cinco redes curriculares', '#D26714', [
+      { nombre: 'Investigación aplicada', ids: ['fundamentos-investigacion', 'trabajo-grado'] },
+      { nombre: 'Diseño experimental', ids: ['diseno-experimental'] },
+      { nombre: 'Innovación veterinaria', ids: ['transformacion-digital'] },
+      { nombre: 'Emprendimiento', ids: ['mercadeo'] },
+      { nombre: 'Extensión', ids: ['sociologia-rural'] },
+      { nombre: 'Educación sanitaria', ids: ['servicio-social'] },
+      { nombre: 'Ética', ids: ['etica-ciudadania', 'bioetica'] },
+      { nombre: 'Gestión de proyectos', ids: ['diseno-proyectos'] },
+      { nombre: 'Apropiación social del conocimiento', ids: ['servicio-social', 'trabajo-grado'] }
+    ], ['Semilleros', 'Grupos y proyectos de investigación', 'Organizaciones comunitarias', 'Instituciones públicas', 'Empresas', 'Proyectos de innovación', 'Trabajo de grado'])
+  };
+  Object.keys(RUTAS_FORMATIVAS).forEach(function (k) { RUTAS[k] = RUTAS_FORMATIVAS[k]; });
 
   Object.keys(RUTAS).forEach(function (k) {
     var r = RUTAS[k];

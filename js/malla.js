@@ -7,8 +7,9 @@
    · Barra de rutas con 3 pestañas:
        - Resultados de aprendizaje (NIP → NP1: RAP 1-3 · NP2: RAP 4-5)
        - Rutas de prerrequisitos (flechas de colores del Plan de Estudios)
-       - Rutas transversales (Rotaciones, Idioma, Investigación, Innovación,
-         Saber Pro, SISSU)
+       - Rutas formativas de profundización (Condición 3, Tabla 3.17): 5 redes
+         curriculares + articulación transversal; clic = campos de profundización
+         (cursos) y, abajo, escenarios y experiencias formativas
    · Rotaciones Clínicas I, II y III: en cada una el estudiante inscribe 2
      de los 6 cursos de rotación (TABLA 1 del Anexo 3.8), a su elección.
      Los 6 cursos se muestran en un banco bajo los periodos VIII–X.
@@ -323,7 +324,7 @@
         '</ul></aside>';
     } else {
       head =
-        '<p class="det-kicker">' + (r.def.grupo === 'prereq' ? 'Ruta de prerrequisitos' : 'Ruta transversal') + '</p>' +
+        '<p class="det-kicker">' + (r.def.grupo === 'prereq' ? 'Ruta de prerrequisitos' : r.def.grupo === 'rf' ? 'Ruta formativa de profundización · Red curricular' : 'Ruta transversal') + '</p>' +
         '<h3>' + esc(r.def.nombre) + (r.modulo ? ' · ' + esc(r.modulo.nombre) : '') + '</h3>';
       if (r.def.grupo === 'prereq') {
         var pasos = [], avisos = [];
@@ -337,10 +338,25 @@
         head += '<p class="det-lead">Cada curso es prerrequisito del siguiente de la misma línea: ' + pasos.join(' · ') + '.</p>' +
           avisos.map(function (t) { return '<p class="det-note"><span class="iconify" data-icon="lucide:info" data-width="12"></span> ' + t + '</p>'; }).join('');
       }
-      if (r.def.modulos) {
+      if (r.def.grupo === 'rf') {
+        /* Campos de profundización (clic = resalta los cursos de ese campo) */
+        var b0 = r.key.split('~')[0];
+        head += '<div class="rf-campos"><h4>Campos de profundización</h4><div class="rf-campos__list">' +
+          '<button type="button" class="rf-campo' + (r.modulo ? '' : ' is-on') + '" data-ruta-go="' + b0 + '"><b>Todos</b></button>' +
+          r.def.modulos.map(function (m, i) {
+            var on = r.modulo === m;
+            return '<button type="button" class="rf-campo' + (on ? ' is-on' : '') + (m.ids.length ? '' : ' is-sin') + '" data-ruta-go="' + b0 + '~' + i + '"' +
+              (m.nota ? ' title="' + esc(m.nota) + '"' : '') + '>' + esc(m.nombre) +
+              '<small>' + (m.ids.length ? m.ids.length + (m.ids.length === 1 ? ' curso' : ' cursos') : 'electivo / transversal') + '</small></button>';
+          }).join('') + '</div>' +
+          (r.modulo && r.modulo.nota ? '<p class="det-note"><span class="iconify" data-icon="lucide:info" data-width="12"></span> <strong>' + esc(r.modulo.nombre) + ':</strong> ' + esc(r.modulo.nota) + '.</p>' : '') +
+          '</div>';
+        extra = '<div class="rf-esc" style="--ruta-color:' + r.def.color + '"><h4><span class="iconify" data-icon="lucide:map-pin" data-width="13"></span> Escenarios y experiencias formativas</h4><div class="rf-esc__list">' +
+          r.def.escenarios.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div></div>';
+      } else if (r.def.modulos) {
         var base = r.key.split('~')[0];
         side =
-          '<aside class="det-side"><h4>Módulos Saber Pro</h4><ul class="det-raplist">' +
+          '<aside class="det-side"><h4>' + esc(r.def.ladoTitulo || 'Módulos Saber Pro') + '</h4><ul class="det-raplist">' +
             '<li><button type="button" data-ruta-go="' + base + '" style="--rap:' + r.def.color + '"><b>Todos</b> ' + r.def.ids.length + ' cursos</button></li>' +
             r.def.modulos.map(function (m, i) {
               return '<li><button type="button" data-ruta-go="' + base + '~' + i + '" style="--rap:' + m.color + '"><b>' + esc(m.nombre) + '</b> ' + m.ids.length + ' cursos</button></li>';
@@ -443,8 +459,8 @@
   }
 
   /* ── Activar / quitar ruta ──────────────────────────────────────── */
-  function activarRuta(key) {
-    if (ruta && ruta.key === key) { quitarRuta(); return; }
+  function activarRuta(key, sinAlternar) {
+    if (ruta && ruta.key === key) { if (!sinAlternar) quitarRuta(); return; }
     var r = getRuta(key); if (!r) return;
     ruta = r; pinnedId = null;
     if (/^rap|^np/.test(key)) setTab('rap'); else setTab(RUTAS[key.split('~')[0]].grupo);
@@ -530,7 +546,7 @@
     var go = e.target.closest('[data-goto]');
     if (go) { pinnedId = go.dataset.goto; enfocar(pinnedId); var el = elById.get(pinnedId); if (el) el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); return; }
     var rg = e.target.closest('[data-ruta-go]');
-    if (rg) { activarRuta(rg.dataset.rutaGo); return; }
+    if (rg) { activarRuta(rg.dataset.rutaGo, rg.classList.contains('rf-campo')); return; }
     if (e.target.closest('[data-unpin]')) { pinnedId = null; reposo(); return; }
     if (e.target.closest('[data-clear]')) { quitarRuta(); }
   });
