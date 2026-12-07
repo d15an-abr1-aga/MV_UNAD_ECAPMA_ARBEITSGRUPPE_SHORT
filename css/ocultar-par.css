@@ -1,0 +1,7 @@
+/* Oculta los recuadros "Criterio del Par Académico" + "Evidencia que Sustenta"
+   en todas las slides (C1–C3 usan .par-footer; C4–C9 usan la grilla de 2 recuadros).
+   Para volver a mostrarlos basta con quitar el <link> de este archivo. */
+.par-footer,
+.grid.grid-cols-2.shrink-0:has(> .border-unad-orange.rounded-r-lg):has(> .border-unad-green.rounded-r-lg) {
+  display: none !important;
+}

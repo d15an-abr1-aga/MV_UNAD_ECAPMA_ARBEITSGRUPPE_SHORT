@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="css/portada.css?v=1" />
 <link rel="stylesheet" href="css/c1-norma.css?v=2" />
 <link rel="stylesheet" href="css/fondo-unad.css?v=2" />
+<link rel="stylesheet" href="css/ocultar-par.css?v=1" />
 <link rel="stylesheet" href="css/ajuste-pantalla.css?v=5" />
 
 </head>
@@ -86,45 +87,6 @@
 
 <main class="slider-container" id="slider">
 
-    <!-- Diapositiva 1: Portada -->
-    <section class="slide" data-title="Portada">
-        <div class="glass-panel mv-portada">
-            <div class="mv-portada__info">
-            <span class="gsap-reveal px-4 py-1.5 rounded-full bg-unad-orange text-white t-caption font-bold uppercase tracking-wider mb-6 flex items-center gap-2 shadow-sm">
-                <span class="iconify animate-pulse" data-icon="lucide:sparkles" data-width="16"></span> C1
-            </span>
-            <h1 class="gsap-reveal font-display font-bold text-unad-teal dark:text-white mb-8 leading-[1.1] t-hero">Condición 1. Denominación del Programa</h1>
-
-            <div class="gsap-reveal grid grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl text-left bg-white/60 dark:bg-black/40 p-8 rounded-2xl border border-unad-teal/10 shadow-sm w-full">
-                <div class="flex items-start gap-3">
-                    <span class="iconify text-unad-teal mt-1 shrink-0" data-icon="lucide:graduation-cap" data-width="22"></span>
-                    <div><span class="block t-caption font-bold text-gray-500 uppercase">Programa:</span><span class="font-semibold t-body dark:text-gray-200">Medicina Veterinaria</span></div>
-                </div>
-                <div class="flex items-start gap-3">
-                    <span class="iconify text-unad-teal mt-1 shrink-0" data-icon="lucide:award" data-width="22"></span>
-                    <div><span class="block t-caption font-bold text-gray-500 uppercase">Nivel de formación:</span><span class="font-semibold t-body dark:text-gray-200">Pregrado Universitario</span></div>
-                </div>
-                <div class="flex items-start gap-3">
-                    <span class="iconify text-unad-orange mt-1 shrink-0" data-icon="lucide:badge-check" data-width="22"></span>
-                    <div><span class="block t-caption font-bold text-gray-500 uppercase">Título a otorgar:</span><span class="font-semibold t-body text-unad-teal dark:text-unad-orange">Médico(a) Veterinario(a)</span></div>
-                </div>
-                <div class="flex items-start gap-3">
-                    <span class="iconify text-unad-teal mt-1 shrink-0" data-icon="lucide:school" data-width="22"></span>
-                    <div><span class="block t-caption font-bold text-gray-500 uppercase">Escuela:</span><span class="font-semibold t-body dark:text-gray-200">ECAPMA</span></div>
-                </div>
-                <div class="flex items-start gap-3">
-                    <span class="iconify text-unad-teal mt-1 shrink-0" data-icon="lucide:laptop" data-width="22"></span>
-                    <div><span class="block t-caption font-bold text-gray-500 uppercase">Modalidad:</span><span class="font-semibold t-body dark:text-gray-200">Híbrida (Presencial-Virtual)</span></div>
-                </div>
-                <div class="col-span-2 md:col-span-1 flex items-start gap-3">
-                    <span class="iconify text-unad-teal mt-1 shrink-0" data-icon="lucide:building-2" data-width="22"></span>
-                    <div><span class="block t-caption font-bold text-gray-500 uppercase">Institución:</span><span class="font-semibold t-body dark:text-gray-200">UNAD</span></div>
-                </div>
-            </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Diapositiva 2: Equipo Curricular 1/2 (Perfiles 1 al 5) -->
 <section class="slide" data-title="Equipo Curricular (1/2)">
         <!-- EQUIPO CURRICULAR (sin numeración de slide) · capa visual c5/c6-visual.css + c123-visual.css (ajuste 27-nov-2026; contenido sin cambios) -->
@@ -134,7 +96,7 @@
                 <span class="iconify text-unad-orange" data-icon="lucide:users" data-width="32"></span>
                 Equipo curricular
             </h2>
-            <span class="t-caption text-gray-500 font-semibold uppercase tracking-wider">Decano + Líder + Perfiles 1 al 4</span>
+            <span class="t-caption text-gray-500 font-semibold uppercase tracking-wider">Decano + Líder + Perfiles</span>
         </div>
             <div class="min-h-0 overflow-y-auto custom-scroll gsap-reveal pr-2 flex flex-col v123-body" style="flex:1 1 auto">
                 <div class="v5 v6 v123 my-auto">
@@ -231,6 +193,45 @@
     </div>
 </section>
 
+    <!-- Diapositiva 1: Portada -->
+    <section class="slide" data-title="Portada">
+        <div class="glass-panel mv-portada">
+            <div class="mv-portada__info">
+            <span class="gsap-reveal px-4 py-1.5 rounded-full bg-unad-orange text-white t-caption font-bold uppercase tracking-wider mb-6 flex items-center gap-2 shadow-sm">
+                <span class="iconify animate-pulse" data-icon="lucide:sparkles" data-width="16"></span> C1
+            </span>
+            <h1 class="gsap-reveal font-display font-bold text-unad-teal dark:text-white mb-8 leading-[1.1] t-hero">Condición 1. Denominación del Programa</h1>
+
+            <div class="gsap-reveal grid grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl text-left bg-white/60 dark:bg-black/40 p-8 rounded-2xl border border-unad-teal/10 shadow-sm w-full">
+                <div class="flex items-start gap-3">
+                    <span class="iconify text-unad-teal mt-1 shrink-0" data-icon="lucide:graduation-cap" data-width="22"></span>
+                    <div><span class="block t-caption font-bold text-gray-500 uppercase">Programa:</span><span class="font-semibold t-body dark:text-gray-200">Medicina Veterinaria</span></div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="iconify text-unad-teal mt-1 shrink-0" data-icon="lucide:award" data-width="22"></span>
+                    <div><span class="block t-caption font-bold text-gray-500 uppercase">Nivel de formación:</span><span class="font-semibold t-body dark:text-gray-200">Pregrado Universitario</span></div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="iconify text-unad-orange mt-1 shrink-0" data-icon="lucide:badge-check" data-width="22"></span>
+                    <div><span class="block t-caption font-bold text-gray-500 uppercase">Título a otorgar:</span><span class="font-semibold t-body text-unad-teal dark:text-unad-orange">Médico(a) Veterinario(a)</span></div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="iconify text-unad-teal mt-1 shrink-0" data-icon="lucide:school" data-width="22"></span>
+                    <div><span class="block t-caption font-bold text-gray-500 uppercase">Escuela:</span><span class="font-semibold t-body dark:text-gray-200">ECAPMA</span></div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="iconify text-unad-teal mt-1 shrink-0" data-icon="lucide:laptop" data-width="22"></span>
+                    <div><span class="block t-caption font-bold text-gray-500 uppercase">Modalidad:</span><span class="font-semibold t-body dark:text-gray-200">Híbrida (Presencial-Virtual)</span></div>
+                </div>
+                <div class="col-span-2 md:col-span-1 flex items-start gap-3">
+                    <span class="iconify text-unad-teal mt-1 shrink-0" data-icon="lucide:building-2" data-width="22"></span>
+                    <div><span class="block t-caption font-bold text-gray-500 uppercase">Institución:</span><span class="font-semibold t-body dark:text-gray-200">UNAD</span></div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
 <!-- Diapositiva: Alineación taxonómica y legal + Incidencia de la normatividad (combinadas · 05-dic-2026) · requiere css/c1-norma.css?v=2 -->
     <section class="slide" data-accent="navy" data-title="Alineación Taxonómica y Normatividad">
         <div class="glass-panel">
@@ -288,13 +289,13 @@
                     <div class="v1-ficha">
                         <section class="v1-ficha__sec v5-in">
                             <h3 class="v1-ficha__h"><span class="iconify" data-icon="lucide:id-card" data-width="18"></span> Identificación general del programa</h3>
-                            <div class="v1-facts"><div class="v1-fact v1-fact--wide"><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:landmark" data-width="16"></span></span><div><p class="v1-fact__l">Institución</p><p class="v1-fact__v">Universidad Nacional Abierta y a Distancia -- UNAD</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:map-pin" data-width="16"></span></span><div><p class="v1-fact__l">Domicilio principal</p><p class="v1-fact__v">Calle 14 sur # 14 -- 23, Piso 5° Bogotá D.C.</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:phone" data-width="16"></span></span><div><p class="v1-fact__l">Teléfono institucional</p><p class="v1-fact__v">601 375 9500</p></div></div><div class="v1-fact v1-fact--hl"><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:stethoscope" data-width="16"></span></span><div><p class="v1-fact__l">Nombre del programa:</p><p class="v1-fact__v">Medicina Veterinaria</p></div></div><div class="v1-fact v1-fact--hl"><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:award" data-width="16"></span></span><div><p class="v1-fact__l">Título que otorga:</p><p class="v1-fact__v">Médico(a) Veterinario(a)</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:monitor-smartphone" data-width="16"></span></span><div><p class="v1-fact__l">Modalidad</p><p class="v1-fact__v">Híbrida (presencial -- virtual)</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:cpu" data-width="16"></span></span><div><p class="v1-fact__l">Inclusión de tecnología:</p><p class="v1-fact__v">Sí</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:graduation-cap" data-width="16"></span></span><div><p class="v1-fact__l">Nivel académico / formación</p><p class="v1-fact__v">Pregrado / Universitario</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:calendar" data-width="16"></span></span><div><p class="v1-fact__l">Duración estimada:</p><p class="v1-fact__v">10 Periodos académicos</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:layers" data-width="16"></span></span><div><p class="v1-fact__l">Campos de formación (CINE 2013) · Campo amplio</p><p class="v1-fact__v">Agropecuario, Silvicultura, Pesca y Veterinaria</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:tag" data-width="16"></span></span><div><p class="v1-fact__l">Campo específico</p><p class="v1-fact__v">Veterinaria</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:repeat" data-width="16"></span></span><div><p class="v1-fact__l">Periodicidad de admisión:</p><p class="v1-fact__v">Periodo Académico</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:map" data-width="16"></span></span><div><p class="v1-fact__l">Cobertura del programa:</p><p class="v1-fact__v">Nacional (en 8 centros)</p></div></div></div>
+                            <div class="v1-facts"><div class="v1-fact v1-fact--wide"><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:landmark" data-width="16"></span></span><div><p class="v1-fact__l">Institución</p><p class="v1-fact__v">Universidad Nacional Abierta y a Distancia -- UNAD</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:map-pin" data-width="16"></span></span><div><p class="v1-fact__l">Domicilio principal</p><p class="v1-fact__v">Calle 14 sur # 14 -- 23, Piso 5° Bogotá D.C.</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:phone" data-width="16"></span></span><div><p class="v1-fact__l">Teléfono institucional</p><p class="v1-fact__v">601 375 9500</p></div></div><div class="v1-fact v1-fact--hl"><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:stethoscope" data-width="16"></span></span><div><p class="v1-fact__l">Nombre del programa:</p><p class="v1-fact__v">Medicina Veterinaria</p></div></div><div class="v1-fact v1-fact--hl"><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:award" data-width="16"></span></span><div><p class="v1-fact__l">Título que otorga:</p><p class="v1-fact__v">Médico(a) Veterinario(a)</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:monitor-smartphone" data-width="16"></span></span><div><p class="v1-fact__l">Modalidad</p><p class="v1-fact__v">Híbrida (Presencial - Virtual)</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:cpu" data-width="16"></span></span><div><p class="v1-fact__l">Inclusión de tecnología:</p><p class="v1-fact__v">Sí</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:graduation-cap" data-width="16"></span></span><div><p class="v1-fact__l">Nivel académico / formación</p><p class="v1-fact__v">Pregrado / Universitario</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:calendar" data-width="16"></span></span><div><p class="v1-fact__l">Duración estimada:</p><p class="v1-fact__v">10 Periodos académicos</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:layers" data-width="16"></span></span><div><p class="v1-fact__l">Campos de formación (CINE 2013) · Campo amplio</p><p class="v1-fact__v">Agropecuario, Silvicultura, Pesca y Veterinaria</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:tag" data-width="16"></span></span><div><p class="v1-fact__l">Campo específico</p><p class="v1-fact__v">Veterinaria</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:repeat" data-width="16"></span></span><div><p class="v1-fact__l">Periodicidad de admisión:</p><p class="v1-fact__v">Periodo Académico</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:map" data-width="16"></span></span><div><p class="v1-fact__l">Cobertura del programa:</p><p class="v1-fact__v">Nacional</p></div></div></div>
                         </section>
                         <section class="v1-ficha__sec v1-ficha__sec--b v5-in">
                             <h3 class="v1-ficha__h"><span class="iconify" data-icon="lucide:layers" data-width="18"></span> Créditos, prácticas y responsables</h3>
                             <div class="v1-cred"><p class="v1-fact__l" style="grid-column:1/-1">Créditos académicos (Total: 174) · Distribución · Cantidad · %</p><div class="v1-donut v5-in" style="--a:86"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="v1-donut__bg" cx="60" cy="60" r="48"/><circle class="v1-donut__a" cx="60" cy="60" r="48" pathLength="100"/><circle class="v1-donut__b" cx="60" cy="60" r="48" pathLength="100"/></svg><div class="v1-donut__c"><b data-v6-count="174">174</b><small>créditos</small></div></div>
                             <ul class="v1-legend"><li><i style="background:#00445B"></i><span>Créditos obligatorios</span><b>150</b><em>86%</em></li><li><i style="background:#D26714"></i><span>Créditos electivos</span><b>24</b><em>14%</em></li></ul></div>
-                            <div class="v1-facts v1-facts--2"><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:languages" data-width="16"></span></span><div><p class="v1-fact__l">Requisito segunda lengua</p>No<p class="v1-fact__v"><strong>Idioma:</strong> Inglés · <strong>Nivel:</strong> B2</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:users" data-width="16"></span></span><div><p class="v1-fact__l">Escenario de práctica: Sí</p><p class="v1-fact__v"><strong>Estudiantes 1er semestre:</strong> 30</p></div></div><div class="v1-fact v1-fact--wide"><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:building-2" data-width="16"></span></span><div><p class="v1-fact__l">Escuela:</p><p class="v1-fact__v">Escuela de Ciencias Agrícolas, Pecuarias y del Medio Ambiente - ECAPMA</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:user-check" data-width="16"></span></span><div><p class="v1-fact__l">Decano de la Escuela</p><p class="v1-fact__v">Jordano Salamanca Bastidas</p></div></div><div class="v1-fact v1-fact--wide"><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:mail" data-width="16"></span></span><div><p class="v1-fact__l">Correo escuela</p><p class="v1-fact__v">Escuela.agricolas@unad.edu.co</p></div></div><div class="v1-fact v1-fact--wide"><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:star" data-width="16"></span></span><div><p class="v1-fact__l">Líder Nacional del Programa:</p><p class="v1-fact__v">Viviana Vanadia Villamil Reyes</p></div></div></div>
+                           <div class="v1-facts v1-facts--2"><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:users" data-width="16"></span></span><div><p class="v1-fact__l">Escenario de práctica: Sí</p><p class="v1-fact__v"><strong>Estudiantes 1er semestre:</strong> 40</p></div></div><div class="v1-fact "><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:user-check" data-width="16"></span></span><div><p class="v1-fact__l">Decano de la Escuela</p><p class="v1-fact__v">Jordano Salamanca Bastidas</p></div></div><div class="v1-fact v1-fact--wide"><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:building-2" data-width="16"></span></span><div><p class="v1-fact__l">Escuela:</p><p class="v1-fact__v">Escuela de Ciencias Agrícolas, Pecuarias y del Medio Ambiente - ECAPMA</p></div></div><div class="v1-fact v1-fact--wide"><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:mail" data-width="16"></span></span><div><p class="v1-fact__l">Correo escuela</p><p class="v1-fact__v">Escuela.agricolas@unad.edu.co</p></div></div><div class="v1-fact v1-fact--wide"><span class="v1-fact__ico"><span class="iconify" data-icon="lucide:star" data-width="16"></span></span><div><p class="v1-fact__l">Líder Nacional del Programa:</p><p class="v1-fact__v">Viviana Vanadia Villamil Reyes</p></div></div></div>
                         </section>
                     </div>
                 </div>
