@@ -31,6 +31,7 @@
 <script src="js/nav.js" defer></script>
 <link rel="stylesheet" href="css/portada.css?v=1" />
 <link rel="stylesheet" href="css/c1-rap.css?v=2" />
+<link rel="stylesheet" href="css/c3-nucleos.css?v=1" />
 <link rel="stylesheet" href="css/ajuste-pantalla.css?v=5" />
 </head>
 <body>
@@ -522,78 +523,68 @@
         </div>
     </section>
 
-    <!-- Diapositiva 6: Núcleos Problémicos (NP) y Competencias -->
-    <section class="slide" data-title="Núcleos y Competencias">
+    <!-- Diapositiva 6: Núcleos Problémicos (NP) (rediseño 07-dic-2026: solo NIP y NP, con imágenes interactivas; textos de las hojas Consistencia Curricular y NIP-NP, Anexo 3.8) · requiere css/c3-nucleos.css?v=1 y js/c3-nucleos.js?v=1 · imágenes en assets/np/ -->
+    <section class="slide" data-title="Núcleos Problémicos">
         <div class="glass-panel">
             <div class="slide-head gsap-reveal">
                 <h2 class="role-title text-unad-navy dark:text-white">
                     <span class="iconify text-unad-orange" data-icon="lucide:layers" data-width="32"></span>
-                    Núcleos Problémicos (NP) y Competencias
+                    Núcleos Problémicos (NP)
                 </h2>
-                <span class="role-label slide-tag bg-unad-teal text-white">2 NP · 4 Competencias</span>
+                <span class="role-label slide-tag bg-unad-teal text-white">1 NIP · 2 NP</span>
             </div>
 
-            <div class="flex-1 min-h-0 overflow-y-auto custom-scroll gsap-reveal w-full">
-                <div class="min-h-full flex items-center justify-center">
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 max-w-6xl w-full">
+            <div class="flex-1 min-h-0 overflow-y-auto custom-scroll gsap-reveal w-full pr-1 flex flex-col">
+                <div class="np3 my-auto" data-np3>
 
-                        <!-- NP 1 -->
-                        <div class="bg-white/75 dark:bg-black/45 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden hover-card flex flex-col">
-                            <div class="bg-gradient-to-r from-unad-teal to-unad-navy text-white px-5 py-4 flex items-start gap-3">
-                                <span class="iconify shrink-0 mt-0.5" data-icon="lucide:stethoscope" data-width="28"></span>
-                                <div>
-                                    <p class="t-micro font-bold uppercase tracking-widest text-white/85 mb-0.5">Núcleo Problémico 1</p>
-                                    <h3 class="font-display font-bold t-body leading-snug">Procesos de salud-enfermedad, diagnóstico y atención veterinaria</h3>
-                                </div>
-                            </div>
-                            <div class="p-5 flex flex-col gap-4 flex-1">
-
-                                <div class="bg-unad-teal/5 border-l-[3px] border-unad-teal/50 p-3 rounded-r-lg">
-                                    <span class="t-caption font-bold text-unad-teal uppercase tracking-widest block mb-1">Competencia 1</span>
-                                    <p class="t-small text-gray-800 dark:text-gray-200 leading-snug">
-                                        Comprende los procesos biológicos, fisiológicos, inmunológicos y patológicos que intervienen en la salud y la enfermedad animal, interpretando sus manifestaciones y sustentando la toma de decisiones en la práctica veterinaria.
-                                    </p>
-                                </div>
-
-                                <div class="bg-unad-teal/5 border-l-[3px] border-unad-teal/50 p-3 rounded-r-lg">
-                                    <span class="t-caption font-bold text-unad-teal uppercase tracking-widest block mb-1">Competencia 2</span>
-                                    <p class="t-small text-gray-800 dark:text-gray-200 leading-snug">
-                                        Desarrolla procedimientos clínicos, terapéuticos, anestésicos y quirúrgicos con fundamento científico y técnico, integrando el método clínico veterinario (anamnesis, examen clínico, ayudas diagnósticas y evidencia) en el diagnóstico, pronóstico, tratamiento y seguimiento de las alteraciones de la salud animal, garantizando el bienestar animal, la bioseguridad, la ética profesional y la normatividad vigente.
-                                    </p>
-                                </div>
-
-                            </div>
+                    <div class="np3-nip">
+                        <span class="np3-nip__i"><span class="iconify" data-icon="lucide:target" data-width="26"></span></span>
+                        <div>
+                            <p class="np3-nip__k">Núcleo Integrador de Problema (NIP)</p>
+                            <p class="np3-nip__t">Gestión integral de la salud y el bienestar animal, la salud pública veterinaria y la sostenibilidad de los sistemas pecuarios y los ecosistemas en la interfaz animal-humano-ambiente.</p>
                         </div>
+                    </div>
+                    <div class="np3-links" aria-hidden="true"><span></span><span></span></div>
+
+                    <div class="np3-grid">
+                        <!-- NP 1 -->
+                        <article class="np3-np" style="--c:#00445B;--c2:#01333F" data-np3-np>
+                            <div class="np3-ph" data-np3-ms="4200">
+                                <figure class="np3-f"><img src="assets/np/np1-anatomia.jpg" alt="Estudiantes con modelo anatómico de un perro" loading="lazy"><figcaption>Fundamentos biológicos y morfofisiológicos</figcaption></figure>
+                                <figure class="np3-f"><img src="assets/np/np1-simulacion.jpg" alt="Estudiantes en simulación clínica con un paciente canino" loading="lazy"><figcaption>Método clínico y simulación</figcaption></figure>
+                                <figure class="np3-f"><img src="assets/np/np1-clinica.jpg" alt="Docente y estudiantes atendiendo un paciente canino" loading="lazy"><figcaption>Diagnóstico y atención veterinaria</figcaption></figure>
+                                <span class="np3-ph__tag"><span class="iconify" data-icon="lucide:stethoscope" data-width="16"></span> NP1</span>
+                                <span class="np3-dots"></span>
+                            </div>
+                            <div class="np3-body">
+                                <p class="np3-k">Núcleo Problémico 1</p>
+                                <h3 class="np3-h">Procesos de salud-enfermedad, diagnóstico y atención veterinaria</h3>
+                                <div class="np3-man"><p class="np3-man__k"><span class="iconify" data-icon="lucide:alert-triangle" data-width="14"></span> Manifestación del problema</p><p>Necesidad de comprender e intervenir los procesos de salud-enfermedad y bienestar animal mediante fundamentos biológicos, diagnóstico y atención veterinaria basada en evidencia.</p></div>
+                                <blockquote class="np3-q"><span class="np3-q__k">Pregunta problematizadora</span>¿Cómo integrar los fundamentos biológicos, fisiológicos, inmunológicos, etiológicos y fisiopatológicos con el método clínico, las ayudas diagnósticas y los procedimientos veterinarios para comprender e intervenir las alteraciones de la salud animal en diferentes especies y contextos de práctica?</blockquote>
+                                <p class="np3-n"><b data-np3-count="28">28</b> cursos del plan de estudios tributan a este núcleo</p>
+                            </div>
+                        </article>
 
                         <!-- NP 2 -->
-                        <div class="bg-white/75 dark:bg-black/45 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden hover-card flex flex-col">
-                            <div class="bg-gradient-to-r from-unad-green to-emerald-700 text-white px-5 py-4 flex items-start gap-3">
-                                <span class="iconify shrink-0 mt-0.5" data-icon="lucide:globe" data-width="28"></span>
-                                <div>
-                                    <p class="t-micro font-bold uppercase tracking-widest text-white/85 mb-0.5">Núcleo Problémico 2</p>
-                                    <h3 class="font-display font-bold t-body leading-snug">Salud poblacional, bienestar y sostenibilidad de los sistemas pecuarios</h3>
-                                </div>
+                        <article class="np3-np" style="--c:#035B3B;--c2:#024A30" data-np3-np>
+                            <div class="np3-ph" data-np3-ms="4200">
+                                <figure class="np3-f"><img src="assets/np/np2-pecuario.jpg" alt="Médica veterinaria revisando ganado en un sistema estabulado" loading="lazy"><figcaption>Sistemas pecuarios sostenibles</figcaption></figure>
+                                <figure class="np3-f"><img src="assets/np/np2-bienestar.jpg" alt="Vaca y ternero en pastoreo" loading="lazy"><figcaption>Bienestar de las poblaciones animales</figcaption></figure>
+                                <figure class="np3-f"><img src="assets/np/np2-salud-publica.jpg" alt="Niña y perro con tapabocas" loading="lazy"><figcaption>Salud pública veterinaria · Una Salud</figcaption></figure>
+                                <figure class="np3-f"><img src="assets/np/np2-fauna.jpg" alt="Equipo veterinario atendiendo un jaguar" loading="lazy"><figcaption>Interfaz animal-humano-ambiente</figcaption></figure>
+                                <span class="np3-ph__tag"><span class="iconify" data-icon="lucide:globe" data-width="16"></span> NP2</span>
+                                <span class="np3-dots"></span>
                             </div>
-                            <div class="p-5 flex flex-col gap-4 flex-1">
-
-                                <div class="bg-unad-green/5 border-l-[3px] border-unad-green/50 p-3 rounded-r-lg">
-                                    <span class="t-caption font-bold text-unad-green uppercase tracking-widest block mb-1">Competencia 3</span>
-                                    <p class="t-small text-gray-800 dark:text-gray-200 leading-snug">
-                                        Establece los factores epidemiológicos, sanitarios y ambientales asociados a la ocurrencia y transmisión de enfermedades animales y zoonóticas, sustentando acciones de prevención, vigilancia y control orientadas al fortalecimiento de la sanidad animal y la protección de la salud pública.
-                                    </p>
-                                </div>
-
-                                <div class="bg-unad-green/5 border-l-[3px] border-unad-green/50 p-3 rounded-r-lg">
-                                    <span class="t-caption font-bold text-unad-green uppercase tracking-widest block mb-1">Competencia 4</span>
-                                    <p class="t-small text-gray-800 dark:text-gray-200 leading-snug">
-                                        Integra factores sanitarios, nutricionales, genéticos, reproductivos y de bienestar animal, evaluando condiciones de salud en poblaciones animales y sustentando decisiones veterinarias orientadas al bienestar, la prevención de riesgos y la sostenibilidad de los sistemas pecuarios, en articulación con el enfoque Una sola Salud (One Health).
-                                    </p>
-                                </div>
-
+                            <div class="np3-body">
+                                <p class="np3-k">Núcleo Problémico 2</p>
+                                <h3 class="np3-h">Salud poblacional, bienestar y sostenibilidad de los sistemas pecuarios</h3>
+                                <div class="np3-man"><p class="np3-man__k"><span class="iconify" data-icon="lucide:alert-triangle" data-width="14"></span> Manifestación del problema</p><p>Necesidad de prevenir y gestionar riesgos sanitarios en poblaciones animales y sistemas pecuarios, articulando salud pública veterinaria, bienestar, sostenibilidad y la interfaz animal-humano-ambiente.</p></div>
+                                <blockquote class="np3-q"><span class="np3-q__k">Pregunta problematizadora</span>¿Cómo evaluar los factores epidemiológicos, sanitarios, nutricionales, genéticos, reproductivos, productivos, sociales y ambientales que afectan la salud y el bienestar de las poblaciones animales, con el fin de sustentar acciones de salud pública veterinaria y formular alternativas que contribuyan a la sostenibilidad de los sistemas pecuarios desde el enfoque Una Salud?</blockquote>
+                                <p class="np3-n"><b data-np3-count="19">19</b> cursos del plan de estudios tributan a este núcleo</p>
                             </div>
-                        </div>
-
+                        </article>
                     </div>
+                    <p class="np3-src">Fuente: Anexo 3.8 · Consistencia Curricular, hojas NIP-NP y Consistencia Curricular (2026). Los 47 cursos disciplinares se distribuyen entre los dos núcleos según el RAP al que tributan.</p>
                 </div>
             </div>
 
@@ -609,6 +600,7 @@
             </div>
         </div>
     </section>
+
     
   <!-- Diapositiva 7: Alineación Competencias / RAPs (rediseño 05-dic-2026) · requiere css/c1-rap.css?v=3 y js/c1-rap.js?v=1 -->
 <section class="slide" data-title="Alineación Curricular" data-fit-max="1.55">
@@ -890,6 +882,7 @@
 <script src="js/c5-visual.js?v=4" defer></script>
 <script src="js/c6-visual.js?v=3" defer></script>
 <script src="js/c1-rap.js?v=1" defer></script>
+<script src="js/c3-nucleos.js?v=1" defer></script>
 <script src="js/ajuste-pantalla.js?v=5" defer></script>
 </body>
 </html>
