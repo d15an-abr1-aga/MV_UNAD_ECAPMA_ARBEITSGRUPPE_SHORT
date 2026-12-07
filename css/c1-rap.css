@@ -80,3 +80,23 @@
 .rp1-dots{margin-top:-.15rem}
 @media (max-width:1100px){.rp1-left{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.rp1-left{grid-template-columns:1fr}}
+
+/* ── v4 · 07-dic-2026: competencias ARRIBA, detalle del RAP abajo; cursos plegados en un botón ── */
+.rp1-right{order:0}
+.rp1-net{border-top:0;padding-top:0}
+.rp1 .rp1-net__k{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;flex-wrap:wrap;gap:.4rem;max-width:100%;padding:.4rem .5rem .4rem .8rem;border-radius:999px;
+  background:color-mix(in srgb,var(--c) 9%,#fff);border:1px solid color-mix(in srgb,var(--c) 30%,#fff);color:var(--c);
+  font:800 .74em/1.2 Montserrat,sans-serif!important;letter-spacing:.04em;text-transform:uppercase;transition:background .25s,color .25s,transform .25s}
+.rp1 .rp1-net__k:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--c) 16%,#fff)}
+.rp1 .rp1-net__k:focus-visible{outline:2px solid #D26714;outline-offset:2px}
+.rp1-net__cp{margin-left:.2rem}
+.rp1-net__chev{display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--c);color:#fff;font-size:.95em;transition:transform .3s}
+.rp1-net__chev::before{content:"▾"}
+.rp1-chips{display:none;margin-top:.55rem}
+.rp1.rp1--cursos .rp1-chips{display:flex}
+.rp1.rp1--cursos .rp1-net__chev{transform:rotate(180deg)}
+.rp1.rp1--cursos .rp1 .rp1-net__k,.rp1.rp1--cursos .rp1-net__k{background:var(--c);color:#fff}
+.rp1.rp1--cursos .rp1-net__k .rp1-net__cp{background:rgba(255,255,255,.2);color:#fff}
+.rp1.rp1--cursos .rp1-net__k .rp1-net__chev{background:#fff;color:var(--c)}
+.rp1:not(.rp1--cursos) .rp1-ch{animation:none!important}
+.dark .rp1 .rp1-net__k{background:color-mix(in srgb,var(--c) 25%,#0f2c36);color:#fff}
