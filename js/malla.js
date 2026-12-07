@@ -46,6 +46,8 @@
   var RAP = D.RAP || {}, NUC = D.NUCLEOS || {}, RUTAS = D.RUTAS || {};
   var COMP = D.COMPETENCIAS || {}, EVID = D.EVIDENCIAS || {}, NIP = D.NIP || '';
   var NOTA_ROT = D.NOTA_ROTACIONES || '';
+  var ELEC = D.ELECTIVOS || {};
+  function grupoElectivo(id) { var m = /^elec-(de|dc|ibc|fc)-/.exec(id || ''); return m ? m[1] : null; }
 
   /* ── Índices ─────────────────────────────────────────────────────── */
   var cursoById = new Map();      // id → datos + periodo
@@ -171,7 +173,11 @@
   var pinnedId = null;
   var tabActiva = 'rap';
 
+  function resaltarSeccion(g) {
+    document.querySelectorAll('[data-elec]').forEach(function (el) { el.classList.toggle('is-hl', !!g && el.dataset.elec === g); });
+  }
   function limpiarClases() {
+    resaltarSeccion(null);
     mallaEl.classList.remove('has-focus', 'has-ruta');
     mallaEl.querySelectorAll('.curso, .curso__area').forEach(function (el) {
       el.classList.remove('is-active', 'is-prereq', 'is-dep', 'is-pinned', 'is-ruta', 'is-control', 'has-hit');
@@ -375,6 +381,27 @@
       '</div>' + side + '</div>' + extra;
   }
 
+  /* Opciones de un curso electivo (DE, DC, IBC o CFC) */
+  function htmlElectivo(g, c) {
+    var e = ELEC[g]; if (!e) return '';
+    var cuerpo;
+    if (e.lineas) {
+      cuerpo = '<div class="det-elec__lineas">' + e.lineas.map(function (l) {
+        return '<div class="det-elec__linea" style="--lc:' + l.color + '"><h5>' + esc(l.nombre) + '</h5><ul>' +
+          l.cursos.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+      }).join('') + '</div>';
+    } else {
+      cuerpo = '<div class="det-elec__list">' + e.cursos.map(function (x) {
+        return '<span class="det-elec__item' + (x.otro ? ' is-otro' : '') + '"><b>' + esc(x.tag) + '</b>' + esc(x.nombre) +
+          (x.codigo ? '<small>' + esc(x.codigo) + '</small>' : '') + '</span>';
+      }).join('') + '</div>';
+    }
+    return '<div class="det-elec" data-elec-of="' + g + '"><h4><span class="iconify" data-icon="lucide:list-checks" data-width="13"></span> ' +
+      (e.lineas ? 'Cursos que puede tomar según la línea de profundización elegida' : 'Cursos que el estudiante puede elegir') + ' · ' + esc(e.titulo) + '</h4>' +
+      cuerpo + (e.nota ? '<p class="det-note"><span class="iconify" data-icon="lucide:info" data-width="12"></span> ' + esc(e.nota) + '</p>' : '') +
+      '<button type="button" class="det-elec__go" data-elec-go="' + g + '"><span class="iconify" data-icon="lucide:arrow-down" data-width="13"></span> Ver en la sección «' + esc(e.seccion) + '»</button></div>';
+  }
+
   function htmlCurso(id) {
     var c = cursoById.get(id); if (!c) return '';
     var pre = Array.from(cadena(id, PRE)).sort(function (a, b) { return cursoById.get(a).periodoIndex - cursoById.get(b).periodoIndex; });
@@ -417,7 +444,7 @@
         '<div><h4>Aporta a</h4>' + (raps ? '<div class="det-chips">' + raps + '</div>' : '<p class="det-muted">Sin RAP asociado en la matriz de consistencia.</p>') + '</div>' +
         '<div><h4><span class="det-dot det-dot--pre"></span>Requiere haber cursado</h4>' + (pre.length ? '<div class="det-chips">' + pre.map(function (x) { return chip(x, 'is-pre'); }).join('') + '</div>' : '<p class="det-muted">' + (esRot ? 'Sin prerrequisito de curso: aplica la regla del 80 % de créditos.' : 'No tiene prerrequisitos.') + '</p>') + '</div>' +
         '<div><h4><span class="det-dot det-dot--dep"></span>Habilita</h4>' + (dep.length ? '<div class="det-chips">' + dep.map(function (x) { return chip(x, 'is-dep'); }).join('') + '</div>' : '<p class="det-muted">No es prerrequisito de otros cursos.</p>') + '</div>' +
-      '</div>' + rapsHijos +
+      '</div>' + rapsHijos + (grupoElectivo(id) ? htmlElectivo(grupoElectivo(id), c) : '') +
       (pinned ? '' : '<p class="det-note">Haz click para fijar el curso.</p>') +
     '</div>';
   }
@@ -450,6 +477,7 @@
     cadena(id, PRE).forEach(function (x) { marcar(x, 'is-prereq'); });
     cadena(id, dependientes).forEach(function (x) { marcar(x, 'is-dep'); });
     renderDetalle(htmlCurso(id));
+    resaltarSeccion(grupoElectivo(id));
   }
 
   function reposo() {
@@ -547,6 +575,8 @@
     if (go) { pinnedId = go.dataset.goto; enfocar(pinnedId); var el = elById.get(pinnedId); if (el) el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); return; }
     var rg = e.target.closest('[data-ruta-go]');
     if (rg) { activarRuta(rg.dataset.rutaGo, rg.classList.contains('rf-campo')); return; }
+    var eg = e.target.closest('[data-elec-go]');
+    if (eg) { var dest = document.querySelector('[data-elec="' + eg.dataset.elecGo + '"]'); if (dest) dest.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (e.target.closest('[data-unpin]')) { pinnedId = null; reposo(); return; }
     if (e.target.closest('[data-clear]')) { quitarRuta(); }
   });

@@ -27,6 +27,18 @@
 <script src="js/nav.js"></script>
 
 <style>
+  /* ════════════ Identidad gráfica UNAD · ECAPMA ════════════ */
+  :root { --u-azul:#03658C; --u-verde:#40C632; --u-oro:#F2A922; --u-naranja:#F26716; --u-negro:#0D0D0D; }
+  .brand-bar { height:4px; border-radius:999px; background: linear-gradient(90deg, var(--u-azul) 0 30%, var(--u-verde) 30% 55%, var(--u-oro) 55% 78%, var(--u-naranja) 78% 100%); opacity:.9; }
+  .glass.has-brand { position:relative; overflow:hidden; }
+  .glass.has-brand::before { content:""; position:absolute; left:0; right:0; top:0; height:3px; background: linear-gradient(90deg, var(--u-azul), var(--u-verde) 40%, var(--u-oro) 70%, var(--u-naranja)); opacity:.85; }
+  .hero__logo { display:block; height: clamp(3rem, 4.6vw, 4.4rem); width:auto; }
+  html.dark .hero__logo { background:#fff; border-radius:.6rem; padding:.3rem .6rem; }
+  .hero__brand { display:flex; flex-direction:column; align-items:flex-end; gap:.45rem; }
+  .hero__dots { display:inline-flex; gap:3px; margin-right:.45rem; vertical-align:middle; }
+  .hero__dots i { width:6px; height:6px; border-radius:50%; background: var(--u-naranja); display:block; }
+  .hero__dots i:nth-child(n+4) { background: var(--u-verde); }
+
   /* ════════════ Base de página ════════════ */
   html, body {
     background-color:#EAEAEA; color:#01333F;
@@ -46,7 +58,7 @@
 
   .orb { position:fixed; border-radius:50%; filter:blur(140px); z-index:0; opacity:.6; pointer-events:none; }
   .orb--navy   { background:#00445B; animation: float1 20s ease-in-out infinite; }
-  .orb--green  { background:#035B3B; animation: float2 28s ease-in-out infinite reverse; opacity:.35; }
+  .orb--green  { background:#40C632; animation: float2 28s ease-in-out infinite reverse; opacity:.35; }
   .orb--orange { background:#D26714; animation: float2 25s ease-in-out infinite reverse; opacity:.4; }
   @keyframes float1 { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(5vw,5vh) scale(1.1);} }
   @keyframes float2 { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(-5vw,-5vh) scale(1.1);} }
@@ -74,7 +86,7 @@
     display:flex; align-items:center; justify-content:space-between; gap: .5rem 2rem; flex-wrap: wrap;
     padding: 0 .25rem;
   }
-  .hero__eyebrow { font-family:'Montserrat',sans-serif; font-size:.68rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:#D26714; margin:0 0 .2rem; }
+  .hero__eyebrow { font-family:'Montserrat',sans-serif; font-size:.68rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--u-naranja); margin:0 0 .2rem; }
   .hero h1 { font-family:'Montserrat',sans-serif; font-weight:800; font-size: clamp(1.3rem, 2.2vw, 1.75rem); color:#01333F; margin:0; line-height:1.1; }
   html.dark .hero h1 { color:#fff; }
   .hero__title { display:flex; align-items:baseline; gap:.9rem; flex-wrap:wrap; }
@@ -86,7 +98,7 @@
     padding:.3rem .65rem; border-radius:999px;
     background: rgba(255,255,255,.7); border:1px solid rgba(0,68,91,.1);
   }
-  .totales b { font-family:'Montserrat',sans-serif; font-weight:800; color:#00445B; font-size:.82rem; margin-right:.15rem; }
+  .totales b { font-family:'Montserrat',sans-serif; font-weight:800; color:var(--u-azul); font-size:.82rem; margin-right:.15rem; }
   html.dark .totales span { background: rgba(0,0,0,.3); border-color: rgba(255,255,255,.1); color:#cbd5e1; }
   html.dark .totales b { color:#D26714; }
 
@@ -104,7 +116,7 @@
   }
   html.dark .tab { color:#cbd5e1; }
   .tab:hover { background: rgba(0,68,91,.08); }
-  .tab.is-active { background:#00445B; color:#fff; box-shadow: 0 4px 12px -4px rgba(0,68,91,.5); }
+  .tab.is-active { background:var(--u-azul); color:#fff; box-shadow: 0 4px 12px -4px rgba(3,101,140,.55); }
   html.dark .tab.is-active { background:#D26714; }
 
   .legend { display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; font-size:.68rem; color:#475569; }
@@ -349,6 +361,34 @@
   .rf-esc__list span::before { content:""; width:7px; height:7px; border-radius:50%; background: var(--ruta-color); }
   html.dark .rf-esc__list span { background: rgba(0,0,0,.35); color:#e2e8f0; }
 
+  /* Electivos: opciones en el panel de detalle y resaltado de la sección */
+  .electivos-cols.electivos-cols--2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .block-title.block-title--fc { background: var(--u-azul, #03658C); }
+  .e-list.e-list--fc { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .e-list--fc .e-item:nth-last-child(-n+2) { border-bottom:none; }
+  [data-elec] { transition: box-shadow .3s, transform .3s; border-radius:.75rem; }
+  [data-elec].is-hl { box-shadow: 0 0 0 3px var(--u-naranja, #F26716), 0 12px 26px -12px rgba(242,103,22,.55); }
+  .det-elec { margin-top:.9rem; padding-top:.75rem; border-top:1px solid rgba(0,68,91,.12); }
+  html.dark .det-elec { border-color: rgba(255,255,255,.1); }
+  .det-elec h4 { color: var(--u-naranja, #F26716) !important; }
+  .det-elec__lineas { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:.6rem; }
+  .det-elec__linea { border-radius:.6rem; border:1px solid rgba(0,68,91,.1); border-top:4px solid var(--lc); background: color-mix(in srgb, var(--lc) 6%, white); padding:.5rem .65rem; }
+  html.dark .det-elec__linea { background: rgba(0,0,0,.3); }
+  .det-elec__linea h5 { margin:0 0 .3rem; font: 800 .72rem/1.25 'Montserrat',sans-serif; color:#01333F; }
+  html.dark .det-elec__linea h5 { color:#fff; }
+  .det-elec__linea ul { margin:0; padding-left:1rem; font-size:.72rem; line-height:1.4; color:#334155; }
+  html.dark .det-elec__linea ul { color:#cbd5e1; }
+  .det-elec__list { display:flex; flex-wrap:wrap; gap:.35rem; }
+  .det-elec__item { display:inline-flex; align-items:center; gap:.4rem; padding:.3rem .6rem .3rem .3rem; border-radius:999px; background:#fff; border:1px solid rgba(0,68,91,.15); font: 600 .72rem/1.2 'Inter',sans-serif; color:#01333F; }
+  html.dark .det-elec__item { background: rgba(0,0,0,.35); color:#e2e8f0; }
+  .det-elec__item b { font: 800 .58rem/1 'Montserrat',sans-serif; color:#fff; background:#D26714; padding:.2rem .4rem; border-radius:999px; }
+  .det-elec__item small { font-size:.6rem; color:#64748b; }
+  .det-elec__item.is-otro { background: color-mix(in srgb, #7C3AED 8%, white); border-color: color-mix(in srgb, #7C3AED 35%, transparent); color:#5B21B6; }
+  .det-elec__item.is-otro b { background:#7C3AED; }
+  .det-elec__go { margin-top:.6rem; display:inline-flex; align-items:center; gap:.3rem; cursor:pointer; border:1px solid var(--u-azul, #03658C); color: var(--u-azul, #03658C); background:transparent; border-radius:999px; padding:.3rem .75rem; font: 700 .68rem/1 'Montserrat',sans-serif; }
+  .det-elec__go:hover { background: var(--u-azul, #03658C); color:#fff; }
+  @media (max-width: 1180px) { .det-elec__lineas, .e-list.e-list--fc, .electivos-cols.electivos-cols--2 { grid-template-columns: 1fr; } }
+
   /* ════════════ Panel de detalle (debajo) ════════════ */
   .detalle { padding: 1rem 1.15rem; min-height: 132px; }
   .detalle h3 { font-family:'Montserrat',sans-serif; font-weight:800; font-size:1rem; margin:0; line-height:1.25; color:#01333F; display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; }
@@ -460,7 +500,7 @@
   .glass-section { padding: 1.5rem; }
   .section-head { display:flex; align-items:center; gap:.65rem; padding-bottom:.7rem; margin-bottom:1rem; border-bottom:1px solid rgba(0,68,91,.10); }
   html.dark .section-head { border-bottom-color: rgba(255,255,255,.10); }
-  .section-head .iconify { color:#D26714; flex-shrink:0; }
+  .section-head .iconify { color:var(--u-naranja); flex-shrink:0; }
   .section-head h2 { font-family:'Montserrat',sans-serif; font-weight:700; font-size:1.05rem; letter-spacing:.04em; color:#01333F; margin:0; text-transform:uppercase; }
   html.dark .section-head h2 { color:#fff; }
 
@@ -471,11 +511,11 @@
   html.dark .linea__head { color:#fff; border-bottom-color: rgba(255,255,255,.10); }
   .linea__head span { display:block; font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; margin-bottom:.2rem; opacity:.85; }
   .linea__head h3 { font-family:'Montserrat',sans-serif; font-size:.85rem; font-weight:700; line-height:1.25; margin:0; }
-  .linea--1 .linea__head { background: linear-gradient(135deg, #cbe8cf, #a8d6b0); }
+  .linea--1 .linea__head { background: linear-gradient(135deg, #d9f3d3, #aee6a3); border-top:4px solid var(--u-verde); }
   html.dark .linea--1 .linea__head { background: linear-gradient(135deg, #0c3820, #14512e); }
-  .linea--2 .linea__head { background: linear-gradient(135deg, #fbd7b5, #f5b982); }
+  .linea--2 .linea__head { background: linear-gradient(135deg, #fde6bf, #f8c98a); border-top:4px solid var(--u-oro); }
   html.dark .linea--2 .linea__head { background: linear-gradient(135deg, #5a3410, #7d4a14); }
-  .linea--3 .linea__head { background: linear-gradient(135deg, #c5dbe7, #9dc4d8); }
+  .linea--3 .linea__head { background: linear-gradient(135deg, #cfe4ee, #9cc7da); border-top:4px solid var(--u-azul); }
   html.dark .linea--3 .linea__head { background: linear-gradient(135deg, #0b2f42, #103f5c); }
   .linea table { width:100%; border-collapse:collapse; }
   .linea th { font-size:.58rem; text-transform:uppercase; letter-spacing:.08em; font-weight:700; padding:.35rem .6rem; text-align:left; background: rgba(0,68,91,.05); color:#475569; }
@@ -515,7 +555,7 @@
   .side-block li { font-size:.72rem; padding:.45rem .7rem; border-bottom:1px solid rgba(0,68,91,.06); color:#01333F; display:flex; align-items:center; gap:.4rem; }
   html.dark .side-block li { color:#e2e8f0; border-bottom-color: rgba(255,255,255,.06); }
   .side-block li:last-child { border-bottom:none; }
-  .side-block li::before { content:""; width:5px; height:5px; border-radius:50%; background:#D26714; flex-shrink:0; }
+  .side-block li::before { content:""; width:5px; height:5px; border-radius:50%; background:var(--u-naranja); flex-shrink:0; }
 
   /* ════════════ Responsive ════════════ */
   @media (max-width: 1280px) {
@@ -597,17 +637,21 @@
 
   <header class="hero">
     <div>
-      <p class="hero__eyebrow">Plan de estudios · Medicina Veterinaria</p>
+      <p class="hero__eyebrow"><span class="hero__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Plan de estudios · Medicina Veterinaria</p>
       <div class="hero__title">
         <h1>Malla académica interactiva</h1>
         <p class="hero__sub">Pasa el cursor por un curso para ver qué requiere y qué habilita.</p>
       </div>
     </div>
-    <div class="totales" id="malla-totales"></div>
+    <div class="hero__brand">
+      <img class="hero__logo" src="assets/logo/UNAD_ECAPMA.svg" alt="UNAD · Universidad Nacional Abierta y a Distancia · Acreditada en alta calidad · ECAPMA">
+      <div class="totales" id="malla-totales"></div>
+    </div>
   </header>
+  <div class="brand-bar" aria-hidden="true"></div>
 
   <!-- Barra de rutas -->
-  <section class="rutas glass" aria-label="Rutas curriculares">
+  <section class="rutas glass has-brand" aria-label="Rutas curriculares">
     <div class="rutas__top">
       <div class="tabs" id="rutas-tabs" role="tablist">
         <button type="button" class="tab" data-tab="rap" role="tab"><span class="iconify" data-icon="lucide:target" data-width="13"></span>Resultados de aprendizaje</button>
@@ -627,12 +671,12 @@
   </section>
 
   <!-- Malla -->
-  <section class="malla-panel glass">
+  <section class="malla-panel glass has-brand">
     <div class="malla" id="malla" aria-label="Malla académica por periodos"></div>
   </section>
 
   <!-- Detalle (debajo de la malla) -->
-  <section class="detalle glass" id="detalle" role="status" aria-live="polite"></section>
+  <section class="detalle glass has-brand" id="detalle" role="status" aria-live="polite"></section>
 
   <!-- Ruta de la electividad -->
   <section class="glass glass-section">
@@ -640,7 +684,7 @@
       <span class="iconify" data-icon="lucide:route" data-width="26"></span>
       <h2>Ruta de la Electividad</h2>
     </div>
-    <div class="electividad-grid">
+    <div class="electividad-grid" data-elec="de">
       <div class="linea linea--1">
         <div class="linea__head"><span>Línea de Profundización I</span><h3>Conservación, manejo y bienestar de la fauna silvestre</h3></div>
         <table><thead><tr><th>Créd.</th><th>Nombre del curso</th></tr></thead>
@@ -684,15 +728,15 @@
         <div class="electivos-block">
           <h3 class="block-title">Cursos electivos por campo de formación</h3>
           <p class="e-legend"><i></i>Cursos destacados: Ética y Deontología en Psicología, Telesalud y Biomecánica.</p>
-          <div class="electivos-cols">
-            <div class="e-col"><div class="e-col__head">Interdisciplinar Básico Común (IBC)</div>
+          <div class="electivos-cols electivos-cols--2">
+            <div class="e-col" data-elec="ibc"><div class="e-col__head">Interdisciplinar Básico Común (IBC)</div>
               <div class="e-list">
                 <div class="e-item"><span class="e-item__tag e-item__tag--t">E · 3 · T</span><span class="e-item__name">Educación ambiental</span></div>
                 <div class="e-item"><span class="e-item__tag e-item__tag--t">E · 3 · T</span><span class="e-item__name">Lectura crítica</span></div>
                 <div class="e-item"><span class="e-item__tag e-item__tag--t">E · 3 · T</span><span class="e-item__name">Comunicación escrita</span></div>
               </div>
             </div>
-            <div class="e-col"><div class="e-col__head">Disciplinar Común (DC)</div>
+            <div class="e-col" data-elec="dc"><div class="e-col__head">Disciplinar Común (DC)</div>
               <div class="e-list">
                 <div class="e-item"><span class="e-item__tag e-item__tag--t">E · 3 · T</span><span class="e-item__name">Animales de compañía</span></div>
                 <div class="e-item"><span class="e-item__tag e-item__tag--t">E · 3 · T</span><span class="e-item__name">Topografía</span></div>
@@ -702,8 +746,11 @@
                 <div class="e-item e-item--otro"><span class="e-item__tag e-item__tag--t e-item__tag--otro">E · 3 · T</span><span class="e-item__name">Biomecánica</span><span class="e-item__code">153048131</span></div>
               </div>
             </div>
-            <div class="e-col"><div class="e-col__head">Complementario</div>
-              <div class="e-list">
+          </div>
+        </div>
+        <div class="electivos-block" data-elec="fc">
+          <h3 class="block-title block-title--fc">Cursos de formación complementaria (CFC)</h3>
+          <div class="e-col e-col--fc"><div class="e-list e-list--fc">
                 <div class="e-item"><span class="e-item__tag e-item__tag--t">E · 1 · T</span><span class="e-item__name">Alimentación saludable y Bienestar humano</span></div>
                 <div class="e-item"><span class="e-item__tag e-item__tag--t">E · 1 · T</span><span class="e-item__name">Herramientas Participativas para el trabajo comunitario</span><span class="e-item__code">502369520</span></div>
                 <div class="e-item"><span class="e-item__tag e-item__tag--t">E · 1 · T</span><span class="e-item__name">Derechos de los animales</span><span class="e-item__code">252519396</span></div>
@@ -712,7 +759,6 @@
                 <div class="e-item"><span class="e-item__tag e-item__tag--t">E · 1 · T</span><span class="e-item__name">Discapacidad y sexualidad</span><span class="e-item__code">80011</span></div>
                 <div class="e-item"><span class="e-item__tag e-item__tag--t">E · 1 · T</span><span class="e-item__name">Guitarra</span><span class="e-item__code">800005</span></div>
               </div>
-            </div>
           </div>
         </div>
       </div>
@@ -734,7 +780,7 @@
             <li>Electivos DE — 9 Créd</li>
             <li>Electivos IBC — 6 Créd</li>
             <li>Electivos DC — 6 Créd</li>
-            <li>Electivos CFC — 3 Créd</li>
+            <li>Cursos de formación complementaria (CFC) — 3 Créd</li>
           </ul>
         </div>
       </aside>
@@ -745,7 +791,7 @@
 
 <script src="js/embed-mode.js"></script>
 <script src="js/theme.js"></script>
-<script src="js/malla-data.js?v=6"></script>
-<script src="js/malla.js?v=6"></script>
+<script src="js/malla-data.js?v=8"></script>
+<script src="js/malla.js?v=8"></script>
 </body>
 </html>

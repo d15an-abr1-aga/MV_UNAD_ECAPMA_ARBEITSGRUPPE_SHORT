@@ -78,7 +78,7 @@
       { id: 'etologia',         tipo: 'P', creditos: 2, nombre: 'Etología y bienestar animal', rap: [5] },
       { id: 'gestion-integral', tipo: 'M', creditos: 3, nombre: 'Fundamentos en gestión integral', codigo: '112001', rap: [4] },
       { id: 'ingles-a1',        tipo: 'M', creditos: 3, nombre: 'Inglés A1', codigo: '900001' },
-      { id: 'elec-fc-1',        tipo: 'T', creditos: 1, nombre: 'Electivo de formación complementaria', electivo: true }
+      { id: 'elec-fc-1',        tipo: 'T', creditos: 1, nombre: 'Curso de formación complementaria', electivo: true }
     ]},
     { id: 'p5', numero: 'V', cursos: [
       { id: 'farmacologia',     tipo: 'M', creditos: 3, nombre: 'Farmacología veterinaria', rap: [3] },
@@ -95,7 +95,7 @@
       { id: 'mi-rumiantes',     tipo: 'P', creditos: 3, nombre: 'Medicina interna de rumiantes', rap: [2] },
       { id: 'fundamentos-investigacion', tipo: 'M', creditos: 3, nombre: 'Fundamentos y Generalidades de Investigación', codigo: '150001', rap: [5] },
       { id: 'ingles-b1',        tipo: 'M', creditos: 3, nombre: 'Inglés B1', codigo: '900003' },
-      { id: 'elec-fc-2',        tipo: 'T', creditos: 1, nombre: 'Electivo de formación complementaria', electivo: true },
+      { id: 'elec-fc-2',        tipo: 'T', creditos: 1, nombre: 'Curso de formación complementaria', electivo: true },
       { id: 'elec-dc-1',        tipo: 'M', creditos: 3, nombre: 'Electivo Disciplinar Común (DC)', electivo: true }
     ]},
     { id: 'p7', numero: 'VII', cursos: [
@@ -116,7 +116,7 @@
     ]},
     { id: 'p9', numero: 'IX', cursos: [
       { id: 'rot-clinica-2',    tipo: 'P', creditos: 8, nombre: 'Rotación Clínica II', rotacion: true, eleccion: 2 },
-      { id: 'elec-fc-3',        tipo: 'M', creditos: 1, nombre: 'Electivo de formación complementaria', electivo: true },
+      { id: 'elec-fc-3',        tipo: 'M', creditos: 1, nombre: 'Curso de formación complementaria', electivo: true },
       { id: 'elec-ibc-1',       tipo: 'M', creditos: 3, nombre: 'Electivo Interdisciplinar Básico Común (IBC)', electivo: true },
       { id: 'elec-de-2',        tipo: 'P', creditos: 3, nombre: 'Electivo Disciplinar Específico II', nota: 'Línea de profundización elegida', electivo: true },
       { id: 'sociologia-rural', tipo: 'T', creditos: 2, nombre: 'Sociología rural', codigo: '30174', rap: [4] }
@@ -538,6 +538,42 @@
     }
   });
 
+
+  /* ── Opciones de los cursos electivos (sección inferior de la página) ──
+     clave = grupo del curso en la malla: elec-de-*, elec-dc-*, elec-ibc-*, elec-fc-* */
+  var ELECTIVOS = {
+    de: { titulo: 'Electivos Disciplinares Específicos (DE)', seccion: 'Ruta de la Electividad',
+          nota: 'El estudiante elige una sola línea de profundización y cursa sus tres electivos DE en los periodos VIII, IX y X. Todos son E · 3 · M.',
+          lineas: [
+            { nombre: 'Línea I · Conservación, manejo y bienestar de la fauna silvestre', color: '#40C632',
+              cursos: ['Conservación y Gestión de Fauna Silvestre y Exótica', 'Bienestar y Manejo Sostenible de Fauna Silvestre', 'Rehabilitación y Restablecimiento de Fauna en Ecosistemas'] },
+            { nombre: 'Línea II · Salud pública veterinaria y enfoque One Health', color: '#F2A922',
+              cursos: ['Inocuidad alimentaria', 'Salud de hato y gestión sanitaria', 'Prevención, Vigilancia y Control de Zoonosis'] },
+            { nombre: 'Línea III · Gestión Integral de la Medicina Veterinaria', color: '#03658C',
+              cursos: ['Especies menores y no convencionales', 'Gestión y Administración de Servicios Veterinarios', 'Geriatría veterinaria', 'Principios de homeopatía veterinaria'] }
+          ] },
+    dc: { titulo: 'Electivos Disciplinares Comunes (DC)', seccion: 'Cursos electivos por campo de formación',
+          cursos: [
+            { nombre: 'Animales de compañía', tag: 'E · 3 · T' }, { nombre: 'Topografía', tag: 'E · 3 · T' },
+            { nombre: 'Política Agraria y ambiental', tag: 'E · 2 · T' },
+            { nombre: 'Ética y Deontología en Psicología', tag: 'E · 2 · T', codigo: '402537641', otro: true },
+            { nombre: 'Telesalud', tag: 'E · 3 · T', codigo: '15001', otro: true },
+            { nombre: 'Biomecánica', tag: 'E · 3 · T', codigo: '153048131', otro: true }
+          ] },
+    ibc: { titulo: 'Electivos Interdisciplinares Básicos Comunes (IBC)', seccion: 'Cursos electivos por campo de formación',
+           cursos: [ { nombre: 'Educación ambiental', tag: 'E · 3 · T' }, { nombre: 'Lectura crítica', tag: 'E · 3 · T' }, { nombre: 'Comunicación escrita', tag: 'E · 3 · T' } ] },
+    fc: { titulo: 'Cursos de formación complementaria (CFC)', seccion: 'Cursos de formación complementaria',
+          cursos: [
+            { nombre: 'Alimentación saludable y Bienestar humano', tag: 'E · 1 · T' },
+            { nombre: 'Herramientas Participativas para el trabajo comunitario', tag: 'E · 1 · T', codigo: '502369520' },
+            { nombre: 'Derechos de los animales', tag: 'E · 1 · T', codigo: '252519396' },
+            { nombre: 'Hoja de Vida', tag: 'E · 1 · T', codigo: '300040' },
+            { nombre: 'Teatro', tag: 'E · 1 · T', codigo: '80010' },
+            { nombre: 'Discapacidad y sexualidad', tag: 'E · 1 · T', codigo: '80011' },
+            { nombre: 'Guitarra', tag: 'E · 1 · T', codigo: '800005' }
+          ] }
+  };
+
   window.MALLA_DATA = {
     MALLA: MALLA,
     ROTACION_CURSOS: ROTACION_CURSOS,
@@ -551,6 +587,7 @@
     RAP: RAP,
     EVIDENCIAS: EVIDENCIAS,
     RUTAS: RUTAS,
-    NOTA_ROTACIONES: NOTA_ROTACIONES
+    NOTA_ROTACIONES: NOTA_ROTACIONES,
+    ELECTIVOS: ELECTIVOS
   };
 })();
