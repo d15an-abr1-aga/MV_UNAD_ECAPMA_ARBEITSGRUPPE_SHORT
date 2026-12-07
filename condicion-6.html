@@ -527,9 +527,27 @@
         </div>
     </section>
 
-    <!-- 9. Proyección social (grid de 6 cards) -->
+    <!-- 9. Proyección social (grid de 6 cards: 5 ejes + Mascota Unadista) · 07-dic-2026 -->
     <section class="slide" data-title="Proyección Social">
         <!-- PROYECCIÓN SOCIAL · css/c5-visual.css + css/c6-visual.css + js/c6-visual.js (ajuste 27-nov-2026; contenido sin cambios) -->
+        <style>
+            .ps6-tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+            .ps6-masc{position:relative;padding:0!important;overflow:hidden;cursor:zoom-in;min-height:11rem;border:2px solid #D26714!important;box-shadow:0 14px 28px -16px rgba(210,103,20,.8)!important;animation:ps6Lev 4.5s ease-in-out infinite}
+            .ps6-masc>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;margin:0!important;transition:transform .8s ease}
+            .ps6-masc::after{display:none}
+            .ps6-masc:hover>img{transform:scale(1.06)}
+            .ps6-masc__cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:.5rem;padding:1.6rem .9rem .7rem;background:linear-gradient(to top,rgba(1,51,63,.92),rgba(1,51,63,0));color:#fff}
+            .ps6-masc__cap .v5-h{color:#fff!important;margin:0}
+            .ps6-masc__tag{position:absolute;top:.6rem;left:.6rem;padding:.25rem .6rem;border-radius:999px;background:#D26714;color:#fff;font:800 .68rem/1.2 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+            .ps6-masc__zoom{margin-left:auto;display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:rgba(255,255,255,.2)}
+            @keyframes ps6Lev{0%,100%{translate:0 0}50%{translate:0 -6px}}
+            .ps6-lb{position:fixed;inset:0;z-index:99999;display:none;place-items:center;padding:3vh 3vw;background:rgba(1,20,26,.85);backdrop-filter:blur(4px);cursor:zoom-out}
+            .ps6-lb.is-on{display:grid}
+            .ps6-lb img{max-width:94vw;max-height:88vh;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+            .ps6-lb p{margin-top:.8rem;text-align:center;color:#fff;font:800 1.1rem Montserrat,sans-serif}
+            @media (max-width:1000px){.ps6-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+            @media (prefers-reduced-motion:reduce){.ps6-masc{animation:none}}
+        </style>
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
@@ -540,12 +558,19 @@
             <div class="min-h-0 overflow-y-auto custom-scroll gsap-reveal pr-2 flex flex-col" style="flex:1 1 auto">
                 <div class="v5 v6 my-auto">
                     <p class="v5-lead v6-lead v5-in">Acciones territoriales concentradas en problemáticas veterinarias, con supervisión y evidencia.</p>
-                    <div class="v6-tiles">
+                    <div class="v6-tiles ps6-tiles">
                         <article class="v6-tile v6-tile--unad v5-in"><span class="v6-tile__ico"><span class="iconify" data-icon="lucide:paw-print" data-width="26"></span></span><h3 class="v5-h">Salud y bienestar animal</h3><p class="v5-b">Educación, prevención, manejo responsable y bienestar en animales de compañía y producción.</p></article>
                         <article class="v6-tile v6-tile--orange v5-in"><span class="v6-tile__ico"><span class="iconify" data-icon="lucide:shield-check" data-width="26"></span></span><h3 class="v5-h">Salud pública veterinaria</h3><p class="v5-b">Educación sobre zoonosis, bioseguridad, inocuidad y prevención de riesgos sanitarios.</p></article>
                         <article class="v6-tile v6-tile--green v5-in"><span class="v6-tile__ico"><span class="iconify" data-icon="lucide:tractor" data-width="26"></span></span><h3 class="v5-h">Sistemas pecuarios</h3><p class="v5-b">Acompañamiento técnico, buenas prácticas, bienestar, producción sostenible y fortalecimiento de capacidades.</p></article>
                         <article class="v6-tile v6-tile--ink v5-in"><span class="v6-tile__ico"><span class="iconify" data-icon="lucide:messages-square" data-width="26"></span></span><h3 class="v5-h">Apropiación social</h3><p class="v5-b">Talleres, diálogo de saberes, materiales educativos y transferencia de conocimiento.</p></article>
                         <article class="v6-tile v6-tile--gold v5-in"><span class="v6-tile__ico"><span class="iconify" data-icon="lucide:map-pin" data-width="26"></span></span><h3 class="v5-h">Lectura territorial</h3><p class="v5-b">Diagnósticos, caracterizaciones y análisis que orientan proyectos y acciones de SISSU/SIDER/OIR.</p></article>
+                        <article class="v6-tile v6-tile--orange ps6-masc v5-in" role="button" tabindex="0" aria-label="Ampliar imagen Mascota Unadista"
+                                 onclick="document.getElementById('ps6-lb').classList.add('is-on')"
+                                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('ps6-lb').classList.add('is-on')}">
+                            <img src="MASCOTA%20UNADISTA.jpeg" alt="Mascota Unadista" loading="lazy">
+                            <span class="ps6-masc__tag">Proyección social</span>
+                            <div class="ps6-masc__cap"><span class="iconify" data-icon="lucide:dog" data-width="24"></span><h3 class="v5-h">Mascota Unadista</h3><span class="ps6-masc__zoom"><span class="iconify" data-icon="lucide:maximize-2" data-width="15"></span></span></div>
+                        </article>
                     </div>
                     <div class="v5-banner v6-band v5-in">
                         <span class="v5-banner__ico"><span class="iconify" data-icon="lucide:clipboard-check" data-width="24"></span></span>
@@ -564,6 +589,11 @@
                 </div>
             </div>
         </div>
+        <!-- Visor ampliado de la imagen Mascota Unadista (clic en cualquier parte o Esc para cerrar) -->
+        <div class="ps6-lb" id="ps6-lb" onclick="this.classList.remove('is-on')">
+            <div><img src="MASCOTA%20UNADISTA.jpeg" alt="Mascota Unadista"><p>Mascota Unadista</p></div>
+        </div>
+        <script>document.addEventListener('keydown',function(e){if(e.key==='Escape'){var l=document.getElementById('ps6-lb');if(l)l.classList.remove('is-on');}});</script>
     </section>
 
     <!-- 10. Internacionalización (imagen + 6 cards) -->

@@ -1,0 +1,36 @@
+/* C2 · Articulación con políticas y planes (PND · MNC · Plan Decenal UNAD) · css/c2-planes.css */
+.pl2{--ink:#01333F;--line:#DCE4E7;--card:#fff;width:100%;display:flex;flex-direction:column;align-items:stretch;color:var(--ink);font-size:clamp(.8rem,.66rem + .38vw,1.02rem);line-height:1.45}
+.pl2 p{margin:0;font-size:1em!important;line-height:1.45!important}
+.pl2-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;align-items:stretch}
+.pl2-c{position:relative;display:flex;flex-direction:column;gap:.8rem;padding:0 0 1.1rem;border-radius:18px;background:var(--card);border:1px solid var(--line);border-top:0;box-shadow:0 8px 22px -14px rgba(1,51,63,.35);overflow:hidden;cursor:pointer;outline:none;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s}
+.pl2-c.is-on,.pl2-c:hover,.pl2-c:focus-visible{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c) 45%,#fff);box-shadow:0 22px 34px -18px color-mix(in srgb,var(--c) 75%,transparent)}
+.pl2-c__h{display:flex;align-items:center;gap:.8rem;padding:1rem 1.1rem;color:#fff;background:linear-gradient(120deg,var(--c),color-mix(in srgb,var(--c) 65%,#000))}
+.pl2-c__ic{flex:0 0 auto;display:grid;place-items:center;width:2.9em;height:2.9em;border-radius:14px;background:rgba(255,255,255,.18);transition:transform .45s}
+.pl2-c.is-on .pl2-c__ic{transform:rotate(-8deg) scale(1.08)}
+.pl2-c__h>div{min-width:0}
+.pl2 .pl2-c__s{font:800 .7em/1.2 Montserrat,sans-serif!important;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.pl2 .pl2-c__t{margin:.1rem 0 0;font:800 1.12em/1.2 Montserrat,sans-serif!important;color:#fff}
+.pl2 .pl2-c__q{margin-top:.15rem!important;font:italic 500 .82em/1.3 Inter,sans-serif!important;opacity:.9}
+.pl2 .pl2-c__b{padding:0 1.15rem;font-size:1.02em!important;color:#2c444b}
+.pl2-ch{list-style:none;margin:auto 0 0;padding:0 1.1rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.pl2-ch li{display:inline-flex;align-items:center;gap:.3rem;padding:.28rem .6rem;border-radius:999px;font:700 .76em/1.2 Montserrat,sans-serif;color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);border:1px solid color-mix(in srgb,var(--c) 28%,#fff);transition:background .35s,color .35s}
+.pl2-c.is-on .pl2-ch li{background:var(--c);color:#fff;border-color:var(--c)}
+.pl2-c.is-on .pl2-ch li:nth-child(2){transition-delay:.06s}.pl2-c.is-on .pl2-ch li:nth-child(3){transition-delay:.12s}.pl2-c.is-on .pl2-ch li:nth-child(4){transition-delay:.18s}.pl2-c.is-on .pl2-ch li:nth-child(5){transition-delay:.24s}
+
+.pl2-lines{display:block;width:100%;height:2.6rem;overflow:visible}
+.pl2-lines path{fill:none;stroke:#c6d3d7;stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:6 6;transition:stroke .4s}
+.pl2-lines path.is-on{stroke:#D26714;stroke-width:3;animation:pl2Flujo 1s linear infinite}
+@keyframes pl2Flujo{to{stroke-dashoffset:-12}}
+.pl2-hub{align-self:center;display:flex;align-items:center;gap:.8rem;padding:.7rem 1.5rem .7rem .8rem;border-radius:999px;background:linear-gradient(110deg,#00445B,#01333F);color:#fff;box-shadow:0 14px 26px -14px rgba(1,51,63,.8);animation:pl2Hub 4s ease-in-out infinite}
+.pl2-hub__ic{display:grid;place-items:center;width:2.6em;height:2.6em;border-radius:50%;background:#D26714}
+.pl2 .pl2-hub__k{font:700 .7em/1.2 Montserrat,sans-serif!important;letter-spacing:.1em;text-transform:uppercase;color:#F2A922}
+.pl2 .pl2-hub__t{font:800 1.05em/1.25 Montserrat,sans-serif!important}
+@keyframes pl2Hub{0%,100%{box-shadow:0 14px 26px -14px rgba(1,51,63,.8)}50%{box-shadow:0 14px 30px -10px rgba(210,103,20,.55)}}
+
+@media (max-width:1000px){.pl2-grid{grid-template-columns:1fr}.pl2-lines{display:none}.pl2-hub{margin-top:1rem}}
+@media (prefers-reduced-motion:reduce){.pl2-c,.pl2-c__ic,.pl2-ch li{transition:none}.pl2-lines path.is-on,.pl2-hub{animation:none}}
+.dark .pl2{--card:#0f2c36;--line:#24505c;color:#E4ECEE}
+.dark .pl2 .pl2-c__b{color:#C9D6DA}
+.dark .pl2-ch li{background:color-mix(in srgb,var(--c) 25%,#0f2c36);color:#fff}
+.dark .pl2-lines path{stroke:#2f5d69}
