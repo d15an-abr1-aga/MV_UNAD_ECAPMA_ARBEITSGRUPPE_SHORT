@@ -450,7 +450,7 @@
                 ] },
     /* Hoja C3. RUTA SISSU (celdas en amarillo) */
     sissu:    { grupo: 'trans', nombre: 'Ruta SISSU', color: '#CA8A04',
-                ids: ['intro-mv', 'catedra-unadista', 'servicio-social', 'epidemiologia', 'rot-one-health'] }
+                ids: ['intro-mv', 'servicio-social', 'epidemiologia', 'rot-one-health'] }
   };
 
 

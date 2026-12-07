@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="css/c1-rap.css?v=4" />
 <link rel="stylesheet" href="css/c3-nucleos.css?v=1" />
 <link rel="stylesheet" href="css/fondo-unad.css?v=6" />
+<link rel="stylesheet" href="css/c3-perfiles.css?v=4" />
 <link rel="stylesheet" href="css/ocultar-par.css?v=1" />
 <link rel="stylesheet" href="css/ajuste-pantalla.css?v=5" />
 </head>
@@ -120,7 +121,7 @@
         </div>
     </section>
 
-   <!-- Diapositiva 2: Propósito y Perfiles (unificada) -->
+   <!-- Propósito y Perfiles (rediseño 07-dic-2026 · texto textual con palabras clave resaltadas) · requiere css/c3-perfiles.css?v=4 -->
 <section class="slide" data-title="Propósito y Perfiles">
     <div class="glass-panel">
 
@@ -154,184 +155,121 @@
         </div>
 
         <!-- PANELES -->
-        <div class="flex-1 min-h-0 overflow-y-auto custom-scroll gsap-reveal mt-5">
+        <div class="flex-1 min-h-0 overflow-y-auto custom-scroll gsap-reveal mt-4 flex flex-col">
 
-            <!-- PANEL: PROPÓSITO -->
-<div class="tab-panel is-active" data-panel="proposito">
-    <div class="hover-card relative bg-white/90 dark:bg-gray-900/70 p-5 rounded-2xl border border-unad-teal/20 shadow-lg backdrop-blur-md overflow-hidden">
-        <div class="flex items-center gap-3 mb-3">
-            <div class="w-11 h-11 bg-unad-teal/10 rounded-xl flex items-center justify-center border border-unad-teal/20 shrink-0">
-                <span class="iconify text-unad-teal" data-icon="lucide:crosshair" data-width="24"></span>
-            </div>
-            <h3 class="font-display font-bold t-h3 text-unad-navy dark:text-white">Propósito de Formación</h3>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-            <div class="md:col-span-8 flex flex-col gap-3">
-                <p class="t-small text-gray-700 dark:text-gray-300 leading-relaxed">
-                    El programa de Medicina Veterinaria tiene como propósito que los estudiantes <strong class="text-unad-teal dark:text-teal-300 font-semibold">comprendan e intervengan las dinámicas relacionadas con la salud y el bienestar animal, la salud pública veterinaria y la sostenibilidad de los sistemas productivos y los territorios</strong>, mediante la integración de fundamentos científicos, clínicos, sanitarios, éticos, humanísticos e investigativos, la toma de decisiones basada en evidencia, la innovación y el uso pertinente de tecnologías, en respuesta a las necesidades sanitarias, productivas, ambientales y sociales de las regiones, a los desafíos contemporáneos de la Medicina Veterinaria y a las demandas de formación integral del estudiante, para contribuir al desarrollo sostenible, el bienestar animal, la seguridad alimentaria, la prevención y control de enfermedades, la protección de la salud pública y la transformación de los territorios desde el enfoque Una Salud (One Health).
-                </p>
-                <div class="t-caption text-gray-800 dark:text-gray-200 font-medium bg-gradient-to-r from-unad-teal/10 via-unad-teal/[0.06] to-transparent p-3 rounded-lg border-l-4 border-unad-teal">
-                    El programa desarrolla capacidades mediante la toma de decisiones basada en evidencia y el abordaje desde el enfoque <strong class="text-unad-teal dark:text-teal-300">Una Salud (One Health)</strong>.
-                </div>
-            </div>
-            <div class="md:col-span-4"><button type="button" class="img-zoom-trigger figura w-full" data-image-zoom="PropositoFormacion.jpg" data-image-alt="Propósito de formación: práctica clínica con estudiantes" data-image-title="Propósito de formación: práctica clínica con estudiantes" data-image-label="Condición 3" data-image-icon="lucide:image"><img src="PropositoFormacion.jpg" alt="Propósito de formación: práctica clínica con estudiantes" class="figura__img"><span class="img-zoom-trigger__overlay"><span class="img-zoom-trigger__hint"><span class="iconify" data-icon="lucide:maximize-2" data-width="11"></span> Ampliar</span></span><span class="figura__cap"><b>Figura.</b> Propósito de formación</span></button></div>
-        </div>
-    </div>
-    <div class="par-footer">
-        <div class="par-box par-box--criterio">
-            <h4><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
-            <p>Coherencia del propósito formativo con las necesidades del entorno.</p>
-        </div>
-        <div class="par-box par-box--evidencia">
-            <h4><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
-            <p>Anexo 3.8 · Matriz de Consistencia Curricular (Condición 3).</p>
-        </div>
-    </div>
-</div>
-
-<!-- PANEL: INGRESO -->
-<div class="tab-panel" data-panel="ingreso">
-    <div class="hover-card relative bg-white/90 dark:bg-gray-900/70 p-5 rounded-2xl border border-unad-orange/20 shadow-lg backdrop-blur-md overflow-hidden">
-        <div class="flex items-center gap-3 mb-3">
-            <div class="w-11 h-11 bg-unad-orange/10 rounded-xl flex items-center justify-center border border-unad-orange/20 shrink-0">
-                <span class="iconify text-unad-orange" data-icon="lucide:user-plus" data-width="24"></span>
-            </div>
-            <h3 class="font-display font-bold t-h3 text-unad-navy dark:text-white">Perfil de Ingreso</h3>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
-            <div class="md:col-span-8 flex flex-col gap-2">
-                <p class="t-small text-gray-700 dark:text-gray-300 leading-relaxed mb-1">
-                    El aspirante al programa de Medicina Veterinaria de la Universidad Nacional Abierta y a Distancia (UNAD) <strong class="text-unad-orange font-semibold">manifiesta interés por las ciencias biológicas, la salud y el bienestar animal, la producción pecuaria sostenible, la salud pública veterinaria y las relaciones entre la salud animal, humana y ambiental</strong>.
-                </p>
-                <div class="flex items-start gap-2.5 bg-white dark:bg-gray-800/80 p-2.5 rounded-lg shadow-sm border border-gray-100 dark:border-gray-700 hover:border-unad-orange/40 transition-all">
-                    <span class="bg-unad-orange/20 p-1 rounded-md shrink-0 mt-0.5"><span class="iconify text-unad-orange" data-icon="lucide:check" data-width="14"></span></span>
-                    <p class="t-caption text-gray-700 dark:text-gray-300 font-medium leading-snug">Competencias básicas en ciencias naturales, matemáticas, comunicación y herramientas digitales.</p>
-                </div>
-                <div class="flex items-start gap-2.5 bg-white dark:bg-gray-800/80 p-2.5 rounded-lg shadow-sm border border-gray-100 dark:border-gray-700 hover:border-unad-orange/40 transition-all">
-                    <span class="bg-unad-orange/20 p-1 rounded-md shrink-0 mt-0.5"><span class="iconify text-unad-orange" data-icon="lucide:check" data-width="14"></span></span>
-                    <p class="t-caption text-gray-700 dark:text-gray-300 font-medium leading-snug">Disposición para el aprendizaje autónomo, el pensamiento crítico, la investigación, el trabajo colaborativo y las actividades prácticas.</p>
-                </div>
-                <div class="flex items-start gap-2.5 bg-white dark:bg-gray-800/80 p-2.5 rounded-lg shadow-sm border border-gray-100 dark:border-gray-700 hover:border-unad-orange/40 transition-all">
-                    <span class="bg-unad-orange/20 p-1 rounded-md shrink-0 mt-0.5"><span class="iconify text-unad-orange" data-icon="lucide:check" data-width="14"></span></span>
-                    <p class="t-caption text-gray-700 dark:text-gray-300 font-medium leading-snug">Medios tecnológicos y de conectividad para las actividades académicas mediadas por tecnologías.</p>
-                </div>
-                <div class="flex items-start gap-2.5 bg-white dark:bg-gray-800/80 p-2.5 rounded-lg shadow-sm border border-gray-100 dark:border-gray-700 hover:border-unad-orange/40 transition-all">
-                    <span class="bg-unad-orange/20 p-1 rounded-md shrink-0 mt-0.5"><span class="iconify text-unad-orange" data-icon="lucide:check" data-width="14"></span></span>
-                    <p class="t-caption text-gray-700 dark:text-gray-300 font-medium leading-snug">Disponibilidad para asistir presencialmente <strong>una semana al mes</strong> a los escenarios de las Prácticas Integradas.</p>
-                </div>
-                <div class="flex items-start gap-2.5 bg-white dark:bg-gray-800/80 p-2.5 rounded-lg shadow-sm border border-gray-100 dark:border-gray-700 hover:border-unad-orange/40 transition-all">
-                    <span class="bg-unad-orange/20 p-1 rounded-md shrink-0 mt-0.5"><span class="iconify text-unad-orange" data-icon="lucide:check" data-width="14"></span></span>
-                    <p class="t-caption text-gray-700 dark:text-gray-300 font-medium leading-snug">Disposición para el trabajo directo con animales y para cumplir los protocolos de bioseguridad, bienestar animal y uso de elementos de protección personal.</p>
-                </div>
-            </div>
-            <div class="md:col-span-4"><button type="button" class="img-zoom-trigger figura w-full" data-image-zoom="PerfilIngreso.jpg" data-image-alt="Perfil de ingreso: estudiantes en práctica con animales" data-image-title="Perfil de ingreso: estudiantes en práctica con animales" data-image-label="Condición 3" data-image-icon="lucide:image"><img src="PerfilIngreso.jpg" alt="Perfil de ingreso: estudiantes en práctica con animales" class="figura__img"><span class="img-zoom-trigger__overlay"><span class="img-zoom-trigger__hint"><span class="iconify" data-icon="lucide:maximize-2" data-width="11"></span> Ampliar</span></span><span class="figura__cap"><b>Figura.</b> Perfil de ingreso</span></button></div>
-        </div>
-    </div>
-    <div class="par-footer">
-        <div class="par-box par-box--criterio">
-            <h4><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
-            <p>Coherencia del propósito formativo con las necesidades del entorno.</p>
-        </div>
-        <div class="par-box par-box--evidencia">
-            <h4><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
-            <p>Anexo 3.8 · Matriz de Consistencia Curricular (Condición 3).</p>
-        </div>
-    </div>
-</div>
-
-            <!-- PANEL: FORMACIÓN -->
-            <div class="tab-panel" data-panel="formacion">
-                <div class="bg-gradient-to-br from-white/95 to-white/60 dark:from-gray-900/95 dark:to-gray-900/60 p-5 rounded-2xl border border-unad-navy/20 shadow-lg backdrop-blur-md">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-11 h-11 bg-unad-navy/10 rounded-xl flex items-center justify-center border border-unad-navy/20 shrink-0">
-                            <span class="iconify text-unad-navy dark:text-white" data-icon="lucide:book-open" data-width="24"></span>
-                        </div>
-                        <h3 class="font-display font-bold t-h3 text-unad-navy dark:text-white">Perfil de Formación</h3>
-                    </div>
-                    <div class="space-y-3">
-                        <div class="flex items-start gap-3 bg-unad-navy/5 border-l-4 border-unad-navy/40 p-3 rounded-r-lg">
-                            <span class="iconify text-unad-navy dark:text-white shrink-0 mt-0.5" data-icon="lucide:layers" data-width="18"></span>
+            <!-- ================= PROPÓSITO ================= -->
+            <div class="tab-panel is-active pf3" data-panel="proposito" style="--c:#00445B">
+                <div class="pf3-wrap">
+                    <div class="pf3-main">
+                        <div class="pf3-hero">
+                            <span class="pf3-hero__ic"><span class="iconify" data-icon="lucide:crosshair" data-width="26"></span></span>
                             <div>
-                                <p class="t-caption font-bold uppercase tracking-wide text-unad-navy dark:text-white mb-0.5">Integración disciplinar</p>
-                                <p class="t-small text-gray-700 dark:text-gray-300 leading-snug">El estudiante integra los fundamentos de las <strong>ciencias básicas, biomédicas y sociohumanísticas</strong> con los conocimientos clínicos, diagnósticos, terapéuticos, quirúrgicos, epidemiológicos y de salud pública veterinaria.</p>
+                                <p class="pf3-k">Condición 3 · Propósito</p>
+                                <p class="pf3-hero__t">Propósito de Formación</p>
                             </div>
                         </div>
-                        <div class="flex items-start gap-3 bg-unad-navy/5 border-l-4 border-unad-navy/40 p-3 rounded-r-lg">
-                            <span class="iconify text-unad-navy dark:text-white shrink-0 mt-0.5" data-icon="lucide:trending-up" data-width="18"></span>
-                            <div>
-                                <p class="t-caption font-bold uppercase tracking-wide text-unad-navy dark:text-white mb-0.5">Desarrollo progresivo de capacidades</p>
-                                <p class="t-small text-gray-700 dark:text-gray-300 leading-snug">Diagnóstico clínico · decisiones basadas en evidencia · investigación · innovación · uso pertinente de tecnologías.</p>
-                            </div>
+                        <div class="pf3-txt">
+                            <p>El programa de Medicina Veterinaria tiene como propósito que los estudiantes <mark class="kw kw--c">comprendan e intervengan</mark> las dinámicas relacionadas con <mark class="kw">la salud y el bienestar animal</mark>, <mark class="kw">la salud pública veterinaria</mark> y <mark class="kw">la sostenibilidad de los sistemas productivos y los territorios</mark>, <span class="seg seg--1"><i>mediante</i> la integración de fundamentos <b>científicos, clínicos, sanitarios, éticos, humanísticos e investigativos</b>, la <b>toma de decisiones basada en evidencia</b>, la <b>innovación</b> y el <b>uso pertinente de tecnologías</b></span>, <span class="seg seg--2"><i>en respuesta a</i> las <b>necesidades sanitarias, productivas, ambientales y sociales de las regiones</b>, a los <b>desafíos contemporáneos de la Medicina Veterinaria</b> y a las demandas de <b>formación integral del estudiante</b></span>, <span class="seg seg--3"><i>para contribuir</i> al <b>desarrollo sostenible</b>, el <b>bienestar animal</b>, la <b>seguridad alimentaria</b>, la <b>prevención y control de enfermedades</b>, la <b>protección de la salud pública</b> y la <b>transformación de los territorios</b></span> desde el enfoque <mark class="kw kw--g">Una Salud (One Health)</mark>.</p>
                         </div>
-                        <div class="flex items-start gap-3 bg-unad-navy/5 border-l-4 border-unad-navy/40 p-3 rounded-r-lg">
-                            <span class="iconify text-unad-navy dark:text-white shrink-0 mt-0.5" data-icon="lucide:shield-plus" data-width="18"></span>
-                            <div>
-                                <p class="t-caption font-bold uppercase tracking-wide text-unad-navy dark:text-white mb-0.5">Competencias transversales</p>
-                                <p class="t-small text-gray-700 dark:text-gray-300 leading-snug">Gestión sanitaria · promoción de la salud y bienestar animal · bioseguridad · abordaje integral de problemáticas sanitarias, productivas, ambientales y sociales desde el enfoque <strong>Una Sola Salud (One Health)</strong>.</p>
-                            </div>
-                        </div>
+                        <div class="pf3-leyenda"><span class="l1">Mediante</span><span class="l2">En respuesta a</span><span class="l3">Para contribuir</span></div>
+                        <p class="pf3-oh"><span class="iconify" data-icon="lucide:globe-2" data-width="18"></span><span>El programa desarrolla capacidades mediante la <b>toma de decisiones basada en evidencia</b> y el abordaje desde el enfoque <b>Una Salud (One Health)</b>.</span></p>
                     </div>
-                </div>
-                <div class="par-footer">
-                    <div class="par-box par-box--criterio">
-                        <h4><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
-                        <p>Coherencia entre el proceso formativo y el perfil prometido.</p>
-                    </div>
-                    <div class="par-box par-box--evidencia">
-                        <h4><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
-                        <p>Definición explícita de perfiles alineados a las competencias de egreso.</p>
-                    </div>
+                    <div class="pf3-fig"><button type="button" class="img-zoom-trigger figura w-full" data-image-zoom="PropositoFormacion.jpg" data-image-alt="Propósito de formación: práctica clínica con estudiantes" data-image-title="Propósito de formación: práctica clínica con estudiantes" data-image-label="Condición 3" data-image-icon="lucide:image"><img src="PropositoFormacion.jpg" alt="Propósito de formación: práctica clínica con estudiantes" class="figura__img"><span class="img-zoom-trigger__overlay"><span class="img-zoom-trigger__hint"><span class="iconify" data-icon="lucide:maximize-2" data-width="11"></span> Ampliar</span></span><span class="figura__cap"><b>Figura.</b> Propósito de formación</span></button></div>
                 </div>
             </div>
 
-            <!-- PANEL: EGRESO -->
-            <div class="tab-panel" data-panel="egreso">
-                <div class="bg-gradient-to-bl from-white/95 to-white/60 dark:from-gray-900/95 dark:to-gray-900/60 p-5 rounded-2xl border border-unad-green/20 shadow-lg backdrop-blur-md">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-11 h-11 bg-unad-green/10 rounded-xl flex items-center justify-center border border-unad-green/20 shrink-0">
-                            <span class="iconify text-unad-green" data-icon="lucide:award" data-width="24"></span>
+            <!-- ================= INGRESO ================= -->
+            <div class="tab-panel pf3" data-panel="ingreso" style="--c:#D26714">
+                <div class="pf3-wrap">
+                    <div class="pf3-main">
+                        <div class="pf3-hero">
+                            <span class="pf3-hero__ic"><span class="iconify" data-icon="lucide:user-plus" data-width="26"></span></span>
+                            <div>
+                                <p class="pf3-k">Condición 3 · Ingreso</p>
+                                <p class="pf3-hero__t">Perfil de Ingreso</p>
+                            </div>
                         </div>
-                        <h3 class="font-display font-bold t-h3 text-unad-navy dark:text-white">Perfil de Egreso</h3>
+                        <div class="pf3-txt"><p>El aspirante al programa de Medicina Veterinaria de la Universidad Nacional Abierta y a Distancia (UNAD) <mark class="kw kw--c">manifiesta interés</mark> por <mark class="kw">las ciencias biológicas</mark>, <mark class="kw">la salud y el bienestar animal</mark>, <mark class="kw">la producción pecuaria sostenible</mark>, <mark class="kw">la salud pública veterinaria</mark> y <mark class="kw">las relaciones entre la salud animal, humana y ambiental</mark>.</p></div>
+                        
+                        <div class="pf3-req">
+                            <article><span class="iconify" data-icon="lucide:calculator" data-width="22"></span><p><b>Competencias básicas</b> en ciencias naturales, matemáticas, comunicación y herramientas digitales.</p></article>
+                            <article><span class="iconify" data-icon="lucide:brain" data-width="22"></span><p>Disposición para el <b>aprendizaje autónomo</b>, el <b>pensamiento crítico</b>, la <b>investigación</b>, el <b>trabajo colaborativo</b> y las <b>actividades prácticas</b>.</p></article>
+                            <article><span class="iconify" data-icon="lucide:wifi" data-width="22"></span><p><b>Medios tecnológicos y de conectividad</b> para las actividades académicas mediadas por tecnologías.</p></article>
+                            <article class="is-key"><span class="iconify" data-icon="lucide:calendar-check" data-width="22"></span><p>Disponibilidad para asistir presencialmente <b>una semana al mes</b> a los escenarios de las Prácticas Integradas.</p></article>
+                            <article><span class="iconify" data-icon="lucide:shield-plus" data-width="22"></span><p>Disposición para el <b>trabajo directo con animales</b> y para cumplir los protocolos de <b>bioseguridad</b>, <b>bienestar animal</b> y uso de <b>elementos de protección personal</b>.</p></article>
+                        </div>
                     </div>
-                    <div class="space-y-2.5">
-                        <div class="flex items-start gap-3 bg-unad-green/5 border-l-4 border-unad-green/40 p-3 rounded-r-lg">
-                            <span class="iconify text-unad-green shrink-0 mt-0.5" data-icon="lucide:stethoscope" data-width="16"></span>
-                            <div>
-                                <p class="t-micro font-bold uppercase tracking-wide text-unad-green mb-0.5">Interpretar, analizar y ejecutar</p>
-                                <p class="t-small text-gray-700 dark:text-gray-300 leading-snug">El egresado del programa de Medicina Veterinaria de la Universidad Nacional Abierta y a Distancia (UNAD) es un profesional con formación científica, técnica, tecnológica, ética y humanística, capacitado para interpretar los procesos relacionados con la salud y la enfermedad animal; analizar información clínica y diagnóstica; establecer diagnósticos diferenciales; orientar decisiones fundamentadas; y ejecutar procedimientos clínicos, terapéuticos, anestésicos y quirúrgicos en diferentes especies y contextos de la práctica veterinaria.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3 bg-unad-green/5 border-l-4 border-unad-green/40 p-3 rounded-r-lg">
-                            <span class="iconify text-unad-green shrink-0 mt-0.5" data-icon="lucide:globe-2" data-width="16"></span>
-                            <div>
-                                <p class="t-micro font-bold uppercase tracking-wide text-unad-green mb-0.5">Enfoque Una Salud (One Health)</p>
-                                <p class="t-small text-gray-700 dark:text-gray-300 leading-snug">Desde el enfoque Una Salud (One Health), analiza información epidemiológica, sanitaria, social y ambiental, con apoyo de herramientas tecnológicas pertinentes, para sustentar acciones de prevención, vigilancia, control y gestión del riesgo frente a enfermedades animales y zoonóticas, contribuyendo a la salud pública veterinaria y a la protección de los ecosistemas.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3 bg-unad-green/5 border-l-4 border-unad-green/40 p-3 rounded-r-lg">
-                            <span class="iconify text-unad-green shrink-0 mt-0.5" data-icon="lucide:tractor" data-width="16"></span>
-                            <div>
-                                <p class="t-micro font-bold uppercase tracking-wide text-unad-green mb-0.5">Salud poblacional y sostenibilidad</p>
-                                <p class="t-small text-gray-700 dark:text-gray-300 leading-snug">Evalúa la salud y el bienestar de las poblaciones animales mediante la integración de factores sanitarios, nutricionales, genéticos, reproductivos, productivos y ambientales, y formula alternativas orientadas a la sostenibilidad de los sistemas pecuarios, la inocuidad de los alimentos de origen animal y la resolución de problemáticas propias de la Medicina Veterinaria. Su actuación profesional se fundamenta en la evidencia científica, el bienestar animal, la bioseguridad, la ética y la normatividad vigente.</p>
-                            </div>
-                        </div>
+                    <div class="pf3-fig"><button type="button" class="img-zoom-trigger figura w-full" data-image-zoom="PerfilIngreso.jpg" data-image-alt="Perfil de ingreso: estudiantes en práctica con animales" data-image-title="Perfil de ingreso: estudiantes en práctica con animales" data-image-label="Condición 3" data-image-icon="lucide:image"><img src="PerfilIngreso.jpg" alt="Perfil de ingreso: estudiantes en práctica con animales" class="figura__img"><span class="img-zoom-trigger__overlay"><span class="img-zoom-trigger__hint"><span class="iconify" data-icon="lucide:maximize-2" data-width="11"></span> Ampliar</span></span><span class="figura__cap"><b>Figura.</b> Perfil de ingreso</span></button></div>
+                </div>
+            </div>
+
+            <!-- ================= FORMACIÓN ================= -->
+            <div class="tab-panel pf3" data-panel="formacion" style="--c:#01333F">
+                <div class="pf3-hero">
+                    <span class="pf3-hero__ic"><span class="iconify" data-icon="lucide:book-open" data-width="26"></span></span>
+                    <div>
+                        <p class="pf3-k">Condición 3 · Formación</p>
+                        <p class="pf3-hero__t">Perfil de Formación</p>
                     </div>
                 </div>
-                <div class="par-footer">
-                    <div class="par-box par-box--criterio">
-                        <h4><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
-                        <p>Coherencia entre el proceso formativo y el perfil prometido.</p>
-                    </div>
-                    <div class="par-box par-box--evidencia">
-                        <h4><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
-                        <p>Definición explícita de perfiles alineados a las competencias de egreso.</p>
+                <div class="pf3-steps">
+                    <article class="pf3-step" style="--c:#00445B">
+                        <span class="pf3-step__n">1</span>
+                        <p class="pf3-step__k"><span class="iconify" data-icon="lucide:layers" data-width="18"></span>Integración disciplinar</p>
+                        <p class="pf3-step__t">El estudiante <mark class="kw kw--c">integra</mark> los fundamentos de las <mark class="kw">ciencias básicas, biomédicas y sociohumanísticas</mark> con los conocimientos <b>clínicos, diagnósticos, terapéuticos, quirúrgicos, epidemiológicos y de salud pública veterinaria</b>.</p>
+                    </article>
+                    <article class="pf3-step" style="--c:#035B3B">
+                        <span class="pf3-step__n">2</span>
+                        <p class="pf3-step__k"><span class="iconify" data-icon="lucide:trending-up" data-width="18"></span>Desarrollo progresivo de capacidades</p>
+                        <p class="pf3-step__t"><mark class="kw">Diagnóstico clínico</mark> · <mark class="kw">decisiones basadas en evidencia</mark> · <mark class="kw">investigación</mark> · <mark class="kw">innovación</mark> · <mark class="kw">uso pertinente de tecnologías</mark>.</p>
+                    </article>
+                    <article class="pf3-step" style="--c:#D26714">
+                        <span class="pf3-step__n">3</span>
+                        <p class="pf3-step__k"><span class="iconify" data-icon="lucide:shield-plus" data-width="18"></span>Competencias transversales</p>
+                        <p class="pf3-step__t"><mark class="kw">Gestión sanitaria</mark> · <mark class="kw">promoción de la salud y bienestar animal</mark> · <mark class="kw">bioseguridad</mark> · abordaje integral de problemáticas <b>sanitarias, productivas, ambientales y sociales</b> desde el enfoque <mark class="kw kw--g">Una Sola Salud (One Health)</mark>.</p>
+                    </article>
+                </div>
+            </div>
+
+            <!-- ================= EGRESO ================= -->
+            <div class="tab-panel pf3" data-panel="egreso" style="--c:#035B3B">
+                <div class="pf3-hero">
+                    <span class="pf3-hero__ic"><span class="iconify" data-icon="lucide:award" data-width="26"></span></span>
+                    <div>
+                        <p class="pf3-k">Condición 3 · Egreso</p>
+                        <p class="pf3-hero__t">Perfil de Egreso</p>
                     </div>
                 </div>
+                <div class="pf3-eg">
+                    <div class="pf3-txt pf3-eg__lead">
+                        <p>El egresado del programa de Medicina Veterinaria de la UNAD es un profesional con sólida formación <b>científica, tecnológica, ética y humanística</b>, capaz de <mark class="kw kw--c">prevenir</mark>, <mark class="kw kw--c">diagnosticar</mark>, <mark class="kw kw--c">tratar</mark>, <mark class="kw kw--c">controlar</mark> y <mark class="kw kw--c">hacer seguimiento</mark> a problemas que afectan <mark class="kw">la salud y el bienestar animal</mark>, mediante la aplicación de conocimientos propios de las ciencias veterinarias en diferentes contextos <b>clínicos, productivos, sociales y ambientales</b>.</p>
+                    </div>
+                    <div class="pf3-steps">
+                        <article class="pf3-step" style="--c:#00445B">
+                            <p class="pf3-step__k"><span class="iconify" data-icon="lucide:tractor" data-width="18"></span>Sistemas de producción animal</p>
+                            <p class="pf3-step__t"><mark class="kw kw--c">Participa</mark> en el fortalecimiento de los sistemas de producción animal mediante la implementación de prácticas orientadas a <mark class="kw">la bioseguridad</mark>, <mark class="kw">la inocuidad de los alimentos de origen animal</mark>, <mark class="kw">el bienestar animal</mark>, <mark class="kw">la gestión sanitaria</mark> y <mark class="kw">el uso sostenible de los recursos naturales</mark>.</p>
+                        </article>
+                        <article class="pf3-step" style="--c:#D26714">
+                            <p class="pf3-step__k"><span class="iconify" data-icon="lucide:globe-2" data-width="18"></span>Una Salud (One Health)</p>
+                            <p class="pf3-step__t">Desde el enfoque <mark class="kw kw--g">Una Salud (One Health)</mark>, <mark class="kw kw--c">analiza</mark> las interacciones entre la salud <b>animal, humana y ambiental</b>, y <mark class="kw kw--c">contribuye</mark> a <mark class="kw">la prevención y control de zoonosis</mark>, <mark class="kw">la vigilancia epidemiológica</mark>, <mark class="kw">la gestión del riesgo</mark> y <mark class="kw">la protección de la salud pública veterinaria</mark>.</p>
+                        </article>
+                        <article class="pf3-step" style="--c:#035B3B">
+                            <p class="pf3-step__k"><span class="iconify" data-icon="lucide:microscope" data-width="18"></span>Evidencia y toma de decisiones</p>
+                            <p class="pf3-step__t"><mark class="kw kw--c">Emplea</mark> <mark class="kw">evidencia científica</mark>, <mark class="kw">herramientas tecnológicas</mark> y <mark class="kw">criterios profesionales</mark> para <b>evaluar</b> situaciones propias de su campo de actuación, <b>tomar decisiones fundamentadas</b> y <b>participar</b> en la atención de problemáticas <b>sanitarias, productivas y ambientales</b> en distintos contextos territoriales.</p>
+                        </article>
+                    </div>
+                    <div class="pf3-eg__foot">
+                        <span class="pf3-eg__ic"><span class="iconify" data-icon="lucide:sparkles" data-width="22"></span></span>
+                        <p>Su desempeño profesional se caracteriza por <mark class="kw">el pensamiento crítico</mark>, <mark class="kw">la autonomía</mark>, <mark class="kw">la responsabilidad ética</mark>, <mark class="kw">el trabajo interdisciplinario</mark> y <mark class="kw">el compromiso social</mark>, contribuyendo al <b>desarrollo sostenible</b> de las comunidades, los sistemas productivos y los ecosistemas.</p>
+                    </div>
+                </div>
+                
             </div>
 
         </div>
     </div>
 </section>
+
 
 <!-- Diapositiva 4: Perfil Ocupacional -->
 <section class="slide" data-title="Perfil Ocupacional">

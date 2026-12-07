@@ -1,0 +1,146 @@
+/* C3 · Propósito, Ingreso, Formación y Egreso · css/c3-perfiles.css (prefijo pf3) */
+.pf3{--ink:#01333F;--line:#DCE4E7;--card:#fff;color:var(--ink);font-size:clamp(.78rem,.64rem + .36vw,1rem);line-height:1.42;margin-block:0 auto}
+.pf3 p{margin:0;font-size:1em!important;line-height:1.42!important}
+.pf3 ul,.pf3 ol{margin:0;padding:0;list-style:none}
+.pf3-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.42fr);gap:1.2rem;align-items:center}
+.pf3-main{display:flex;flex-direction:column;gap:.75rem;min-width:0}
+.pf3-fig{display:flex;align-items:center}
+.pf3-fig .figura{height:auto}
+
+/* encabezado concreto */
+.pf3-hero{display:flex;align-items:center;gap:.85rem;padding:.8rem 1.1rem;border-radius:16px;color:#fff;background:linear-gradient(115deg,var(--c),color-mix(in srgb,var(--c) 62%,#000));box-shadow:0 14px 26px -18px color-mix(in srgb,var(--c) 80%,#000)}
+.pf3-hero__ic{flex:0 0 auto;display:grid;place-items:center;width:2.8em;height:2.8em;border-radius:14px;background:rgba(255,255,255,.18)}
+.pf3 .pf3-k{font:800 .7em/1.2 Montserrat,sans-serif!important;letter-spacing:.1em;text-transform:uppercase;color:#F2A922}
+.pf3 .pf3-hero__t{margin-top:.15rem!important;font:600 1.18em/1.3 Montserrat,sans-serif!important}
+.pf3-hero__t b{font-weight:800;color:#fff;text-decoration:underline;text-decoration-color:#F2A922;text-decoration-thickness:3px;text-underline-offset:4px}
+.pf3-tab-panel>.pf3-hero{margin-bottom:.8rem}
+.tab-panel.pf3>.pf3-hero{margin-bottom:.85rem}
+
+/* ejes destacados */
+.pf3-ejes{display:flex;flex-wrap:wrap;gap:.5rem}
+.pf3-ejes>span{flex:1 1 auto;display:flex;align-items:center;gap:.5rem;padding:.6rem .8rem;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);font:800 .95em/1.25 Montserrat,sans-serif;color:var(--ink);box-shadow:0 4px 12px -8px rgba(1,51,63,.3)}
+.pf3-ejes>span .iconify{color:var(--c);flex:0 0 auto}
+.pf3 .pf3-sub{font:800 .74em/1.2 Montserrat,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+
+/* propósito: mediante / en respuesta a / para contribuir a */
+.pf3-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;position:relative}
+.pf3-col{position:relative;padding:.7rem .85rem;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,#fff);border:1px solid color-mix(in srgb,var(--c) 18%,#fff)}
+.pf3-col:not(:last-child)::after{content:"";position:absolute;right:-.62rem;top:50%;width:.6rem;height:.6rem;border-top:2px solid var(--c);border-right:2px solid var(--c);transform:translate(-20%,-50%) rotate(45deg);opacity:.6}
+.pf3 .pf3-col__k{display:flex;align-items:center;gap:.35rem;margin-bottom:.4rem!important;font:800 .78em/1.2 Montserrat,sans-serif!important;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.pf3-col ul:not(.pf3-tags) li{position:relative;padding-left:.95rem;margin-bottom:.3rem;font-size:.92em}
+.pf3-col ul:not(.pf3-tags) li::before{content:"";position:absolute;left:0;top:.5em;width:.42rem;height:.42rem;border-radius:50%;background:var(--c)}
+.pf3-col--o{--c:#D26714}
+.pf3-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.pf3-tags li{padding:.26rem .6rem;border-radius:999px;background:color-mix(in srgb,var(--c) 10%,#fff);border:1px solid color-mix(in srgb,var(--c) 30%,#fff);color:var(--c);font:700 .82em/1.2 Montserrat,sans-serif}
+.pf3-oh{align-self:flex-start;display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .9rem;border-radius:999px;background:#035B3B;color:#fff;font:600 .9em/1.2 Montserrat,sans-serif}
+.pf3-oh b{color:#F2A922}
+
+/* ingreso: requisitos en grilla */
+.pf3-req{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.pf3-req article{display:flex;align-items:flex-start;gap:.6rem;padding:.6rem .75rem;border-radius:12px;background:var(--card);border:1px solid var(--line);transition:transform .25s,border-color .25s}
+.pf3-req article:hover{transform:translateY(-2px);border-color:var(--c)}
+.pf3-req article .iconify{flex:0 0 auto;color:var(--c);margin-top:.05rem}
+.pf3-req article p{font-size:.92em!important}
+.pf3-req article:last-child{grid-column:1/-1}
+.pf3-req article.is-key{background:color-mix(in srgb,var(--c) 10%,#fff);border-color:color-mix(in srgb,var(--c) 45%,#fff)}
+.pf3-req article.is-key b{color:var(--c)}
+
+/* formación / egreso: 3 tarjetas */
+.pf3-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;align-items:stretch}
+.pf3-step{position:relative;display:flex;flex-direction:column;gap:.6rem;padding:1rem 1rem 1.05rem;border-radius:16px;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);box-shadow:0 10px 24px -18px rgba(1,51,63,.45);transition:transform .35s,box-shadow .35s}
+.pf3-step:hover{transform:translateY(-5px);box-shadow:0 20px 30px -18px color-mix(in srgb,var(--c) 70%,transparent)}
+.pf3-step__n{position:absolute;top:.5rem;right:.8rem;font:900 2.6em/1 Montserrat,sans-serif;color:color-mix(in srgb,var(--c) 16%,#fff)}
+.pf3 .pf3-step__k{display:flex;align-items:center;gap:.45rem;font:800 .95em/1.25 Montserrat,sans-serif!important;color:var(--c);text-transform:uppercase;letter-spacing:.03em;padding-right:2rem}
+.pf3 .pf3-step__v{font:900 1.35em/1.1 Montserrat,sans-serif!important;color:var(--ink)}
+.pf3 .pf3-step__b{font-size:.92em!important;color:#2c444b}
+.pf3-int{display:flex;flex-direction:column;gap:.35rem}
+.pf3-int small{display:block;margin-bottom:.3rem;font:600 .8em/1.2 Inter,sans-serif;color:#5b7279}
+.pf3-int__plus{align-self:center;display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--c);color:#fff;font:900 1em/1 Montserrat,sans-serif}
+.pf3-ladder{display:flex;flex-direction:column;gap:.35rem;counter-reset:pf3}
+.pf3-ladder li{counter-increment:pf3;display:flex;align-items:center;gap:.5rem;padding:.38rem .6rem;border-radius:10px;background:color-mix(in srgb,var(--c) calc(5% + var(--i,0) * 1%),#fff);font:700 .9em/1.2 Montserrat,sans-serif;color:var(--ink)}
+.pf3-ladder li::before{content:counter(pf3);display:grid;place-items:center;width:1.45rem;height:1.45rem;border-radius:50%;background:var(--c);color:#fff;font:800 .8em/1 Montserrat,sans-serif;flex:0 0 auto}
+.pf3-ladder li:nth-child(2){margin-left:.5rem}.pf3-ladder li:nth-child(3){margin-left:1rem}.pf3-ladder li:nth-child(4){margin-left:1.5rem}.pf3-ladder li:nth-child(5){margin-left:2rem}
+.pf3-list li{position:relative;padding-left:1.2rem;margin-bottom:.4rem;font-size:.92em;color:#2c444b}
+.pf3-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--c);font-weight:900}
+
+/* base de la actuación */
+.pf3-base{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.85rem!important}
+.pf3-base span{padding:.3rem .7rem;border-radius:999px;background:#fff;border:1px solid var(--line);font:700 .82em/1.2 Montserrat,sans-serif;color:var(--ink)}
+.pf3-base .pf3-base__k{background:var(--c);border-color:var(--c);color:#fff}
+
+/* redacción completa desplegable */
+.pf3-full{margin-top:.6rem;border-radius:12px;background:rgba(255,255,255,.7);border:1px dashed color-mix(in srgb,var(--c) 40%,#fff)}
+.pf3-full summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.4rem;padding:.45rem .8rem;font:700 .8em/1.2 Montserrat,sans-serif;color:var(--c)}
+.pf3-full summary::-webkit-details-marker{display:none}
+.pf3-full summary::before{content:"▸";transition:transform .25s}
+.pf3-full[open] summary::before{transform:rotate(90deg)}
+.pf3-full p{padding:0 .9rem .6rem;font-size:.9em!important;color:#2c444b}
+
+@media (max-width:1100px){.pf3-wrap,.pf3-steps,.pf3-flow{grid-template-columns:1fr}.pf3-col::after{display:none}.pf3-fig{max-width:28rem}}
+@media (max-width:700px){.pf3-req{grid-template-columns:1fr}}
+
+.dark .pf3{--card:#0f2c36;--line:#24505c;color:#E4ECEE}
+.dark .pf3-ejes>span,.dark .pf3 .pf3-step__v,.dark .pf3-ladder li,.dark .pf3-base span{color:#fff}
+.dark .pf3-col,.dark .pf3-ladder li{background:color-mix(in srgb,var(--c) 18%,#0f2c36)}
+.dark .pf3-tags li{background:color-mix(in srgb,var(--c) 28%,#0f2c36);color:#fff}
+.dark .pf3-list li,.dark .pf3 .pf3-step__b,.dark .pf3-full p{color:#C9D6DA}
+.dark .pf3-full{background:rgba(15,44,54,.6)}
+.dark .pf3-req article.is-key{background:color-mix(in srgb,var(--c) 22%,#0f2c36)}
+
+/* ── v2 · texto textual con palabras clave resaltadas ── */
+.pf3-txt{padding:1rem 1.2rem;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 22px -16px rgba(1,51,63,.35)}
+.pf3-txt p{font-size:1.06em!important;line-height:1.65!important;color:#2c444b}
+.pf3 b{font-weight:700;color:var(--ink)}
+.pf3 mark.kw{padding:.05em .3em;border-radius:5px;background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--c);font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pf3 mark.kw--c{background:var(--c);color:#fff}
+.pf3 mark.kw--g{background:#035B3B;color:#fff}
+.pf3 .seg{border-bottom:3px solid var(--sc);padding-bottom:1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pf3 .seg i{font-style:normal;font-weight:800;color:var(--sc);text-transform:uppercase;font-size:.82em;letter-spacing:.04em}
+.pf3 .seg--1{--sc:#03658C}.pf3 .seg--2{--sc:#D26714}.pf3 .seg--3{--sc:#40C632}
+.pf3-leyenda{display:flex;flex-wrap:wrap;gap:.9rem;font:700 .76em/1.2 Montserrat,sans-serif;color:#5b7279}
+.pf3-leyenda span{display:inline-flex;align-items:center;gap:.35rem}
+.pf3-leyenda span::before{content:"";width:1.4rem;height:3px;border-radius:2px;background:var(--lc)}
+.pf3-leyenda .l1{--lc:#03658C}.pf3-leyenda .l2{--lc:#D26714}.pf3-leyenda .l3{--lc:#40C632}
+.pf3-oh{align-self:stretch;border-radius:12px;padding:.55rem .9rem;line-height:1.4}
+.pf3-oh b{color:#F2A922}
+.pf3 .pf3-step__t{font-size:.98em!important;line-height:1.6!important;color:#2c444b}
+.pf3 .pf3-hero__t{font-size:1.3em!important;font-weight:800!important}
+.dark .pf3-txt p,.dark .pf3 .pf3-step__t{color:#C9D6DA}
+.dark .pf3 b{color:#fff}
+.dark .pf3 mark.kw:not(.kw--c):not(.kw--g){background:color-mix(in srgb,var(--c) 30%,#0f2c36);color:#fff}
+
+/* ── v3 · contenido centrado verticalmente + resaltado suave (menos denso) ── */
+.tab-panel.pf3{margin-block:auto}
+.tab-panel.pf3[data-panel="formacion"]{font-size:clamp(.9rem,.72rem + .45vw,1.18rem)}
+.tab-panel.pf3[data-panel="formacion"] .pf3-step{padding:1.3rem 1.3rem 1.4rem}
+.pf3-steps{gap:1.1rem}
+.pf3 b{font-weight:600;color:var(--ink)}
+/* resaltador suave: solo una franja de color bajo la palabra */
+.pf3 mark.kw{padding:0 .1em;border-radius:3px;font-weight:600;color:var(--ink);
+  background:linear-gradient(to top,color-mix(in srgb,var(--c) 22%,transparent) 0 42%,transparent 42%)}
+.pf3 mark.kw--c{color:var(--c);font-weight:700;background:linear-gradient(to top,color-mix(in srgb,var(--c) 30%,transparent) 0 42%,transparent 42%)}
+.pf3 mark.kw--g{color:#035B3B;font-weight:700;background:linear-gradient(to top,rgba(64,198,50,.3) 0 42%,transparent 42%)}
+/* propósito: tramos con fondo muy tenue, sin subrayado */
+.pf3 .seg{border:0;padding:.08em .15em;border-radius:4px;background:color-mix(in srgb,var(--sc) 7%,transparent)}
+.pf3 .seg b{font-weight:500;color:inherit}
+.pf3 .seg i{font-style:italic;font-weight:700;text-transform:none;font-size:1em;letter-spacing:0;color:var(--sc)}
+.pf3 .seg--3{--sc:#2a9a20}
+.pf3-txt p{font-size:1.08em!important;line-height:1.75!important}
+.pf3-leyenda span::before{height:.7rem;border-radius:3px;opacity:.25}
+.pf3-leyenda .l3{--lc:#2a9a20}
+.pf3-oh{background:color-mix(in srgb,#035B3B 8%,#fff);color:var(--ink);border:1px solid color-mix(in srgb,#035B3B 25%,#fff);font-weight:500}
+.pf3-oh .iconify{color:#035B3B}
+.pf3-oh b{color:#035B3B;font-weight:700}
+.dark .pf3 mark.kw{color:#fff}
+.dark .pf3-oh{background:rgba(3,91,59,.25);color:#E4ECEE}
+.dark .pf3-oh b{color:#7ee07a}
+
+/* ── v4 · Perfil de egreso (5 párrafos textuales) ── */
+.pf3-eg{display:flex;flex-direction:column;gap:.85rem}
+.pf3-eg__lead{border-left:5px solid var(--c)}
+.pf3-eg .pf3-step{padding:.95rem 1.05rem 1rem}
+.pf3-eg__foot{display:flex;align-items:center;gap:.8rem;padding:.8rem 1.1rem;border-radius:14px;background:color-mix(in srgb,var(--c) 7%,#fff);border:1px solid color-mix(in srgb,var(--c) 22%,#fff)}
+.pf3-eg__ic{flex:0 0 auto;display:grid;place-items:center;width:2.4em;height:2.4em;border-radius:12px;background:var(--c);color:#fff}
+.pf3-eg__foot p{font-size:1em!important;line-height:1.6!important;color:#2c444b}
+.dark .pf3-eg__foot{background:rgba(3,91,59,.2)}
+.dark .pf3-eg__foot p{color:#C9D6DA}
