@@ -1,0 +1,56 @@
+/* =====================================================================
+   fondo-unad.css · identidad institucional en el fondo (común a todas las páginas)
+   Va DETRÁS de las slides (como los difuminados):
+   · La «U» de la UNAD, muy grande, desbordando por la derecha.
+   · Los puntos verdes de la ECAPMA (#40C632), grandes, arriba a la izquierda,
+     con un difuminado verde ECAPMA.
+   Ambos se mueven lentamente.
+   ===================================================================== */
+html::before,
+html::after {
+    content: "";
+    position: fixed;
+    z-index: 0;              /* mismo plano que los difuminados: detrás de las slides */
+    pointer-events: none;
+    background-repeat: no-repeat;
+}
+/* U de la UNAD */
+html::before {
+    right: -9vw;
+    top: 6vh;
+    height: 112vh;
+    aspect-ratio: 348 / 477;
+    background-image: url('../assets/logo/U_UNAD.svg');
+    background-size: contain;
+    background-position: right top;
+    opacity: .13;
+    animation: fondoU 26s ease-in-out infinite alternate;
+}
+/* Puntos ECAPMA + difuminado verde ECAPMA */
+html::after {
+    inset: -10vh -10vw;
+    background-image:
+        url('../assets/logo/ECAPMA_puntos.svg'),
+        radial-gradient(closest-side, rgba(64,198,50,.38), rgba(64,198,50,0)),
+        radial-gradient(closest-side, rgba(64,198,50,.22), rgba(64,198,50,0));
+    background-size: min(34vw, 520px) auto, 46vw 46vw, 34vw 34vw;
+    background-position: 3vw 72vh, -2vw 70%, 62% 108%;
+    opacity: .7;
+    animation: fondoE 32s ease-in-out infinite alternate;
+}
+@keyframes fondoU {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    50%  { transform: translate(-1.2vw, 1.5vh) rotate(-1.5deg); }
+    100% { transform: translate(.8vw, -1vh) rotate(1deg); }
+}
+@keyframes fondoE {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(2vw, 2.5vh) scale(1.04); }
+    100% { transform: translate(-1vw, 1vh) scale(.98); }
+}
+html.dark::before { opacity: .10; filter: brightness(1.8); }
+html.dark::after  { opacity: .35; }
+@media (prefers-reduced-motion: reduce) { html::before, html::after { animation: none; } }
+@media print { html::before, html::after { display: none; } }
+/* Para quitarlo en una página: <body class="sin-marca"> */
+html:has(body.sin-marca)::before, html:has(body.sin-marca)::after { display: none; }

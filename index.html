@@ -41,6 +41,7 @@
 <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
 
 <link rel="stylesheet" href="css/nav.css" />
+<link rel="stylesheet" href="css/fondo-unad.css?v=2" />
 <script src="js/nav.js"></script>
 
 <style>
@@ -238,6 +239,22 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(0,68,91,0.2); border-radius: 10px; }
     .dark ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); }
+
+    :root{--u-azul:#03658C;--u-verde:#40C632;--u-oro:#F2A922;--u-naranja:#F26716}
+    .brand-bar{height:4px;border-radius:999px;background:linear-gradient(90deg,var(--u-azul) 0 30%,var(--u-verde) 30% 55%,var(--u-oro) 55% 78%,var(--u-naranja) 78% 100%)}
+    /* Opción A · franja institucional */
+    .inst{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin:-2.5rem -2.5rem 2rem;padding:1.1rem 2.5rem 1rem;background:#fff;border-radius:1.5rem 1.5rem 0 0;position:relative}
+    .inst::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--u-azul) 0 30%,var(--u-verde) 30% 55%,var(--u-oro) 55% 78%,var(--u-naranja) 78% 100%)}
+    .inst img{height:3.6rem;width:auto}
+    .inst__tag{font:700 .7rem/1.3 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#03658C;text-align:right}
+    .inst__tag b{display:block;color:#F26716;font-size:.95rem;letter-spacing:.04em}
+    /* Opción B · hero dividido */
+    .hero2{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;max-width:64rem;margin:0 auto}
+    .hero2__logo{position:relative;background:#fff;border-radius:1.25rem;padding:1.6rem 1.8rem 1.4rem;box-shadow:0 18px 40px -18px rgba(1,51,63,.35);overflow:hidden}
+    .hero2__logo::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--u-azul) 0 30%,var(--u-verde) 30% 55%,var(--u-oro) 55% 78%,var(--u-naranja) 78% 100%)}
+    .hero2__logo img{width:100%;height:auto;display:block}
+    .hero2__logo small{display:block;margin-top:.8rem;text-align:center;font:600 .68rem/1.3 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#64748b}
+    .dots{display:inline-flex;gap:4px;margin-bottom:.9rem}.dots i{width:8px;height:8px;border-radius:50%;background:#F26716}.dots i:nth-child(n+4){background:#40C632}
 </style>
 </head>
 <body>
@@ -286,17 +303,13 @@
 <main class="page-wrap">
     <div class="glass-panel">
 
-        <!-- HERO -->
+        <!-- HERO · opción A -->
+        <div class="inst"><img src="assets/logo/UNAD_ECAPMA.svg" alt="UNAD · Acreditada en alta calidad · ECAPMA"><p class="inst__tag">Escuela de Ciencias Agrícolas, Pecuarias y del Medio Ambiente<b>Programa académico</b></p></div>
         <section class="text-center max-w-3xl mx-auto gsap-reveal">
             <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-unad-orange text-white text-xs font-bold uppercase tracking-wider shadow-sm mb-6">
                 <span class="iconify" data-icon="lucide:paw-print" data-width="16"></span> Programa de
             </span>
-            <h1 class="font-display font-extrabold text-4xl md:text-6xl mb-5 bg-gradient-to-r from-unad-navy via-unad-teal to-unad-green bg-clip-text text-transparent dark:from-white dark:via-teal-200 dark:to-unad-orange">
-                Medicina Veterinaria
-            </h1>
-            <p class="text-base md:text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-                UNAD - ECAPMA
-            </p>
+            <h1 class="font-display font-extrabold text-4xl md:text-6xl mb-2 bg-gradient-to-r from-unad-navy via-unad-teal to-unad-green bg-clip-text text-transparent">Medicina Veterinaria</h1>
         </section>
 
         <!-- SEPARADOR -->
