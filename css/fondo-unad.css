@@ -1,56 +1,61 @@
 /* =====================================================================
-   fondo-unad.css · identidad institucional en el fondo (común a todas las páginas)
-   Va DETRÁS de las slides (como los difuminados):
-   · La «U» de la UNAD, muy grande, desbordando por la derecha.
-   · Los puntos verdes de la ECAPMA (#40C632), grandes, arriba a la izquierda,
-     con un difuminado verde ECAPMA.
-   Ambos se mueven lentamente.
+   fondo-unad.css · v6 (07-dic-2026) · identidad UNAD–ECAPMA en el fondo
+   Composición «fONDO.png»: U de la UNAD con puntos naranja (derecha) y
+   puntos verdes ECAPMA (izquierda). Va DETRÁS de las slides (z-index 0),
+   con efecto FANTASMA (aparece y se desvanece) y DIFUMINADO como los blobs.
+   Imágenes: assets/logo/fondo_U_capa.png y assets/logo/fondo_ECAPMA_capa.png
+   Para quitarlo en una página: <body class="sin-marca">
    ===================================================================== */
 html::before,
 html::after {
     content: "";
     position: fixed;
-    z-index: 0;              /* mismo plano que los difuminados: detrás de las slides */
+    inset: -4vh -4vw;
+    z-index: 0;
     pointer-events: none;
     background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    will-change: transform, opacity, filter;
 }
-/* U de la UNAD */
+/* U de la UNAD + puntos naranja */
 html::before {
-    right: -9vw;
-    top: 6vh;
-    height: 112vh;
-    aspect-ratio: 348 / 477;
-    background-image: url('../assets/logo/U_UNAD.svg');
-    background-size: contain;
-    background-position: right top;
-    opacity: .13;
-    animation: fondoU 26s ease-in-out infinite alternate;
+    background-image: url('../assets/logo/fondo_U_capa.png');
+    filter: blur(28px) saturate(1.15);
+    animation: fondoU 30s ease-in-out infinite alternate,
+               fantasmaU 11s ease-in-out infinite;
 }
-/* Puntos ECAPMA + difuminado verde ECAPMA */
+/* Puntos verdes ECAPMA */
 html::after {
-    inset: -10vh -10vw;
-    background-image:
-        url('../assets/logo/ECAPMA_puntos.svg'),
-        radial-gradient(closest-side, rgba(64,198,50,.38), rgba(64,198,50,0)),
-        radial-gradient(closest-side, rgba(64,198,50,.22), rgba(64,198,50,0));
-    background-size: min(34vw, 520px) auto, 46vw 46vw, 34vw 34vw;
-    background-position: 3vw 72vh, -2vw 70%, 62% 108%;
-    opacity: .7;
-    animation: fondoE 32s ease-in-out infinite alternate;
+    background-image: url('../assets/logo/fondo_ECAPMA_capa.png');
+    filter: blur(28px) saturate(1.15);
+    animation: fondoE 36s ease-in-out infinite alternate,
+               fantasmaE 13s ease-in-out infinite;
 }
+/* movimiento lento */
 @keyframes fondoU {
     0%   { transform: translate(0, 0) rotate(0deg); }
-    50%  { transform: translate(-1.2vw, 1.5vh) rotate(-1.5deg); }
-    100% { transform: translate(.8vw, -1vh) rotate(1deg); }
+    50%  { transform: translate(-1.2vw, -1.5vh) rotate(-1deg); }
+    100% { transform: translate(.8vw, 1vh) rotate(.6deg); }
 }
 @keyframes fondoE {
     0%   { transform: translate(0, 0) scale(1); }
-    50%  { transform: translate(2vw, 2.5vh) scale(1.04); }
-    100% { transform: translate(-1vw, 1vh) scale(.98); }
+    50%  { transform: translate(1.4vw, -1.4vh) scale(1.03); }
+    100% { transform: translate(-.6vw, .8vh) scale(.99); }
 }
-html.dark::before { opacity: .10; filter: brightness(1.8); }
-html.dark::after  { opacity: .35; }
-@media (prefers-reduced-motion: reduce) { html::before, html::after { animation: none; } }
+/* fantasma: aparece y se desvanece, y se enfoca/desenfoca un poco */
+@keyframes fantasmaU {
+    0%, 100% { opacity: .30; }
+    50%      { opacity: .55; }
+}
+@keyframes fantasmaE {
+    0%, 100% { opacity: .55; }
+    50%      { opacity: .28; }
+}
+html.dark::before, html.dark::after { mix-blend-mode: screen; }
+html.dark::before { filter: blur(30px) brightness(1.3); }
+@media (prefers-reduced-motion: reduce) {
+    html::before, html::after { animation: none; opacity: .4; }
+}
 @media print { html::before, html::after { display: none; } }
-/* Para quitarlo en una página: <body class="sin-marca"> */
 html:has(body.sin-marca)::before, html:has(body.sin-marca)::after { display: none; }
