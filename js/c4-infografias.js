@@ -44,7 +44,7 @@
             b: { t: 'Nivel básico · 432 h directas', p: 'Periodos I–III · 7 cursos prácticos · 18 créditos P × 24 h directas por crédito (50 % del trabajo académico).' },
             i: { t: 'Nivel intermedio · 600 h directas', p: 'Periodos IV–VI · 10 cursos prácticos · 25 créditos P × 24 h directas por crédito.' },
             a: { t: 'Nivel avanzado · 552 h directas', p: 'Periodos VII–X · 9 cursos prácticos regulares · 23 créditos P × 24 h directas por crédito.' },
-            r: { t: 'Rotaciones clínicas · 924 h directas (37 %)', p: '3 Rotaciones Clínicas de 8 créditos (VIII, IX y X). En cada una el estudiante inscribe 2 de los 6 cursos de rotación: 2 × 154 h = 308 h de trabajo directo, 80 % presencial en escenarios externos con convenio.' },
+            r: { t: 'Rotaciones clínicas · 693 h directas (30 %)', p: '3 Rotaciones Clínicas de 6 créditos (VIII, IX y X). En cada una el estudiante inscribe 2 de los 6 cursos de rotación: 2 × 115,5 h = 231 h de trabajo directo, 80 % presencial en escenarios externos con convenio.' },
             c2: { t: 'Curso práctico de 2 créditos', p: '96 h de trabajo académico → 48 h directas y presenciales + 48 h independientes. 10 prácticas de 9,6 h (4,8 h directas + 4,8 h independientes).' },
             c3: { t: 'Curso práctico de 3 créditos', p: '144 h de trabajo académico → 72 h directas y presenciales + 72 h independientes. 10 prácticas de 14,4 h (7,2 h + 7,2 h).' },
             c4: { t: 'Curso práctico de 4 créditos', p: '192 h de trabajo académico → 96 h directas y presenciales + 96 h independientes. 10 prácticas de 19,2 h (9,6 h + 9,6 h).' }
