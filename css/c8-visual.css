@@ -201,3 +201,7 @@
 .glass-panel .v8 .v8-agro--saberes .v8-agro__img img { object-fit: contain !important; background: #dfe6dc; }
 .v8-red2 .v8-shot img { height: clamp(7.5rem, 18vh, 11.5rem); }
 .v8-reds .v8-redc { padding: .7rem .9rem; }
+/* 14-dic-2026 · notas de IA (Acuerdo 039 de 2026) y aulas virtuales en "Recursos de apoyo especializado" */
+.v8-ia, .v8-aulas { margin-top: .55rem !important; padding: .45rem .6rem; border-radius: 10px; background: rgba(210,103,20,.07); border-left: 3px solid rgba(210,103,20,.55); }
+.v8-aulas { background: rgba(3,101,140,.07); border-left-color: rgba(3,101,140,.55); }
+.dark .v8-ia, .dark .v8-aulas { background: rgba(255,255,255,.06); }

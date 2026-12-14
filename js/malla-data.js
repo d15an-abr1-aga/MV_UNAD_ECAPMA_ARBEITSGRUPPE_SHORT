@@ -4,9 +4,9 @@
    Fuente de verdad de la malla académica de Medicina Veterinaria.
    Actualizado con el Anexo 3.8 (versión de noviembre de 2026):
 
-     · MALLA          → hoja "C3. Plan de Estudios": 63 cursos, 174 créditos.
-                        Las 3 Rotaciones Clínicas (8 cr) agrupan cada una 2 de
-                        los 6 cursos de rotación de la TABLA 1 (areas).
+     · MALLA          → hoja "C3. Plan de Estudios": 63 cursos, 168 créditos (144 obligatorios + 24 electivos).
+                        Las 3 Rotaciones Clínicas (6 cr) cubren cada una 2 de
+                        las 6 áreas de rotación de la TABLA 1.
      · PREREQUISITOS  → flechas de colores dibujadas en "C3. Plan de Estudios":
                         cada curso con flecha de un color es prerrequisito del
                         siguiente curso de ese mismo color.
@@ -44,19 +44,19 @@
      (hoja "C3. Consistencia Curricular", columna Cursos).            */
   var MALLA = [
     { id: 'p1', numero: 'I', cursos: [
-      { id: 'intro-mv',         tipo: 'P', creditos: 2, nombre: 'Introducción a la Medicina Veterinaria', rap: [1] },
+      { id: 'intro-mv',         tipo: 'P', creditos: 2, nombre: 'Introducción a la Medicina Veterinaria', codigo: '3040510012', rap: [1] },
       { id: 'bio-celular',      tipo: 'M', creditos: 3, nombre: 'Biología celular y molecular', codigo: '30176', rap: [1] },
       { id: 'quimica-organica', tipo: 'M', creditos: 3, nombre: 'Química orgánica', codigo: '300047', rap: [1] },
-      { id: 'one-health',       tipo: 'M', creditos: 2, nombre: 'Fundamentos del enfoque One Health', rap: [4] },
+      { id: 'one-health',       tipo: 'M', creditos: 2, nombre: 'Fundamentos del enfoque One Health', codigo: '3040510013', rap: [4] },
       { id: 'catedra-unadista', tipo: 'M', creditos: 3, nombre: 'Cátedra Unadista', codigo: '80017' },
       { id: 'comp-comunicativas', tipo: 'T', creditos: 3, nombre: 'Competencias Comunicativas', codigo: '40003' },
       { id: 'etica-ciudadania', tipo: 'T', creditos: 3, nombre: 'Ética y Ciudadanía (grado)', codigo: '400002' }
     ]},
     { id: 'p2', numero: 'II', cursos: [
-      { id: 'anatomia',         tipo: 'P', creditos: 4, nombre: 'Anatomía Veterinaria comparada', rap: [1] },
+      { id: 'anatomia',         tipo: 'P', creditos: 4, nombre: 'Anatomía Veterinaria comparada', codigo: '3040510015', rap: [1] },
       { id: 'bio-desarrollo',   tipo: 'P', creditos: 2, nombre: 'Biología del desarrollo y fisiología animal', rap: [1] },
       { id: 'bioquimica',       tipo: 'M', creditos: 3, nombre: 'Bioquímica metabólica', codigo: '352001', rap: [1] },
-      { id: 'bioetica',         tipo: 'M', creditos: 2, nombre: 'Bioética y legislación Veterinaria', rap: [3] },
+      { id: 'bioetica',         tipo: 'M', creditos: 2, nombre: 'Bioética y legislación Veterinaria', codigo: '3040510011', rap: [3] },
       { id: 'herramientas-digitales', tipo: 'M', creditos: 3, nombre: 'Herramientas digitales para la gestión del conocimiento', codigo: '200610', rap: [4] },
       { id: 'pensamiento-logico', tipo: 'T', creditos: 3, nombre: 'Pensamiento lógico y matemático', codigo: '200611' }
     ]},
@@ -108,21 +108,21 @@
       { id: 'porcina',          tipo: 'P', creditos: 2, nombre: 'Medicina y producción porcina', rap: [5] }
     ]},
     { id: 'p8', numero: 'VIII', cursos: [
-      { id: 'rot-clinica-1',    tipo: 'P', creditos: 8, nombre: 'Rotación Clínica I', rotacion: true, eleccion: 2 },
+      { id: 'rot-clinica-1',    tipo: 'P', creditos: 6, nombre: 'Rotación Clínica I', rotacion: true, eleccion: 2 },
       { id: 'mercadeo',         tipo: 'T', creditos: 2, nombre: 'Mercadeo Agropecuario', codigo: '300005', rap: [5] },
       { id: 'elec-dc-2',        tipo: 'M', creditos: 3, nombre: 'Electivo Disciplinar Común (DC)', electivo: true },
       { id: 'elec-de-1',        tipo: 'P', creditos: 3, nombre: 'Electivo Disciplinar Específico I', nota: 'Línea de profundización elegida', electivo: true },
       { id: 'fauna-silvestre',  tipo: 'P', creditos: 2, nombre: 'Medicina de fauna silvestre y exótica', rap: [2] }
     ]},
     { id: 'p9', numero: 'IX', cursos: [
-      { id: 'rot-clinica-2',    tipo: 'P', creditos: 8, nombre: 'Rotación Clínica II', rotacion: true, eleccion: 2 },
+      { id: 'rot-clinica-2',    tipo: 'P', creditos: 6, nombre: 'Rotación Clínica II', rotacion: true, eleccion: 2 },
       { id: 'elec-fc-3',        tipo: 'M', creditos: 1, nombre: 'Curso de formación complementaria', electivo: true },
       { id: 'elec-ibc-1',       tipo: 'M', creditos: 3, nombre: 'Electivo Interdisciplinar Básico Común (IBC)', electivo: true },
       { id: 'elec-de-2',        tipo: 'P', creditos: 3, nombre: 'Electivo Disciplinar Específico II', nota: 'Línea de profundización elegida', electivo: true },
       { id: 'sociologia-rural', tipo: 'T', creditos: 2, nombre: 'Sociología rural', codigo: '30174', rap: [4] }
     ]},
     { id: 'p10', numero: 'X', cursos: [
-      { id: 'rot-clinica-3',    tipo: 'P', creditos: 8, nombre: 'Rotación Clínica III', rotacion: true, eleccion: 2 },
+      { id: 'rot-clinica-3',    tipo: 'P', creditos: 6, nombre: 'Rotación Clínica III', rotacion: true, eleccion: 2 },
       { id: 'elec-ibc-2',       tipo: 'M', creditos: 3, nombre: 'Electivo Interdisciplinar Básico Común (IBC)', electivo: true },
       { id: 'elec-de-3',        tipo: 'P', creditos: 3, nombre: 'Electivo Disciplinar Específico III', nota: 'Línea de profundización elegida', electivo: true }
     ]}
@@ -130,7 +130,7 @@
 
   /* ── Cursos de rotación (TABLA 1 del Plan de Estudios) ───────────────
      No tienen periodo fijo: en cada Rotación Clínica (I, II y III) el
-     estudiante inscribe 2 de estos 6 cursos, según su elección, hasta
+     estudiante cubre 2 de estas 6 áreas, según su elección, hasta
      completar las seis áreas. rap = RAP al que aporta (Consistencia).  */
   var ROTACION_CURSOS = [
     { id: 'rot-pequenos',       nombre: 'Rotación Clínica de pequeños animales',             corto: 'Pequeños animales',              rap: [2] },

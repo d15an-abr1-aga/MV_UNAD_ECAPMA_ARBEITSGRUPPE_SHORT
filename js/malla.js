@@ -10,8 +10,8 @@
        - Rutas formativas de profundización (Condición 3, Tabla 3.17): 5 redes
          curriculares + articulación transversal; clic = campos de profundización
          (cursos) y, abajo, escenarios y experiencias formativas
-   · Rotaciones Clínicas I, II y III: en cada una el estudiante inscribe 2
-     de los 6 cursos de rotación (TABLA 1 del Anexo 3.8), a su elección.
+   · Rotaciones Clínicas I, II y III: en cada una el estudiante cubre 2
+     de las 6 áreas de rotación (TABLA 1 del Anexo 3.8), a su elección.
      Los 6 cursos se muestran en un banco bajo los periodos VIII–X.
    Lee los datos de window.MALLA_DATA (malla-data.js).
    ========================================================================= */
@@ -123,7 +123,7 @@
           var box = document.createElement('span');
           box.className = 'curso__eleccion';
           box.innerHTML = '<span class="iconify" data-icon="lucide:shuffle" data-width="11"></span>' +
-            (c.eleccion || 2) + ' cursos de rotación a elección';
+            (c.eleccion || 2) + ' áreas de rotación a elección';
           el.appendChild(box);
         }
         body.appendChild(el);
@@ -143,7 +143,7 @@
       banco.className = 'rot-banco';
       banco.style.gridColumn = (ROT_DESDE + 1) + ' / span ' + ROT_IDS.length;
       banco.innerHTML = '<header class="rot-banco__head"><span class="iconify" data-icon="lucide:shuffle" data-width="13"></span>' +
-        'Cursos de rotación · el estudiante elige 2 por Rotación Clínica</header>';
+        'Áreas de rotación · 2 por Rotación Clínica</header>';
       var grid = document.createElement('div');
       grid.className = 'rot-banco__grid';
       ROT_CURSOS.forEach(function (a) {
@@ -165,7 +165,7 @@
     var totEl = document.getElementById('malla-totales');
     if (totEl) totEl.innerHTML =
       '<span><b>' + TOTAL_CURSOS + '</b> cursos</span><span><b>' + TOTAL_CREDITOS + '</b> créditos</span><span><b>10</b> periodos</span>' +
-      '<span><b>' + TOTAL_AREAS + '</b> cursos de rotación</span><span><b>5</b> RAP</span>';
+      '<span><b>' + TOTAL_AREAS + '</b> áreas de rotación</span><span><b>5</b> RAP</span>';
   }
 
   /* ── Estado ──────────────────────────────────────────────────────── */
@@ -252,7 +252,7 @@
           }).join('') +
         '</div>';
       }).join('') + '</div>' +
-      (areas.length ? '<div class="det-tl__rot" style="--ruta-color:' + color + '"><span class="det-tl__per">Cursos de rotación · VIII–X, a elección del estudiante</span><div>' +
+      (areas.length ? '<div class="det-tl__rot" style="--ruta-color:' + color + '"><span class="det-tl__per">Áreas de rotación · VIII–X, a elección del estudiante</span><div>' +
         areas.map(function (c) {
           var cp = control.indexOf(c.id) >= 0;
           return '<button type="button" class="det-tl__item' + (cp ? ' is-control' : '') + '" data-goto="' + c.id + '" title="' + esc(c.nombre) + (cp ? ' · Punto de control' : '') + '">' +
@@ -296,7 +296,7 @@
     var nAreas = areasDe(r.ids);
     var nCursos = r.ids.length - nAreas;
     var stats = '<div class="det-stats">' + (nCursos ? '<span><b>' + nCursos + '</b> cursos</span>' : '') +
-      (nAreas ? '<span><b>' + nAreas + '</b> ' + (nAreas === 1 ? 'curso de rotación' : 'cursos de rotación') + '</span>' : '') +
+      (nAreas ? '<span><b>' + nAreas + '</b> ' + (nAreas === 1 ? 'área de rotación' : 'áreas de rotación') + '</span>' : '') +
       '<span><b>' + creditosDe(r.ids) + '</b> créditos</span>' +
       (r.control.length ? '<span><b>' + r.control.length + '</b> puntos de control</span>' : '') + '</div>';
 
@@ -377,7 +377,7 @@
           '<button type="button" class="det-close" data-clear aria-label="Quitar ruta">×</button></div>' +
         timeline(r.ids, r.control, r.color, r.colorDe) +
         (r.control.length ? '<p class="det-note"><span class="iconify" data-icon="lucide:flag" data-width="12"></span> Cursos marcados con bandera = <strong>puntos de seguimiento del RAP</strong> (hoja Puntos de Control RAP).</p>' : '') +
-        (nAreas ? '<p class="det-note"><span class="iconify" data-icon="lucide:repeat" data-width="12"></span> Los cursos de rotación no tienen periodo fijo: el estudiante inscribe 2 en cada Rotación Clínica (VIII, IX y X; 8 créditos cada una; requisito: 80 % de los créditos) hasta completar los 6.</p>' : '') +
+        (nAreas ? '<p class="det-note"><span class="iconify" data-icon="lucide:repeat" data-width="12"></span> Las áreas de rotación no tienen periodo fijo: el estudiante cubre 2 en cada Rotación Clínica (VIII, IX y X; 6 créditos cada una; 80 % presencial · 20 % independiente; requisito de ingreso: 70 % de los créditos, 118 de 168) hasta completar las 6.</p>' : '') +
       '</div>' + side + '</div>' + extra;
   }
 
@@ -422,12 +422,12 @@
         var r = RAP[n];
         return '<button type="button" class="det-rapchip" data-ruta-go="rap' + n + '" style="--rap:' + r.color + '"><b>RAP ' + n + '</b> ' + esc(r.corto) + '</button>';
       }).join('');
-      rapsHijos = '<div class="det-areas"><h4>El estudiante inscribe ' + (c.eleccion || 2) + ' de estos cursos de rotación</h4><div class="det-chips">' +
+      rapsHijos = '<div class="det-areas"><h4>El estudiante cubre ' + (c.eleccion || 2) + ' de estas áreas de rotación</h4><div class="det-chips">' +
         ROT_CURSOS.map(function (a) { return chip(a.id, 'is-area'); }).join('') +
         '</div></div>';
     }
     var kicker = c.area
-      ? 'Curso de rotación · periodos VIII–X · se inscribe, a elección del estudiante, en la Rotación Clínica I, II o III'
+      ? 'Área de rotación · periodos VIII–X · se cubre, a elección del estudiante, en la Rotación Clínica I, II o III'
       : 'Periodo ' + c.periodo + ' · ' + (tipo.label || '') + ' · ' + c.creditos + ' créditos' +
         (c.codigo ? ' · Cód. ' + esc(c.codigo) : '') + (c.electivo ? ' · Electivo' : ' · Obligatorio');
     var esRot = c.rotacion || c.area;
@@ -437,12 +437,12 @@
         '<p class="det-kicker">' + kicker + '</p>' +
         '<h3>' + esc(c.nombre) + '</h3>' +
         (c.nota ? '<p class="det-lead">' + esc(c.nota) + '</p>' : '') +
-        (esRot ? '<p class="det-lead">Requisito: haber cursado al menos el <strong>80 % de los créditos académicos</strong> del programa. ' + esc(NOTA_ROT.replace(/^Nota:\s*/, '')) + '</p>' : '') +
+        (esRot ? '<p class="det-lead">Requisito de ingreso: haber cursado al menos el <strong>70 % de los créditos académicos</strong> del programa (118 de 168). Presencialidad: 80 % (231 h directas) y 20 % independiente (57 h). ' + esc(NOTA_ROT.replace(/^Nota:\s*/, '')) + '</p>' : '') +
         (pinned ? '<button type="button" class="det-close" data-unpin aria-label="Soltar curso">×</button>' : '') +
       '</div>' +
       '<div class="det-grid">' +
         '<div><h4>Aporta a</h4>' + (raps ? '<div class="det-chips">' + raps + '</div>' : '<p class="det-muted">Sin RAP asociado en la matriz de consistencia.</p>') + '</div>' +
-        '<div><h4><span class="det-dot det-dot--pre"></span>Requiere haber cursado</h4>' + (pre.length ? '<div class="det-chips">' + pre.map(function (x) { return chip(x, 'is-pre'); }).join('') + '</div>' : '<p class="det-muted">' + (esRot ? 'Sin prerrequisito de curso: aplica la regla del 80 % de créditos.' : 'No tiene prerrequisitos.') + '</p>') + '</div>' +
+        '<div><h4><span class="det-dot det-dot--pre"></span>Requiere haber cursado</h4>' + (pre.length ? '<div class="det-chips">' + pre.map(function (x) { return chip(x, 'is-pre'); }).join('') + '</div>' : '<p class="det-muted">' + (esRot ? 'Sin prerrequisito de curso: aplica la regla del 70 % de créditos.' : 'No tiene prerrequisitos.') + '</p>') + '</div>' +
         '<div><h4><span class="det-dot det-dot--dep"></span>Habilita</h4>' + (dep.length ? '<div class="det-chips">' + dep.map(function (x) { return chip(x, 'is-dep'); }).join('') + '</div>' : '<p class="det-muted">No es prerrequisito de otros cursos.</p>') + '</div>' +
       '</div>' + rapsHijos + (grupoElectivo(id) ? htmlElectivo(grupoElectivo(id), c) : '') +
       (pinned ? '' : '<p class="det-note">Haz click para fijar el curso.</p>') +
@@ -595,7 +595,7 @@
     render();
     tabActiva = null; setTab('rap');
     renderDetalle(htmlVacio());
-    console.log('[malla.js] Render OK:', TOTAL_CURSOS, 'cursos ·', TOTAL_CREDITOS, 'créditos ·', TOTAL_AREAS, 'cursos de rotación');
+    console.log('[malla.js] Render OK:', TOTAL_CURSOS, 'cursos ·', TOTAL_CREDITOS, 'créditos ·', TOTAL_AREAS, 'áreas de rotación');
   } catch (err) {
     showFatal('Error durante el render: ' + (err && err.message ? err.message : err));
   }
