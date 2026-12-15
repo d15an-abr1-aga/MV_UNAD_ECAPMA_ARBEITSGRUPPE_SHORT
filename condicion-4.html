@@ -538,11 +538,29 @@
                         </div>
                     </div>
 
-                    <div class="bg-gradient-to-r from-unad-navy to-unad-teal text-white px-5 py-4 rounded-2xl shadow-lg border border-white/20 flex items-center gap-3">
-                        <span class="iconify shrink-0 animate-pulse" data-icon="lucide:star" data-width="22"></span>
-                        <div class="flex-1">
-                            <p class="text-[10px] font-bold uppercase tracking-widest opacity-90 mb-0.5">Idea clave</p>
-                            <p class="font-medium text-sm leading-snug">El estudiante es el protagonista de su propio proceso formativo.</p>
+                    <div class="mh-tm" role="note" aria-label="Idea clave: Telemedicina veterinaria, One Health digital">
+                        <style>
+                            .mh-tm { position: relative; overflow: hidden; display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border-radius: 18px; color: #fff;
+                                background: linear-gradient(115deg, #01333F 0%, #00445B 45%, #035B3B 100%); box-shadow: 0 16px 34px -18px rgba(1,51,63,.85); border: 1px solid rgba(255,255,255,.18); }
+                            .mh-tm::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 92% 20%, rgba(210,103,20,.45), transparent 42%), radial-gradient(circle at 8% 110%, rgba(62,155,82,.4), transparent 45%); pointer-events: none; }
+                            .mh-tm::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -45%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.16), transparent); animation: mhTmShine 5s ease-in-out infinite; pointer-events: none; }
+                            @keyframes mhTmShine { 0%, 55% { left: -45%; } 100% { left: 115%; } }
+                            .mh-tm__ico { position: relative; z-index: 1; flex: 0 0 auto; display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: #D26714; box-shadow: 0 0 0 6px rgba(210,103,20,.25); }
+                            .mh-tm__ico::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid rgba(210,103,20,.7); animation: mhTmPulse 2.4s ease-out infinite; }
+                            @keyframes mhTmPulse { from { transform: scale(1); opacity: .9; } to { transform: scale(1.45); opacity: 0; } }
+                            .mh-tm__tx { position: relative; z-index: 1; flex: 1; min-width: 0; }
+                            .mh-tm__k { margin: 0 0 .15rem; font: 800 .68rem/1 Montserrat, sans-serif !important; letter-spacing: .16em; text-transform: uppercase; color: #FFB067; }
+                            .mh-tm__h { margin: 0; font: 800 1.35rem/1.15 Montserrat, sans-serif !important; }
+                            .mh-tm__h span { color: #9BE3A8; }
+                            .mh-tm__chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .5rem; }
+                            .mh-tm__chips span { display: inline-flex; align-items: center; gap: .3rem; padding: .22rem .6rem; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); font: 600 .7rem/1.2 Inter, sans-serif !important; }
+                            @media (prefers-reduced-motion: reduce) { .mh-tm::after, .mh-tm__ico::after { animation: none; } }
+                        </style>
+                        <span class="mh-tm__ico"><span class="iconify" data-icon="lucide:stethoscope" data-width="28"></span></span>
+                        <div class="mh-tm__tx">
+                            <p class="mh-tm__k">Idea clave</p>
+                            <p class="mh-tm__h">Telemedicina veterinaria · <span>One Health digital</span></p>
+                            <div class="mh-tm__chips"><span><span class="iconify" data-icon="lucide:headset" data-width="13"></span> Teleorientación</span><span><span class="iconify" data-icon="lucide:file-heart" data-width="13"></span> Historia clínica electrónica</span><span><span class="iconify" data-icon="lucide:activity" data-width="13"></span> Seguimiento</span></div>
                         </div>
                     </div>
 
