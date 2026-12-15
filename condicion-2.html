@@ -314,20 +314,25 @@
         </div>
     </section>
 
-    <!-- 7. Matriz Ítem · Descripción -->
-<section class="slide" data-accent="orange" data-title="Matriz Ítem · Descripción">
-        <!-- ESTUDIO DE MERCADO: ASPIRANTES (gráfico en código) · capa visual c5/c6-visual.css + c123-visual.css (ajuste 27-nov-2026; contenido sin cambios) -->
+    <!-- 7. Estudio de mercado (aspirantes + oportunidad; une las slides «Matriz Ítem · Descripción» y «Estudio de Mercado» · 15-dic-2026) -->
+<section class="slide" data-accent="teal" data-title="Estudio de Mercado">
+        <!-- ESTUDIO DE MERCADO (gráfico y cifras en código) · capa visual c5/c6-visual.css + c123-visual.css + c2-visual.css -->
+    <style>
+        .em2-r { display:flex; flex-direction:column; gap:.75rem; min-width:0; }
+        .em2-lead { margin:0; padding:.75rem 1rem; border-radius:16px; background:rgba(255,255,255,.75); border-left:5px solid #D26714; font:600 1rem/1.45 Inter,sans-serif !important; color:#01333F !important; box-shadow:0 10px 24px -20px rgba(1,51,63,.9); }
+        .dark .em2-lead { background:rgba(0,0,0,.4); color:#fff !important; }
+        .em2-r .v2-kpis { gap:.7rem; }
+    </style>
     <div class="glass-panel">
         <div class="slide-head gsap-reveal">
             <h2 class="role-title text-unad-navy dark:text-white">
-                <span class="iconify text-unad-orange" data-icon="lucide:list-checks" data-width="30"></span>
-                Estudio de Mercado: Aspirantes
+                <span class="iconify text-unad-orange" data-icon="lucide:bar-chart-3" data-width="30"></span>
+                Estudio de mercado
             </h2>
-            <span class="role-label slide-tag bg-unad-teal text-white">Estudio de mercado</span>
+            <span class="role-label slide-tag bg-unad-teal text-white">Demanda creciente</span>
         </div>
             <div class="min-h-0 overflow-y-auto custom-scroll gsap-reveal pr-2 flex flex-col v123-body" style="flex:1 1 auto">
                 <div class="v5 v6 v123 my-auto">
-                    <p class="v5-lead v6-lead v5-in ">Descripción estructurada de los ítems metodológicos y de contenido del estudio de mercado.</p>
                     <div class="v2-two">
                         <figure class="v2-enc v5-in">
                             <p class="v2-enc__t">Preferencia de presencialidad<small>Resultados de la encuesta a estudiantes</small></p>
@@ -342,54 +347,11 @@
                             </div>
                             <figcaption class="v5-s">Encuesta de mercado: aspirantes. Datos obtenidos del Estudio de mercado, equipo de Veterinaria, 2026.</figcaption>
                         </figure>
-                        <div class="v5-col">
-                            <div class="v2-items v5-in"><div class="v2-items__h"><span>ÍTEM</span><span>DESCRIPCIÓN</span></div><div class="v2-item"><span><span class="iconify" data-icon="lucide:calendar" data-width="16"></span></span><div><p class="v2-item__k">Fecha de aplicación</p><p class="v2-item__v">Febrero de 2026</p></div></div><div class="v2-item"><span><span class="iconify" data-icon="lucide:search" data-width="16"></span></span><div><p class="v2-item__k">Tipo de investigación</p><p class="v2-item__v">Muestreo por conveniencia</p></div></div><div class="v2-item"><span><span class="iconify" data-icon="lucide:users" data-width="16"></span></span><div><p class="v2-item__k">Sujeto objeto de investigación</p><p class="v2-item__v">Estudiantes, bachilleres, aspirantes y egresados de programas técnicos y tecnológicos y empresarios, relacionados con el sector pecuario</p></div></div><div class="v2-item"><span><span class="iconify" data-icon="lucide:shuffle" data-width="16"></span></span><div><p class="v2-item__k">Muestreo</p><p class="v2-item__v">Muestreo aleatorio sistemático</p></div></div><div class="v2-item"><span><span class="iconify" data-icon="lucide:mail" data-width="16"></span></span><div><p class="v2-item__k">Lugar de aplicación</p><p class="v2-item__v">Por correo electrónico a nivel nacional / Redes sociales</p></div></div><div class="v2-item"><span><span class="iconify" data-icon="lucide:clipboard-check" data-width="16"></span></span><div><p class="v2-item__k">Número de encuestas respondidas</p><p class="v2-item__v"><strong>586</strong> de estudiantes, aspirantes y egresados</p></div></div></div>
+                        <div class="em2-r">
+                            <p class="em2-lead v5-in">La demanda por programas de Medicina Veterinaria es creciente y sostenida, especialmente en regiones con vocación agropecuaria donde la oferta educativa es limitada.</p>
+                            <div class="v2-kpis"><div class="v2-kpi v2-kpi--teal v5-in"><b><span data-v6-count="82">82</span>%</b><p>de los aspirantes potenciales viven en municipios rurales (categorías 4, 5 y 6).</p></div><div class="v2-kpi v2-kpi--orange v5-in"><b><span data-v6-count="96">96</span>%</b><p>considera que la modalidad que combine virtualidad y presencialidad es la única opción viable para acceder al programa.</p></div><div class="v2-kpi v2-kpi--green v5-in"><b><span data-v6-count="40">40</span>%</b><p>manifiesta interés en salud pública veterinaria.</p></div><div class="v2-kpi v2-kpi--ink v5-in"><b><span data-v6-count="56">56</span>%</b><p>tiene interés en las ciencias y salud veterinaria.</p></div></div>
                             <div class="v2-asp v5-in"><p class="v5-k">Aspectos</p><div><span><span class="iconify" data-icon="lucide:user-check" data-width="15"></span> Perfil de los egresados</span><span><span class="iconify" data-icon="lucide:briefcase" data-width="15"></span> Perfil ocupacional</span><span><span class="iconify" data-icon="lucide:target" data-width="15"></span> Rasgos característicos de la carrera: NIP - NP</span></div></div>
                         </div>
-                    </div>
-                    <div class="v5-banner v6-band v5-in"><span class="v5-banner__ico"><span class="iconify" data-icon="lucide:message-square" data-width="24"></span></span><div style="position:relative;z-index:1"><h3 class="v5-k">Mensaje clave</h3><p class="v5-banner__t"><strong>Con 586 encuestas respondidas</strong> a nivel nacional mediante correo electrónico y redes sociales (febrero de 2026), el estudio de mercado evidencia una demanda real y sostenida por el programa. Los aspectos de <strong>perfil de egresados</strong>, <strong>perfil ocupacional</strong> y los <strong>rasgos característicos (NIP-NP)</strong> se abordan en las diapositivas siguientes.</p></div></div>
-
-                </div>
-            </div>
-
-            <div class="par-footer gsap-reveal">
-            <div class="par-box par-box--criterio">
-                <h4>
-                    <span class="iconify" data-icon="lucide:alert-circle" data-width="16"></span> Criterio del Par Académico
-                </h4>
-                <p>Rigor metodológico y representatividad del estudio de mercado.</p>
-            </div>
-            <div class="par-box par-box--evidencia">
-                <h4>
-                    <span class="iconify" data-icon="lucide:check-circle-2" data-width="16"></span> Evidencia que Sustenta
-                </h4>
-                <p>Informe metodológico del estudio de mercado institucional (2026).</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-
-<!-- 8. Estudio de mercado (cifras clave) — CON CONTADORES -->
-<section class="slide" data-accent="teal" data-title="Estudio de Mercado">
-        <!-- ESTUDIO DE MERCADO: OPORTUNIDAD (infografía en código) · capa visual c5/c6-visual.css + c123-visual.css (ajuste 27-nov-2026; contenido sin cambios) -->
-    <div class="glass-panel">
-
-        <!-- ─── Cabecera ─── -->
-        <div class="slide-header gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-3 shrink-0">
-            <h2 class="role-title text-unad-navy dark:text-white flex items-center gap-3">
-                <span class="iconify text-unad-orange" data-icon="lucide:bar-chart-3" data-width="30"></span>
-                Estudio de mercado: oportunidad
-            </h2>
-            <span class="role-label bg-unad-teal text-white px-3 py-1 rounded-full">Demanda creciente</span>
-        </div>
-            <div class="min-h-0 overflow-y-auto custom-scroll gsap-reveal pr-2 flex flex-col v123-body" style="flex:1 1 auto">
-                <div class="v5 v6 v123 my-auto">
-                    <p class="v5-lead v6-lead v5-in ">La demanda por programas de Medicina Veterinaria es creciente y sostenida, especialmente en regiones con vocación agropecuaria donde la oferta educativa es limitada.</p>
-                    <div class="v2-two v2-two--sm">
-                        <figure class="v2-post v5-in" data-v6-cycle="2000" data-v6-n="5"><div class="v2-post__g"><span class="v2-post__pole"></span><span class="v2-sign v2-sign--l" style="--c:#5E9C94;--d:0.00s" data-v6-i="0">Flexibilidad Académica</span><span class="v2-sign v2-sign--r" style="--c:#6FAE8E;--d:0.15s" data-v6-i="1">Formación Local</span><span class="v2-sign v2-sign--l" style="--c:#C2A35A;--d:0.30s" data-v6-i="2">Integración Teoría-Práctica</span><span class="v2-sign v2-sign--r" style="--c:#D9913A;--d:0.45s" data-v6-i="3">Pertinencia Regional</span><span class="v2-sign v2-sign--l" style="--c:#D2602F;--d:0.60s" data-v6-i="4">Demanda Insatisfecha</span><span class="v2-post__base"></span></div><figcaption class="v5-s">Estudio de mercado: cifras clave de demanda</figcaption></figure>
-                        <div class="v2-kpis"><div class="v2-kpi v2-kpi--teal v5-in"><b><span data-v6-count="82">82</span>%</b><p>de los aspirantes potenciales viven en municipios rurales (categorías 4, 5 y 6).</p></div><div class="v2-kpi v2-kpi--orange v5-in"><b><span data-v6-count="96">96</span>%</b><p>considera que la modalidad que combine virtualidad y presencialidad es la única opción viable para acceder al programa.</p></div><div class="v2-kpi v2-kpi--green v5-in"><b><span data-v6-count="40">40</span>%</b><p>manifiesta interés en salud pública veterinaria.</p></div><div class="v2-kpi v2-kpi--ink v5-in"><b><span data-v6-count="56">56</span>%</b><p>tiene interés en las ciencias y salud veterinaria.</p></div></div>
                     </div>
                     <div class="v5-banner v6-band v5-in"><span class="v5-banner__ico"><span class="iconify" data-icon="lucide:message-square" data-width="24"></span></span><div style="position:relative;z-index:1"><h3 class="v5-k">Mensaje clave</h3><p class="v5-banner__t">La demanda existe, está creciendo y se concentra en territorios rurales donde la oferta es insuficiente. La modalidad virtual de la UNAD, con componente práctico in situ, responde directamente a esta necesidad, ampliando el acceso a una formación veterinaria pertinente, flexible y de alta calidad.</p></div></div>
 
@@ -399,26 +361,20 @@
             <div class="par-footer gsap-reveal">
             <div class="par-box par-box--criterio">
                 <h4>
-                    <span class="iconify" data-icon="lucide:alert-circle" data-width="16"></span>
-                    Criterio del Par Académico
+                    <span class="iconify" data-icon="lucide:alert-circle" data-width="16"></span> Criterio del Par Académico
                 </h4>
-                <p>
-                    Sustento cuantitativo de la demanda insatisfecha y del interés en la modalidad híbrida.
-                </p>
+                <p>Rigor metodológico y representatividad del estudio de mercado; sustento cuantitativo de la demanda insatisfecha y del interés en la modalidad virtual con componente práctico in situ.</p>
             </div>
             <div class="par-box par-box--evidencia">
                 <h4>
-                    <span class="iconify" data-icon="lucide:check-circle-2" data-width="16"></span>
-                    Evidencia que Sustenta
+                    <span class="iconify" data-icon="lucide:check-circle-2" data-width="16"></span> Evidencia que Sustenta
                 </h4>
-                <p>
-                    Estudio de mercado institucional; encuestas a aspirantes potenciales; análisis de tendencias.
-                </p>
+                <p>Informe metodológico del estudio de mercado institucional (2026); encuestas a aspirantes potenciales; análisis de tendencias.</p>
             </div>
         </div>
-
     </div>
 </section>
+
 
     <!-- 9. Motivos de interés de formación -->
     <section class="slide" data-accent="navy" data-title="Motivos de Interés">
