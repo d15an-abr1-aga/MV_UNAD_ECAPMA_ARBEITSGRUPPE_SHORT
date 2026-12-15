@@ -54,7 +54,7 @@
 @media (max-height:900px){.rp1{font-size:clamp(.7rem,.58rem + .3vw,.86rem);gap:.45rem}.rp1-left{gap:.4rem}.rp1-c__h{padding:.4rem .6rem .25rem}.rp1-c__raps{padding-bottom:.45rem}.rp1-p{gap:.55rem}.rp1-p__h{padding:.6rem .9rem}}
 @media (min-height:950px){.rp1{font-size:clamp(.86rem,.7rem + .4vw,1.06rem);gap:.8rem}.rp1-left{gap:.65rem}.rp1-c__h{padding:.65rem .8rem .45rem}.rp1-c__raps{padding-bottom:.7rem}}
 @media (max-width:1000px){.rp1-cols{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.rp1-p{transition:none}.rp1-ch{opacity:1;transform:none;animation:none!important}}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .rp1-p {transition:none} html.anim-off .rp1-ch {opacity:1;transform:none;animation:none!important}
 
 .dark .rp1{--card:#0f2c36;--line:#24505c;color:#E4ECEE}
 .dark .rp1 .rp1-c__t,.dark .rp1-rb{color:#fff}

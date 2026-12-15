@@ -32,7 +32,7 @@
     console.error('[malla.js]', msg);
     if (detalleEl) {
       detalleEl.innerHTML =
-        '<div class="det-empty"><span class="iconify" data-icon="lucide:triangle-alert" data-width="30"></span>' +
+        '<div class="det-empty"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="30" height="30" viewBox="0 0 24 24" data-icon="lucide:triangle-alert" data-width="30" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4m0 4h.01"/></svg>' +
         '<div><h3>Error al cargar la malla</h3><p class="det-mono">' + esc(msg) + '</p></div></div>';
       if (window.Iconify && window.Iconify.scan) window.Iconify.scan(detalleEl);
     }
@@ -122,7 +122,7 @@
         if (c.rotacion) {
           var box = document.createElement('span');
           box.className = 'curso__eleccion';
-          box.innerHTML = '<span class="iconify" data-icon="lucide:shuffle" data-width="11"></span>' +
+          box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="11" height="11" viewBox="0 0 24 24" data-icon="lucide:shuffle" data-width="11" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m18 14l4 4l-4 4m0-20l4 4l-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.972a4 4 0 0 1 3.6 2.2M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></g></svg>' +
             (c.eleccion || 2) + ' áreas de rotación a elección';
           el.appendChild(box);
         }
@@ -142,7 +142,7 @@
       var banco = document.createElement('section');
       banco.className = 'rot-banco';
       banco.style.gridColumn = (ROT_DESDE + 1) + ' / span ' + ROT_IDS.length;
-      banco.innerHTML = '<header class="rot-banco__head"><span class="iconify" data-icon="lucide:shuffle" data-width="13"></span>' +
+      banco.innerHTML = '<header class="rot-banco__head"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="13" height="13" viewBox="0 0 24 24" data-icon="lucide:shuffle" data-width="13" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m18 14l4 4l-4 4m0-20l4 4l-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.972a4 4 0 0 1 3.6 2.2M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></g></svg>' +
         'Áreas de rotación · 2 por Rotación Clínica</header>';
       var grid = document.createElement('div');
       grid.className = 'rot-banco__grid';
@@ -247,7 +247,7 @@
           lista.map(function (c) {
             var cp = control.indexOf(c.id) >= 0;
             return '<button type="button" class="det-tl__item' + (cp ? ' is-control' : '') + '" data-goto="' + c.id + '"' + (colorDe[c.id] ? ' style="--ruta-color:' + colorDe[c.id] + '"' : '') + ' title="' + esc(c.nombre) + (cp ? ' · Punto de control' : '') + '">' +
-              (cp ? '<span class="iconify" data-icon="lucide:flag" data-width="11"></span>' : '') +
+              (cp ? '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="11" height="11" viewBox="0 0 24 24" data-icon="lucide:flag" data-width="11" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg>' : '') +
               esc(c.nombre) + (c.area ? '<small class="det-tl__sub">en ' + esc(c.parentNombre) + '</small>' : '') + '</button>';
           }).join('') +
         '</div>';
@@ -256,7 +256,7 @@
         areas.map(function (c) {
           var cp = control.indexOf(c.id) >= 0;
           return '<button type="button" class="det-tl__item' + (cp ? ' is-control' : '') + '" data-goto="' + c.id + '" title="' + esc(c.nombre) + (cp ? ' · Punto de control' : '') + '">' +
-            (cp ? '<span class="iconify" data-icon="lucide:flag" data-width="11"></span>' : '') + esc(c.nombre) + '</button>';
+            (cp ? '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="11" height="11" viewBox="0 0 24 24" data-icon="lucide:flag" data-width="11" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg>' : '') + esc(c.nombre) + '</button>';
         }).join('') + '</div></div>' : '');
   }
 
@@ -342,7 +342,7 @@
           });
         }
         head += '<p class="det-lead">Cada curso es prerrequisito del siguiente de la misma línea: ' + pasos.join(' · ') + '.</p>' +
-          avisos.map(function (t) { return '<p class="det-note"><span class="iconify" data-icon="lucide:info" data-width="12"></span> ' + t + '</p>'; }).join('');
+          avisos.map(function (t) { return '<p class="det-note"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="12" height="12" viewBox="0 0 24 24" data-icon="lucide:info" data-width="12" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></g></svg> ' + t + '</p>'; }).join('');
       }
       if (r.def.grupo === 'rf') {
         /* Campos de profundización (clic = resalta los cursos de ese campo) */
@@ -355,9 +355,9 @@
               (m.nota ? ' title="' + esc(m.nota) + '"' : '') + '>' + esc(m.nombre) +
               '<small>' + (m.ids.length ? m.ids.length + (m.ids.length === 1 ? ' curso' : ' cursos') : 'electivo / transversal') + '</small></button>';
           }).join('') + '</div>' +
-          (r.modulo && r.modulo.nota ? '<p class="det-note"><span class="iconify" data-icon="lucide:info" data-width="12"></span> <strong>' + esc(r.modulo.nombre) + ':</strong> ' + esc(r.modulo.nota) + '.</p>' : '') +
+          (r.modulo && r.modulo.nota ? '<p class="det-note"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="12" height="12" viewBox="0 0 24 24" data-icon="lucide:info" data-width="12" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></g></svg> <strong>' + esc(r.modulo.nombre) + ':</strong> ' + esc(r.modulo.nota) + '.</p>' : '') +
           '</div>';
-        extra = '<div class="rf-esc" style="--ruta-color:' + r.def.color + '"><h4><span class="iconify" data-icon="lucide:map-pin" data-width="13"></span> Escenarios y experiencias formativas</h4><div class="rf-esc__list">' +
+        extra = '<div class="rf-esc" style="--ruta-color:' + r.def.color + '"><h4><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="13" height="13" viewBox="0 0 24 24" data-icon="lucide:map-pin" data-width="13" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></svg> Escenarios y experiencias formativas</h4><div class="rf-esc__list">' +
           r.def.escenarios.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div></div>';
       } else if (r.def.modulos) {
         var base = r.key.split('~')[0];
@@ -376,8 +376,8 @@
         '<div class="det-head">' + head + stats +
           '<button type="button" class="det-close" data-clear aria-label="Quitar ruta">×</button></div>' +
         timeline(r.ids, r.control, r.color, r.colorDe) +
-        (r.control.length ? '<p class="det-note"><span class="iconify" data-icon="lucide:flag" data-width="12"></span> Cursos marcados con bandera = <strong>puntos de seguimiento del RAP</strong> (hoja Puntos de Control RAP).</p>' : '') +
-        (nAreas ? '<p class="det-note"><span class="iconify" data-icon="lucide:repeat" data-width="12"></span> Las áreas de rotación no tienen periodo fijo: el estudiante cubre 2 en cada Rotación Clínica (VIII, IX y X; 6 créditos cada una; 80 % presencial · 20 % independiente; requisito de ingreso: 70 % de los créditos, 118 de 168) hasta completar las 6.</p>' : '') +
+        (r.control.length ? '<p class="det-note"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="12" height="12" viewBox="0 0 24 24" data-icon="lucide:flag" data-width="12" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg> Cursos marcados con bandera = <strong>puntos de seguimiento del RAP</strong> (hoja Puntos de Control RAP).</p>' : '') +
+        (nAreas ? '<p class="det-note"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="12" height="12" viewBox="0 0 24 24" data-icon="lucide:repeat" data-width="12" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m17 2l4 4l-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4l4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></g></svg> Las áreas de rotación no tienen periodo fijo: el estudiante cubre 2 en cada Rotación Clínica (VIII, IX y X; 6 créditos cada una; 80 % presencial · 20 % independiente; requisito de ingreso: 70 % de los créditos, 118 de 168) hasta completar las 6.</p>' : '') +
       '</div>' + side + '</div>' + extra;
   }
 
@@ -396,10 +396,10 @@
           (x.codigo ? '<small>' + esc(x.codigo) + '</small>' : '') + '</span>';
       }).join('') + '</div>';
     }
-    return '<div class="det-elec" data-elec-of="' + g + '"><h4><span class="iconify" data-icon="lucide:list-checks" data-width="13"></span> ' +
+    return '<div class="det-elec" data-elec-of="' + g + '"><h4><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="13" height="13" viewBox="0 0 24 24" data-icon="lucide:list-checks" data-width="13" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4M3 7l2 2l4-4"/></svg> ' +
       (e.lineas ? 'Cursos que puede tomar según la línea de profundización elegida' : 'Cursos que el estudiante puede elegir') + ' · ' + esc(e.titulo) + '</h4>' +
-      cuerpo + (e.nota ? '<p class="det-note"><span class="iconify" data-icon="lucide:info" data-width="12"></span> ' + esc(e.nota) + '</p>' : '') +
-      '<button type="button" class="det-elec__go" data-elec-go="' + g + '"><span class="iconify" data-icon="lucide:arrow-down" data-width="13"></span> Ver en la sección «' + esc(e.seccion) + '»</button></div>';
+      cuerpo + (e.nota ? '<p class="det-note"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="12" height="12" viewBox="0 0 24 24" data-icon="lucide:info" data-width="12" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></g></svg> ' + esc(e.nota) + '</p>' : '') +
+      '<button type="button" class="det-elec__go" data-elec-go="' + g + '"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="13" height="13" viewBox="0 0 24 24" data-icon="lucide:arrow-down" data-width="13" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m7-7l-7 7l-7-7"/></svg> Ver en la sección «' + esc(e.seccion) + '»</button></div>';
   }
 
   function htmlCurso(id) {
@@ -410,7 +410,7 @@
       var r = RAP[n];
       var cp = r.control.indexOf(id) >= 0;
       return '<button type="button" class="det-rapchip" data-ruta-go="rap' + n + '" style="--rap:' + r.color + '"><b>RAP ' + n + '</b> ' + esc(r.corto) +
-        (cp ? ' <span class="iconify" data-icon="lucide:flag" data-width="11" title="Punto de control"></span>' : '') + '</button>';
+        (cp ? ' <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="11" height="11" viewBox="0 0 24 24" data-icon="lucide:flag" data-width="11" title="Punto de control" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg>' : '') + '</button>';
     }).join('');
     var tipo = TIPO[c.tipo] || {};
     var pinned = pinnedId === id;
@@ -451,12 +451,12 @@
 
   function htmlVacio() {
     return '<div class="det-empty">' +
-      '<span class="iconify" data-icon="lucide:mouse-pointer-click" data-width="30"></span>' +
+      '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="30" height="30" viewBox="0 0 24 24" data-icon="lucide:mouse-pointer-click" data-width="30" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 4.1L12 6M5.1 8l-2.9-.8M6 12l-1.9 2M7.2 2.2L8 5.1m1.037 4.59a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/></svg>' +
       '<div><h3>Explora la malla</h3>' +
       '<p>Pasa el cursor sobre un curso para ver qué requiere y qué habilita, o elige un <strong>Resultado de Aprendizaje</strong> arriba para ver su recorrido por periodos y sus puntos de control.</p></div>' +
       '<div class="det-legend">' +
         '<span><i class="lg lg--pre"></i>Prerrequisito</span><span><i class="lg lg--dep"></i>Habilita</span>' +
-        '<span><span class="iconify" data-icon="lucide:flag" data-width="12"></span>Punto de control RAP</span>' +
+        '<span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="12" height="12" viewBox="0 0 24 24" data-icon="lucide:flag" data-width="12" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg>Punto de control RAP</span>' +
       '</div></div>';
   }
 

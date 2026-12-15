@@ -64,4 +64,4 @@
 .dark .in4 .in4-flow li{background:#12333d;color:#CFE3EA}
 .dark .in4 .in4-flow li.is-on{background:#D26714;color:#fff}
 @media (max-width:1100px){.in4-grid{grid-template-columns:1fr}.in4-lines{grid-template-columns:1fr}.in4-flow{grid-template-columns:repeat(3,minmax(0,1fr))}.in4-steps{grid-template-columns:1fr 1fr}.in4-step::after{display:none}}
-@media (prefers-reduced-motion:reduce){.in4-core__ring,.in4-step--loop .iconify{animation:none}}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .in4-core__ring, html.anim-off .in4-step--loop .iconify {animation:none}

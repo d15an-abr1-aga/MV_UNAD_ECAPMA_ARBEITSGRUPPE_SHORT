@@ -105,7 +105,7 @@
     .c4p__map, .c4p__bar { width: 100%; }
     .c4p__tip { min-width: 10.5rem; max-width: 14rem; }
 }
-@media (prefers-reduced-motion: reduce) { .c4p__tip, .c4p__a { transition: none; } }
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .c4p__tip, html.anim-off .c4p__a { transition: none; }
 @media (max-height: 800px) {
     .c4p__map, .c4p__bar { width: min(100%, calc((100vh - 20rem) * 1.5)); }
 }

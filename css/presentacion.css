@@ -553,9 +553,7 @@ html.is-embed .glass-panel { height: calc(100vh - 2rem); }
   .slide-head { align-items: flex-start; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off *, html.anim-off *::before, html.anim-off *::after { animation: none !important; transition: none !important; }
 
 /* Encabezado centrado (slides de cita / cierre de sección) */
 .slide-head--center { justify-content: center; text-align: center; }

@@ -39,7 +39,7 @@
 @media (max-height:900px){.mc4{gap:.7rem;font-size:clamp(.72rem,.58rem + .3vw,.86rem)}.mc4-hero{padding:.8rem .9rem}.mc4-hero__n{font-size:3em}.mc4-c__body{padding:.6rem .75rem .7rem;gap:.3rem}.mc4-grid{gap:.6rem}}
 @media (min-height:950px){.mc4{font-size:clamp(.86rem,.7rem + .36vw,1.04rem);gap:1.1rem}.mc4-grid{gap:1rem;grid-auto-rows:minmax(13.5rem,1fr)}.mc4-side{justify-content:center}.mc4-al{padding:.6rem .7rem}}
 @media (max-width:1100px){.mc4{grid-template-columns:1fr}.mc4-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (prefers-reduced-motion:reduce){.mc4-c{transition:none}}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .mc4-c {transition:none}
 
 .dark .mc4{--card:#0f2c36;--line:#24505c;color:#E4ECEE}
 .dark .mc4-al{background:color-mix(in srgb,var(--c) 20%,#0f2c36)}

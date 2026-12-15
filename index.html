@@ -2,47 +2,24 @@
 <html lang="es" class="light">
 <head>
 <meta charset="UTF-8" />
+<script>/* a-prueba · respaldo: si el motor de diapositivas no arranca, se muestran todas una debajo de otra */(function(){var d=document.documentElement;try{if(localStorage.getItem('mv-anim-off'))d.classList.add('anim-off')}catch(e){}window.addEventListener('load',function(){setTimeout(function(){var s=document.querySelectorAll('.slide');if(!s.length)return;for(var i=0;i<s.length;i++){var c=getComputedStyle(s[i]);if(c.visibility!=='hidden'&&+c.opacity>0)return}d.classList.add('modo-lista')},3000)})})();</script>
+<script src="js/a-prueba.js?v=2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Medicina Veterinaria · Programa académico</title>
 <meta name="description" content="Sitio del programa: malla académica interactiva y más." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="js/nav.js"></script>
+<link rel="stylesheet" href="css/vendor/fuentes.css?v=2" />
+<script src="js/nav.js?v=2"></script>
 
 <!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
-        darkMode: 'class',
-        theme: {
-            extend: {
-                colors: {
-                    unad: {
-                        teal: '#00445B',
-                        navy: '#01333F',
-                        green: '#035B3B',
-                        orange: '#D26714',
-                        base: '#EAEAEA',
-                        darkbg: '#0a1922'
-                    }
-                },
-                fontFamily: {
-                    sans: ['Inter', 'sans-serif'],
-                    display: ['Montserrat', 'sans-serif'],
-                }
-            }
-        }
-    }
-</script>
 
 <!-- GSAP + Iconify -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<script src="js/vendor/gsap.min.js?v=2"></script>
+<script src="js/vendor/gsap-respaldo.js?v=2"></script>
+<script src="js/vendor/iconos.js?v=2"></script>
 
-<link rel="stylesheet" href="css/nav.css" />
-<link rel="stylesheet" href="css/fondo-unad.css?v=6" />
-<script src="js/nav.js"></script>
+<link rel="stylesheet" href="css/nav.css?v=2" />
+<link rel="stylesheet" href="css/fondo-unad.css?v=7" />
+<script src="js/nav.js?v=2"></script>
 
 <style>
     body {
@@ -256,6 +233,9 @@
     .hero2__logo small{display:block;margin-top:.8rem;text-align:center;font:600 .68rem/1.3 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#64748b}
     .dots{display:inline-flex;gap:4px;margin-bottom:.9rem}.dots i{width:8px;height:8px;border-radius:50%;background:#F26716}.dots i:nth-child(n+4){background:#40C632}
 </style>
+<link rel="stylesheet" href="css/a-prueba.css?v=2" />
+<!-- Tailwind compilado (antes cdn.tailwindcss.com); va al final del head, como lo ponía el CDN -->
+<link rel="stylesheet" href="css/vendor/tailwind.css?v=2" />
 </head>
 <body>
 
@@ -307,7 +287,7 @@
         <div class="inst"><img src="assets/logo/UNAD_ECAPMA.svg" alt="UNAD · Acreditada en alta calidad · ECAPMA"><p class="inst__tag">Escuela de Ciencias Agrícolas, Pecuarias y del Medio Ambiente<b>Programa académico</b></p></div>
         <section class="text-center max-w-3xl mx-auto gsap-reveal">
             <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-unad-orange text-white text-xs font-bold uppercase tracking-wider shadow-sm mb-6">
-                <span class="iconify" data-icon="lucide:paw-print" data-width="16"></span> Programa de
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:paw-print" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></g></svg> Programa de
             </span>
             <h1 class="font-display font-extrabold text-4xl md:text-6xl mb-2 bg-gradient-to-r from-unad-navy via-unad-teal to-unad-green bg-clip-text text-transparent">Medicina Veterinaria</h1>
         </section>
@@ -315,7 +295,7 @@
         <!-- SEPARADOR -->
         <div class="gsap-reveal flex items-center gap-4 my-8 max-w-4xl mx-auto">
             <div class="h-px flex-1 bg-gradient-to-r from-transparent via-unad-teal/40 to-transparent"></div>
-            <span class="iconify text-unad-teal/70" data-icon="lucide:layers" data-width="20"></span>
+            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:layers" data-width="20" class="iconify text-unad-teal/70 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></g></svg>
             <div class="h-px flex-1 bg-gradient-to-r from-transparent via-unad-teal/40 to-transparent"></div>
         </div>
 
@@ -326,7 +306,7 @@
             <a class="section-card section-card--feature sm:col-span-2 lg:col-span-3" href="malla-academica.html">
                 <div class="flex flex-col sm:flex-row sm:items-center gap-5">
                     <div class="w-14 h-14 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0 shadow-sm">
-                        <span class="iconify text-unad-orange" data-icon="lucide:network" data-width="30"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="30" height="30" viewBox="0 0 24 24" data-icon="lucide:network" data-width="30" class="iconify text-unad-orange iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="6" height="6" x="16" y="16" rx="1"/><rect width="6" height="6" x="2" y="16" rx="1"/><rect width="6" height="6" x="9" y="2" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3m-7-4V8"/></g></svg>
                     </div>
                     <div class="flex-1">
                         <span class="block text-[11px] font-bold uppercase tracking-wider text-unad-orange mb-1">Sección principal</span>
@@ -335,7 +315,7 @@
                            Plan de estudios
                         </p>
                     </div>
-                    <span class="iconify text-white/70 shrink-0 hidden sm:block" data-icon="lucide:arrow-right" data-width="26"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:arrow-right" data-width="26" class="iconify text-white/70 shrink-0 hidden sm:block iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></svg>
                 </div>
             </a>
 
@@ -343,7 +323,7 @@
             <a class="section-card" href="condicion-1.html">
                 <div class="flex items-start gap-4">
                     <div class="w-11 h-11 rounded-xl bg-unad-teal/10 border border-unad-teal/20 flex items-center justify-center shrink-0">
-                        <span class="iconify text-unad-teal dark:text-teal-300" data-icon="lucide:file-text" data-width="22"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:file-text" data-width="22" class="iconify text-unad-teal dark:text-teal-300 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></svg>
                     </div>
                     <div>
                         <span class="block text-[11px] font-bold uppercase tracking-wider text-unad-orange mb-1">Sección</span>
@@ -357,7 +337,7 @@
             <a class="section-card" href="condicion-2.html">
                 <div class="flex items-start gap-4">
                     <div class="w-11 h-11 rounded-xl bg-unad-teal/10 border border-unad-teal/20 flex items-center justify-center shrink-0">
-                        <span class="iconify text-unad-teal dark:text-teal-300" data-icon="lucide:file-text" data-width="22"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:file-text" data-width="22" class="iconify text-unad-teal dark:text-teal-300 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></svg>
                     </div>
                     <div>
                         <span class="block text-[11px] font-bold uppercase tracking-wider text-unad-orange mb-1">Sección</span>
@@ -371,7 +351,7 @@
             <a class="section-card" href="condicion-3.html">
                 <div class="flex items-start gap-4">
                     <div class="w-11 h-11 rounded-xl bg-unad-teal/10 border border-unad-teal/20 flex items-center justify-center shrink-0">
-                        <span class="iconify text-unad-teal dark:text-teal-300" data-icon="lucide:file-text" data-width="22"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:file-text" data-width="22" class="iconify text-unad-teal dark:text-teal-300 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></svg>
                     </div>
                     <div>
                         <span class="block text-[11px] font-bold uppercase tracking-wider text-unad-orange mb-1">Sección</span>
@@ -385,7 +365,7 @@
             <a class="section-card" href="condicion-4.html">
                 <div class="flex items-start gap-4">
                     <div class="w-11 h-11 rounded-xl bg-unad-teal/10 border border-unad-teal/20 flex items-center justify-center shrink-0">
-                        <span class="iconify text-unad-teal dark:text-teal-300" data-icon="lucide:file-text" data-width="22"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:file-text" data-width="22" class="iconify text-unad-teal dark:text-teal-300 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></svg>
                     </div>
                     <div>
                         <span class="block text-[11px] font-bold uppercase tracking-wider text-unad-orange mb-1">Sección</span>
@@ -399,7 +379,7 @@
             <a class="section-card" href="condicion-5.html">
                 <div class="flex items-start gap-4">
                     <div class="w-11 h-11 rounded-xl bg-unad-teal/10 border border-unad-teal/20 flex items-center justify-center shrink-0">
-                        <span class="iconify text-unad-teal dark:text-teal-300" data-icon="lucide:file-text" data-width="22"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:file-text" data-width="22" class="iconify text-unad-teal dark:text-teal-300 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></svg>
                     </div>
                     <div>
                         <span class="block text-[11px] font-bold uppercase tracking-wider text-unad-orange mb-1">Sección</span>
@@ -413,7 +393,7 @@
             <a class="section-card" href="condicion-6.html">
                 <div class="flex items-start gap-4">
                     <div class="w-11 h-11 rounded-xl bg-unad-teal/10 border border-unad-teal/20 flex items-center justify-center shrink-0">
-                        <span class="iconify text-unad-teal dark:text-teal-300" data-icon="lucide:file-text" data-width="22"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:file-text" data-width="22" class="iconify text-unad-teal dark:text-teal-300 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></svg>
                     </div>
                     <div>
                         <span class="block text-[11px] font-bold uppercase tracking-wider text-unad-orange mb-1">Sección</span>
@@ -427,7 +407,7 @@
             <a class="section-card" href="condicion-7.html">
                 <div class="flex items-start gap-4">
                     <div class="w-11 h-11 rounded-xl bg-unad-teal/10 border border-unad-teal/20 flex items-center justify-center shrink-0">
-                        <span class="iconify text-unad-teal dark:text-teal-300" data-icon="lucide:file-text" data-width="22"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:file-text" data-width="22" class="iconify text-unad-teal dark:text-teal-300 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></svg>
                     </div>
                     <div>
                         <span class="block text-[11px] font-bold uppercase tracking-wider text-unad-orange mb-1">Sección</span>
@@ -441,7 +421,7 @@
             <a class="section-card" href="condicion-8.html">
                 <div class="flex items-start gap-4">
                     <div class="w-11 h-11 rounded-xl bg-unad-teal/10 border border-unad-teal/20 flex items-center justify-center shrink-0">
-                        <span class="iconify text-unad-teal dark:text-teal-300" data-icon="lucide:file-text" data-width="22"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:file-text" data-width="22" class="iconify text-unad-teal dark:text-teal-300 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></svg>
                     </div>
                     <div>
                         <span class="block text-[11px] font-bold uppercase tracking-wider text-unad-orange mb-1">Sección</span>
@@ -455,7 +435,7 @@
             <a class="section-card" href="condicion-9.html">
                 <div class="flex items-start gap-4">
                     <div class="w-11 h-11 rounded-xl bg-unad-teal/10 border border-unad-teal/20 flex items-center justify-center shrink-0">
-                        <span class="iconify text-unad-teal dark:text-teal-300" data-icon="lucide:file-text" data-width="22"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:file-text" data-width="22" class="iconify text-unad-teal dark:text-teal-300 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></svg>
                     </div>
                     <div>
                         <span class="block text-[11px] font-bold uppercase tracking-wider text-unad-orange mb-1">Sección</span>

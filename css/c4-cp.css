@@ -79,7 +79,7 @@ button.cp4-kpi{cursor:pointer}
 @media (max-height:900px){.cp4{gap:.6rem;font-size:clamp(.7rem,.58rem + .3vw,.84rem)}.cp4-card{padding:.65rem .85rem}.cp4-kpi{padding:.42rem .6rem}.cp4-kpi>b{font-size:1.5em}.cp4-bar{margin-top:.55rem}.cp4-note{margin-bottom:.5rem;padding:.45rem .65rem}.cp4-split{height:1.7rem;margin-top:.6rem}.cp4-r{padding:.5rem .4rem .45rem;gap:.3rem}.cp4-tbl td{padding:.28rem .5rem}.cp4-tbl th{padding:.35rem .4rem}.cp4-k{margin:.5rem 0 .3rem}.cp4-col{gap:.6rem}.cp4-grid{gap:.6rem}}
 @media (max-width:1000px){.cp4-grid{grid-template-columns:1fr}.cp4-rots{grid-template-columns:repeat(2,minmax(0,1fr))}.cp4-kpis--4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.cp4-kpis--3,.cp4-rots{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.cp4>*,.cp4-bar>span{transition:none}}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .cp4>*, html.anim-off .cp4-bar>span {transition:none}
 
 /* Modo oscuro */
 .dark .cp4{--card:#0f2c36;--line:#24505c;--soft:#163a45;color:#E4ECEE}

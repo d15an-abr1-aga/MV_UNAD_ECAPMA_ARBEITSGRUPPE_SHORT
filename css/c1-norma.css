@@ -43,7 +43,7 @@
 @media (max-width:1250px){.tx1{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.tx1-figcol{grid-column:1/-1}.tx1-fig img,.glass-panel .tx1-fig img{max-height:40vh!important;width:auto}}
 @media (max-width:900px){.tx1{grid-template-columns:1fr}}
 @media (max-width:640px){.tx1-grid{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.tx1-t{animation:none}}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .tx1-t {animation:none}
 .dark .tx1{--card:#0f2c36;--line:#24505c;color:#E4ECEE}
 .dark .tx1-t:first-child{background:#0f2c36}
 .dark .tx1 .tx1-t__v,.dark .tx1-t__d strong,.dark .tx1-fig__t b{color:#fff}

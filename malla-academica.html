@@ -2,29 +2,19 @@
 <html lang="es" class="light">
 <head>
 <meta charset="UTF-8" />
+<script>/* a-prueba · respaldo: si el motor de diapositivas no arranca, se muestran todas una debajo de otra */(function(){var d=document.documentElement;try{if(localStorage.getItem('mv-anim-off'))d.classList.add('anim-off')}catch(e){}window.addEventListener('load',function(){setTimeout(function(){var s=document.querySelectorAll('.slide');if(!s.length)return;for(var i=0;i<s.length;i++){var c=getComputedStyle(s[i]);if(c.visibility!=='hidden'&&+c.opacity>0)return}d.classList.add('modo-lista')},3000)})})();</script>
+<script src="js/a-prueba.js?v=2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Malla académica · Medicina Veterinaria</title>
 <meta name="description" content="Malla académica interactiva del programa de Medicina Veterinaria: prerrequisitos y rutas por Resultado de Aprendizaje de Programa." />
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/vendor/fuentes.css?v=2" />
 
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    darkMode: 'class',
-    theme: { extend: {
-      colors: { unad: { teal:'#00445B', navy:'#01333F', green:'#035B3B', orange:'#D26714', base:'#EAEAEA', darkbg:'#0a1922' } },
-      fontFamily: { sans:['Inter','sans-serif'], display:['Montserrat','sans-serif'] }
-    }}
-  }
-</script>
 
-<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<script src="js/vendor/iconos.js?v=2"></script>
 
-<link rel="stylesheet" href="css/nav.css" />
-<script src="js/nav.js"></script>
+<link rel="stylesheet" href="css/nav.css?v=2" />
+<script src="js/nav.js?v=2"></script>
 
 <style>
   /* ════════════ Identidad gráfica UNAD · ECAPMA ════════════ */
@@ -575,10 +565,7 @@
     .curso__name { font-size:.74rem; -webkit-line-clamp: 4; }
     .legend { display:none; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .orb { animation:none; }
-    .curso, .ruta-btn, .det-tl__item { transition:none; }
-  }
+  /* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .orb { animation:none; } html.anim-off .curso, html.anim-off .ruta-btn, html.anim-off .det-tl__item { transition:none; }
 </style>
 
 <script>
@@ -594,6 +581,9 @@
     else hideNavbar();
   })();
 </script>
+<link rel="stylesheet" href="css/a-prueba.css?v=2" />
+<!-- Tailwind compilado (antes cdn.tailwindcss.com); va al final del head, como lo ponía el CDN -->
+<link rel="stylesheet" href="css/vendor/tailwind.css?v=2" />
 </head>
 <body>
 
@@ -654,10 +644,10 @@
   <section class="rutas glass has-brand" aria-label="Rutas curriculares">
     <div class="rutas__top">
       <div class="tabs" id="rutas-tabs" role="tablist">
-        <button type="button" class="tab" data-tab="rap" role="tab"><span class="iconify" data-icon="lucide:target" data-width="13"></span>Resultados de aprendizaje</button>
-        <button type="button" class="tab" data-tab="prereq" role="tab"><span class="iconify" data-icon="lucide:git-branch" data-width="13"></span>Prerrequisitos</button>
-        <button type="button" class="tab" data-tab="rf" role="tab"><span class="iconify" data-icon="lucide:graduation-cap" data-width="13"></span>Rutas formativas de profundización</button>
-        <button type="button" class="tab" data-tab="trans" role="tab"><span class="iconify" data-icon="lucide:route" data-width="13"></span>Rutas transversales</button>
+        <button type="button" class="tab" data-tab="rap" role="tab"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="13" height="13" viewBox="0 0 24 24" data-icon="lucide:target" data-width="13" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></g></svg>Resultados de aprendizaje</button>
+        <button type="button" class="tab" data-tab="prereq" role="tab"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="13" height="13" viewBox="0 0 24 24" data-icon="lucide:git-branch" data-width="13" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></g></svg>Prerrequisitos</button>
+        <button type="button" class="tab" data-tab="rf" role="tab"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="13" height="13" viewBox="0 0 24 24" data-icon="lucide:graduation-cap" data-width="13" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></g></svg>Rutas formativas de profundización</button>
+        <button type="button" class="tab" data-tab="trans" role="tab"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="13" height="13" viewBox="0 0 24 24" data-icon="lucide:route" data-width="13" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="5" r="3"/></g></svg>Rutas transversales</button>
       </div>
       <div class="legend">
         <span class="legend__label">Tipo</span>
@@ -682,7 +672,7 @@
   <!-- Ruta de la electividad -->
   <section class="glass glass-section">
     <div class="section-head">
-      <span class="iconify" data-icon="lucide:route" data-width="26"></span>
+      <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:route" data-width="26" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="5" r="3"/></g></svg>
       <h2>Ruta de la Electividad</h2>
     </div>
     <div class="electividad-grid" data-elec="de">
@@ -721,7 +711,7 @@
   <!-- Electivos -->
   <section class="glass glass-section">
     <div class="section-head">
-      <span class="iconify" data-icon="lucide:list-checks" data-width="26"></span>
+      <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:list-checks" data-width="26" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4M3 7l2 2l4-4"/></svg>
       <h2>Electivos Malla Curricular Programa de Medicina Veterinaria</h2>
     </div>
     <div class="electivos-layout">
@@ -790,9 +780,9 @@
 
 </main>
 
-<script src="js/embed-mode.js"></script>
-<script src="js/theme.js"></script>
-<script src="js/malla-data.js?v=9"></script>
-<script src="js/malla.js?v=9"></script>
+<script src="js/embed-mode.js?v=2"></script>
+<script src="js/theme.js?v=2"></script>
+<script src="js/malla-data.js?v=10"></script>
+<script src="js/malla.js?v=10"></script>
 </body>
 </html>

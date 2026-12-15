@@ -212,6 +212,4 @@ a{ color: inherit; }
   background-clip: padding-box;
 }
 
-@media (prefers-reduced-motion: reduce){
-  *{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

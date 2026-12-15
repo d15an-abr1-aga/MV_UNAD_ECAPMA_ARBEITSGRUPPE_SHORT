@@ -229,12 +229,10 @@ button, input, select, textarea, optgroup { font-family: inherit; }
   to   { opacity: 1; transform: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .tab-card, .tab-card .iconify, .tab-panel.is-active {
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .tab-card, html.anim-off .tab-card .iconify, html.anim-off .tab-panel.is-active {
     transition: none !important;
     animation: none !important;
   }
-}
 
 /* ══════════════════════════════════════════════
    FOTOS CON SUBTÍTULO (Perfil Ocupacional y similares)
@@ -448,10 +446,7 @@ button, input, select, textarea, optgroup { font-family: inherit; }
     pointer-events: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .mini-card:hover .iconify { transform: none; }
-    .lift:hover { transform: none; box-shadow: none; }
-}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .mini-card:hover .iconify { transform: none; } html.anim-off .lift:hover { transform: none; box-shadow: none; }
 /* ══════════════════════════════════════════════
    SLIDE 6 · Resultado del modelo
    (scoped: solo afecta esta slide)
@@ -610,11 +605,7 @@ button, input, select, textarea, optgroup { font-family: inherit; }
     .tab-card__label { font-size: var(--fs-caption); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .tab-card { transition: none; }
-    .tab-card:hover { transform: none; }
-    .tab-panel.is-active { animation: none; }
-}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .tab-card { transition: none; } html.anim-off .tab-card:hover { transform: none; } html.anim-off .tab-panel.is-active { animation: none; }
 
 /* ─── Badge numérico de competencias (C1, C2, C3, C4…) ─── */
 .num-badge {
@@ -683,11 +674,7 @@ button, input, select, textarea, optgroup { font-family: inherit; }
     word-break: keep-all;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .checklist li, .checklist li .iconify { transition: none; }
-    .checklist li:hover { transform: none; }
-    .checklist li:hover .iconify { transform: none; }
-}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .checklist li, html.anim-off .checklist li .iconify { transition: none; } html.anim-off .checklist li:hover { transform: none; } html.anim-off .checklist li:hover .iconify { transform: none; }
 /* Fila del checklist: menos padding vertical para que quepan 9 items */
 .checklist li {
     padding: 0.25rem 0.5rem;
@@ -752,14 +739,7 @@ button, input, select, textarea, optgroup { font-family: inherit; }
 .tiempo-badge .iconify { color: var(--accent, #0f766e); flex: none; }
 
 /* ── Accesibilidad: sin movimiento si el usuario lo pide ── */
-@media (prefers-reduced-motion: reduce) {
-    .checklist li .iconify,
-    .mini-card,
-    .mini-card .iconify { transition: none !important; }
-    .checklist li:hover .iconify,
-    .mini-card:hover,
-    .mini-card:hover .iconify { transform: none !important; }
-}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .checklist li .iconify, html.anim-off .mini-card, html.anim-off .mini-card .iconify { transition: none !important; } html.anim-off .checklist li:hover .iconify, html.anim-off .mini-card:hover, html.anim-off .mini-card:hover .iconify { transform: none !important; }
 
 /* ── Checklist de requisitos ───────────────────────── */
 .checklist { list-style: none; padding: 0; display: grid; gap: .5rem; }
@@ -803,14 +783,7 @@ button, input, select, textarea, optgroup { font-family: inherit; }
 .tiempo-badge .iconify { color: var(--accent, #0f766e); flex: none; }
 
 /* ── Accesibilidad ─────────────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-    .checklist li .iconify,
-    .mini-card,
-    .mini-card .iconify { transition: none !important; }
-    .checklist li:hover .iconify,
-    .mini-card:hover,
-    .mini-card:hover .iconify { transform: none !important; }
-}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .checklist li .iconify, html.anim-off .mini-card, html.anim-off .mini-card .iconify { transition: none !important; } html.anim-off .checklist li:hover .iconify, html.anim-off .mini-card:hover, html.anim-off .mini-card:hover .iconify { transform: none !important; }
 /* ── Checklist ─────────────────────────────────────── */
 .checklist { list-style: none; padding: 0; display: grid; gap: .5rem; }
 .checklist li { display: flex; gap: .55rem; align-items: flex-start; }
@@ -852,14 +825,7 @@ button, input, select, textarea, optgroup { font-family: inherit; }
 .tiempo-badge .iconify { color: var(--accent, #0f766e); flex: none; }
 
 /* ── Accesibilidad ─────────────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-    .checklist li .iconify,
-    .mini-card,
-    .mini-card .iconify { transition: none !important; }
-    .checklist li:hover .iconify,
-    .mini-card:hover,
-    .mini-card:hover .iconify { transform: none !important; }
-}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .checklist li .iconify, html.anim-off .mini-card, html.anim-off .mini-card .iconify { transition: none !important; } html.anim-off .checklist li:hover .iconify, html.anim-off .mini-card:hover, html.anim-off .mini-card:hover .iconify { transform: none !important; }
 /* ── Bento grid (slide internacionalización) ───────── */
 .bento {
     display: grid;
@@ -915,12 +881,7 @@ button, input, select, textarea, optgroup { font-family: inherit; }
 }
 
 /* Accesibilidad */
-@media (prefers-reduced-motion: reduce) {
-    .bento__cell,
-    .bento__cell .iconify { transition: none !important; }
-    .bento__cell:hover,
-    .bento__cell:hover .iconify { transform: none !important; }
-}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .bento__cell, html.anim-off .bento__cell .iconify { transition: none !important; } html.anim-off .bento__cell:hover, html.anim-off .bento__cell:hover .iconify { transform: none !important; }
 /* ── Bento: celda a ancho completo (mensaje central) ── */
 .bento__cell--full { grid-column: 1 / -1; }
 
@@ -952,12 +913,7 @@ button, input, select, textarea, optgroup { font-family: inherit; }
 }
 
 /* ── Accesibilidad ─────────────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-    .bento__cell,
-    .bento__cell .iconify { transition: none !important; }
-    .bento__cell:hover,
-    .bento__cell:hover .iconify { transform: none !important; }
-}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .bento__cell, html.anim-off .bento__cell .iconify { transition: none !important; } html.anim-off .bento__cell:hover, html.anim-off .bento__cell:hover .iconify { transform: none !important; }
 /* ── Columnas numeradas (slide 15) ─────────────────── */
 .ind-cols {
     display: grid;
@@ -1046,13 +1002,7 @@ button, input, select, textarea, optgroup { font-family: inherit; }
 }
 
 /* Accesibilidad */
-@media (prefers-reduced-motion: reduce) {
-    .ind-col,
-    .ind-col__icon { transition: none !important; }
-    .ind-col:hover,
-    .ind-col:hover .ind-col__icon { transform: none !important; }
-    .slide p strong { background: none; }
-}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .ind-col, html.anim-off .ind-col__icon { transition: none !important; } html.anim-off .ind-col:hover, html.anim-off .ind-col:hover .ind-col__icon { transform: none !important; } html.anim-off .slide p strong { background: none; }
 
 /* ── Bento con solo 2 celdas + 1 full-width ────────── */
 .bento--duo { grid-template-columns: repeat(2, 1fr); }
@@ -1163,14 +1113,7 @@ button, input, select, textarea, optgroup { font-family: inherit; }
 }
 
 /* Accesibilidad */
-@media (prefers-reduced-motion: reduce) {
-    .ladder__level,
-    .ladder__level .iconify,
-    .ladder__item { transition: none !important; }
-    .ladder__level:hover,
-    .ladder__level:hover .iconify,
-    .ladder__item:hover { transform: none !important; }
-}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .ladder__level, html.anim-off .ladder__level .iconify, html.anim-off .ladder__item { transition: none !important; } html.anim-off .ladder__level:hover, html.anim-off .ladder__level:hover .iconify, html.anim-off .ladder__item:hover { transform: none !important; }
 /* ── Stat boxes (cifras protagonistas) ─────────────── */
 .stat-box {
     padding: 1rem 1.1rem;
@@ -1246,10 +1189,7 @@ button, input, select, textarea, optgroup { font-family: inherit; }
 }
 
 /* Accesibilidad */
-@media (prefers-reduced-motion: reduce) {
-    .stat-box { transition: none !important; }
-    .stat-box:hover { transform: none !important; }
-}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .stat-box { transition: none !important; } html.anim-off .stat-box:hover { transform: none !important; }
 /* ══════════════════════════════════════════════
    SLIDE · Recursos y Bases de Datos
    ══════════════════════════════════════════════ */
@@ -1427,8 +1367,4 @@ button, input, select, textarea, optgroup { font-family: inherit; }
 }
 
 /* Accesibilidad */
-@media (prefers-reduced-motion: reduce) {
-    .res-stat,
-    .res-list li { transition: none !important; }
-    .res-stat:hover { transform: none !important; }
-}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .res-stat, html.anim-off .res-list li { transition: none !important; } html.anim-off .res-stat:hover { transform: none !important; }

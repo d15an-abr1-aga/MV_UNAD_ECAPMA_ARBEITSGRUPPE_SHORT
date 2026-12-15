@@ -33,7 +33,7 @@
     var end = parseFloat(el.dataset.count);
     var dec = (el.dataset.count.split('.')[1] || '').length;
     var suffix = el.dataset.suffix || '';
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = end.toFixed(dec) + suffix; return; }
+    if (document.documentElement.classList.contains('anim-off')) { el.textContent = end.toFixed(dec) + suffix; return; }
     var t0 = performance.now(), dur = 1200;
     (function tick(t) {
       var p = Math.min((t - t0) / dur, 1);

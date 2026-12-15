@@ -48,4 +48,4 @@
 .v8g-th { all: unset; cursor: pointer; flex: 0 0 auto; width: 5.5rem; height: 3.6rem; border-radius: 8px; overflow: hidden; opacity: .55; outline: 2px solid transparent; transition: opacity .2s, outline-color .2s; }
 .v8g-th img, .glass-panel .v8g-th img { width: 100%; height: 100%; max-height: none !important; object-fit: cover !important; margin: 0; }
 .v8g-th:hover, .v8g-th.is-on { opacity: 1; outline-color: #D26714; }
-@media (prefers-reduced-motion: reduce) { .v8g-f, .v8g-pop { transition: none; } .v8g-f.is-on img { animation: none; } }
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .v8g-f, html.anim-off .v8g-pop { transition: none; } html.anim-off .v8g-f.is-on img { animation: none; }

@@ -54,8 +54,6 @@ html::after {
 }
 html.dark::before, html.dark::after { mix-blend-mode: screen; }
 html.dark::before { filter: blur(30px) brightness(1.3); }
-@media (prefers-reduced-motion: reduce) {
-    html::before, html::after { animation: none; opacity: .4; }
-}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off::before, html.anim-off::after { animation: none; opacity: .4; }
 @media print { html::before, html::after { display: none; } }
 html:has(body.sin-marca)::before, html:has(body.sin-marca)::after { display: none; }

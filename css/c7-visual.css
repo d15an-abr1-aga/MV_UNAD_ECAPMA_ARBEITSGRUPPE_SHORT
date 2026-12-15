@@ -276,10 +276,7 @@
     .v7-role__body { padding-top: 2.4rem; }
     .v7-chart__bars { min-height: 12rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-    .v7 *, .v7 *::before, .v7 *::after { animation: none !important; transition: none !important; }
-    .v7-table tbody tr, .v7-stack span, .v7-bar__fill, .v7-route__line span { opacity: 1 !important; transform: none !important; }
-}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .v7 *, html.anim-off .v7 *::before, html.anim-off .v7 *::after { animation: none !important; transition: none !important; } html.anim-off .v7-table tbody tr, html.anim-off .v7-stack span, html.anim-off .v7-bar__fill, html.anim-off .v7-route__line span { opacity: 1 !important; transform: none !important; }
 /* ajustes S4 */
 .v5-banner.v7-plan { text-align: left; }
 .v7-stack { width: 100%; align-self: stretch; }

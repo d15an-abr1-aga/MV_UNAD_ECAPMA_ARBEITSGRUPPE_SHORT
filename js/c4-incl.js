@@ -36,7 +36,7 @@
         if ('IntersectionObserver' in window) {
             new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) root.classList.add('is-on'); }); }, { threshold: .2 }).observe(root);
         } else root.classList.add('is-on');
-        if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setInterval(slow, 5000); setInterval(fast, 1600); }
+        if (!document.documentElement.classList.contains('anim-off')) { setInterval(slow, 5000); setInterval(fast, 1600); }
     }
     function boot() { document.querySelectorAll('[data-in4]').forEach(init); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

@@ -69,7 +69,7 @@
         var DWELL = 3000, RESUME = 6000;
         var rot = 0, target = 0, cur = 0, hover = false, paused = false;
         var dwellStart = Date.now(), holdUntil = 0, R = 480, RY = 70;
-        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var reduce = document.documentElement.classList.contains('anim-off');
         var slide = root.closest('.slide');
 
         function measure() {
@@ -153,7 +153,7 @@
         var X = { '-1': 46, '0': 185, '1': 395, '2': 605, '3': 815, '4': 954 };
         var slide = root.closest('.slide');
         var cur = -1, holdUntil = 0, timer = null;
-        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var reduce = document.documentElement.classList.contains('anim-off');
         function set(k) {
             cur = k;
             root.classList.toggle('has-step', k >= 0 && k <= 3);

@@ -346,9 +346,7 @@
     .v6-map__svg { max-height: 38vh; }
     .v6-pil__shaft { height: 4.6rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-    .v6 *, .v6 *::before, .v6 *::after { animation: none !important; transition: none !important; }
-}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .v6 *, html.anim-off .v6 *::before, html.anim-off .v6 *::after { animation: none !important; transition: none !important; }
 /* ── ajustes de tamaño (el CSS global fuerza p/li a .95rem) ─────── */
 .v6 .v6-fincas__t { font-size: clamp(1.15rem, .75rem + 1vw, 1.7rem) !important; line-height: 1.05 !important; }
 .v6 .v6-fincas__s { font-size: clamp(.82rem, .62rem + .3vw, .95rem) !important; }

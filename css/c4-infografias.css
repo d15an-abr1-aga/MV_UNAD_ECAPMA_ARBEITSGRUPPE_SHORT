@@ -396,11 +396,7 @@
     .ig-item { font-size: .7rem; padding: .2rem .4rem; }
     .ig-stairs { height: 13rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-    .ig *, .ig *::before, .ig *::after { animation: none !important; transition: none !important; }
-    .ig-step, .ig-dots i, .ig-credits__bar span, .ig-total__bar span { transform: none !important; opacity: 1 !important; }
-    .ig-stairs__arrow path { stroke-dashoffset: 0 !important; }
-}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .ig *, html.anim-off .ig *::before, html.anim-off .ig *::after { animation: none !important; transition: none !important; } html.anim-off .ig-step, html.anim-off .ig-dots i, html.anim-off .ig-credits__bar span, html.anim-off .ig-total__bar span { transform: none !important; opacity: 1 !important; } html.anim-off .ig-stairs__arrow path { stroke-dashoffset: 0 !important; }
 
 /* =====================================================================
    MHUS 5.0 · anillo de dimensiones (recrea la imagen acompañamiento.jpg)

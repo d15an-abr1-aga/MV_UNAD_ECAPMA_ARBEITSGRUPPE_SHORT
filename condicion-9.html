@@ -2,16 +2,16 @@
 <html lang="es" class="light">
 <head>
 <meta charset="UTF-8" />
+<script>/* a-prueba · respaldo: si el motor de diapositivas no arranca, se muestran todas una debajo de otra */(function(){var d=document.documentElement;try{if(localStorage.getItem('mv-anim-off'))d.classList.add('anim-off')}catch(e){}window.addEventListener('load',function(){setTimeout(function(){var s=document.querySelectorAll('.slide');if(!s.length)return;for(var i=0;i<s.length;i++){var c=getComputedStyle(s[i]);if(c.visibility!=='hidden'&&+c.opacity>0)return}d.classList.add('modo-lista')},3000)})})();</script>
+<script src="js/a-prueba.js?v=2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<script src="js/guarda-scroll.js?v=5"></script>
+<script src="js/guarda-scroll.js?v=6"></script>
 <title>Condición 9 · Infraestructura Física y Tecnológica</title>
 <meta name="description" content="Condición 6: Infraestructura y medios educativos del programa de Medicina Veterinaria - UNAD" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/c9-aliados.css?v=2" />
-<link rel="stylesheet" href="css/ocultar-par.css?v=1" />
-<link rel="stylesheet" href="css/ajuste-pantalla.css?v=5" />
+<link rel="stylesheet" href="css/vendor/fuentes.css?v=2" />
+<link rel="stylesheet" href="css/c9-aliados.css?v=3" />
+<link rel="stylesheet" href="css/ocultar-par.css?v=2" />
+<link rel="stylesheet" href="css/ajuste-pantalla.css?v=6" />
 
 
 <script>
@@ -25,37 +25,18 @@
   })();
 </script>
 
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
-        darkMode: 'class',
-        theme: {
-            extend: {
-                colors: {
-                    unad: {
-                        teal: '#00445B', navy: '#01333F', green: '#035B3B',
-                        orange: '#D26714', base: '#EAEAEA', darkbg: '#0a1922'
-                    }
-                },
-                fontFamily: {
-                    sans: ['Inter', 'sans-serif'],
-                    display: ['Montserrat', 'sans-serif'],
-                }
-            }
-        }
-    }
-</script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Observer.min.js"></script>
-<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<script src="js/vendor/gsap.min.js?v=2"></script>
+<script src="js/vendor/Observer.min.js?v=2"></script>
+<script src="js/vendor/gsap-respaldo.js?v=2"></script>
+<script src="js/vendor/iconos.js?v=2"></script>
 
-<link rel="stylesheet" href="css/nav.css" />
-<link rel="stylesheet" href="css/c5-visual.css?v=5" />
-<link rel="stylesheet" href="css/c6-visual.css?v=4" />
-<link rel="stylesheet" href="css/c8-visual.css?v=2" />
-<link rel="stylesheet" href="css/c9-visual.css?v=1" />
-<script src="js/nav.js" defer></script>
+<link rel="stylesheet" href="css/nav.css?v=2" />
+<link rel="stylesheet" href="css/c5-visual.css?v=6" />
+<link rel="stylesheet" href="css/c6-visual.css?v=5" />
+<link rel="stylesheet" href="css/c8-visual.css?v=3" />
+<link rel="stylesheet" href="css/c9-visual.css?v=2" />
+<script src="js/nav.js?v=2" defer></script>
 
 <style>
     body {
@@ -292,13 +273,27 @@
 .theme-toggle { width: 22px !important; height: 22px !important; font-size: 0.85rem !important; }
 </style>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/fondo-unad.css?v=6" />
-<link rel="stylesheet" href="css/portada.css?v=2" />
+<!-- fuentes locales: css/vendor/fuentes.css -->
+<link rel="stylesheet" href="css/fondo-unad.css?v=7" />
+<link rel="stylesheet" href="css/portada.css?v=3" />
+<link rel="stylesheet" href="css/a-prueba.css?v=2" />
+<noscript><style>html → si el motor de diapositivas no arrancó, se ven todas una debajo de otra.
+   No cambia nada del diseño mientras todo funcione normalmente. */
+
+/* Tecla A: apagar animaciones */
+html.anim-off *, html.anim-off *::before, html.anim-off *::after {
+  animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important;
+} html, html body { height: auto !important; overflow: auto !important; } html .slider-container { position: static !important; height: auto !important; width: auto !important; } html .slide {
+  position: relative !important; inset: auto !important; visibility: visible !important; opacity: 1 !important;
+  transform: none !important; height: auto !important; min-height: 100vh; width: 100% !important; display: flex !important;
+} html .glass-panel { height: auto !important; min-height: calc(100vh - 4.8rem); } html .gsap-reveal, html .v5-in { opacity: 1 !important; visibility: visible !important; transform: none !important; } html #side-nav, html #dot-container, html .sidenav-dots, html #restart-btn { display: none !important; }</style></noscript>
+<!-- Tailwind compilado (antes cdn.tailwindcss.com); va al final del head, como lo ponía el CDN -->
+<link rel="stylesheet" href="css/vendor/tailwind.css?v=2" />
 </head>
 <body>
+<p class="a-prueba-aviso a-prueba-aviso--motor" role="alert" style="display:none">Las animaciones de esta presentación no pudieron iniciar en este equipo. Se muestran todas las diapositivas una debajo de otra.</p>
+<noscript><p class="a-prueba-aviso" role="alert">JavaScript está desactivado en este equipo. Se muestran todas las diapositivas una debajo de otra.</p></noscript>
 
 <!-- Lightbox Modal -->
 <div id="image-modal">
@@ -340,11 +335,11 @@
 
 <aside class="sidenav-dots" id="side-nav">
     <button class="nav-btn" id="btn-up" aria-label="Subir">
-        <span class="iconify text-unad-teal dark:text-white" data-icon="lucide:chevron-up" data-width="18"></span>
+        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:chevron-up" data-width="18" class="iconify text-unad-teal dark:text-white iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m18 15l-6-6l-6 6"/></svg>
     </button>
     <div id="dot-container" class="flex flex-col gap-1.5 py-1"></div>
     <button class="nav-btn" id="btn-down" aria-label="Bajar">
-        <span class="iconify text-unad-teal dark:text-white" data-icon="lucide:chevron-down" data-width="18"></span>
+        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:chevron-down" data-width="18" class="iconify text-unad-teal dark:text-white iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg>
     </button>
 </aside>
 
@@ -355,27 +350,27 @@
         <div class="glass-panel mv-portada">
             <div class="mv-portada__info">
             <span class="gsap-reveal px-4 py-1.5 rounded-full bg-unad-orange text-white text-xs font-bold uppercase tracking-wider mb-6 flex items-center gap-2 shadow-sm">
-                <span class="iconify animate-pulse" data-icon="lucide:building-2" data-width="16"></span> C9
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:building-2" data-width="16" class="iconify animate-pulse iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 12h4m-4-4h4m0 13v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></g></svg> C9
             </span>
             <h1 class="gsap-reveal text-4xl md:text-6xl font-display font-bold text-unad-teal dark:text-white mb-8">Condición 9.  Infraestructura Física y Tecnológica</h1>
 
             <div class="gsap-reveal grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl text-left bg-white/60 dark:bg-black/40 p-8 rounded-2xl border border-unad-teal/10 shadow-sm w-full">
                 <div class="flex items-start gap-4">
-                    <span class="iconify text-unad-teal mt-1 shrink-0" data-icon="lucide:graduation-cap" data-width="24"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:graduation-cap" data-width="24" class="iconify text-unad-teal mt-1 shrink-0 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></g></svg>
                     <div>
                         <span class="block text-xs font-bold text-gray-500 uppercase">Programa:</span>
                         <span class="font-semibold text-base dark:text-gray-200">Medicina Veterinaria (ECAPMA - UNAD)</span>
                     </div>
                 </div>
                 <div class="flex items-start gap-4">
-                    <span class="iconify text-unad-orange mt-1 shrink-0" data-icon="lucide:network" data-width="24"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:network" data-width="24" class="iconify text-unad-orange mt-1 shrink-0 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="6" height="6" x="16" y="16" rx="1"/><rect width="6" height="6" x="2" y="16" rx="1"/><rect width="6" height="6" x="9" y="2" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3m-7-4V8"/></g></svg>
                     <div>
                         <span class="block text-xs font-bold text-gray-500 uppercase">Componente:</span>
                         <span class="font-semibold text-base dark:text-gray-200">Infraestructura física, tecnológica y de práctica</span>
                     </div>
                 </div>
                 <div class="col-span-1 md:col-span-2 flex items-start gap-4 mt-2">
-                    <span class="iconify text-unad-green mt-1 shrink-0" data-icon="lucide:target" data-width="24"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:target" data-width="24" class="iconify text-unad-green mt-1 shrink-0 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></g></svg>
                     <div>
                         <span class="block text-xs font-bold text-gray-500 uppercase">Objetivo del Componente:</span>
                         <span class="font-medium text-base dark:text-gray-200 leading-relaxed">Evidenciar la disponibilidad, gestión, capacidad y proyección de la infraestructura física y tecnológica de la UNAD que soporta el desarrollo del programa de Medicina Veterinaria, incluyendo laboratorios, escenarios prácticos, conectividad y convenios para prácticas clínicas.</span>
@@ -392,30 +387,30 @@
         <!-- <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal" data-icon="lucide:building" data-width="32"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:building" data-width="32" class="iconify text-unad-teal iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 10h.01M12 14h.01M12 6h.01M16 10h.01M16 14h.01M16 6h.01M8 10h.01M8 14h.01M8 6h.01M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/><rect width="16" height="20" x="4" y="2" rx="2"/></g></svg>
                     Infraestructura institucional – UNAD
                 </h2>
                 <span class="bg-unad-teal text-white px-3 py-1 text-xs rounded-full font-bold uppercase tracking-wider">Ecosistema integral</span>
             </div>
             <div class="min-h-0 overflow-y-auto custom-scroll gsap-reveal pr-2 flex flex-col" style="flex:1 1 auto">
                 <div class="v5 v6 v9 my-auto">
-                    <div class="v5-banner v6-band v5-in"><span class="v5-banner__ico"><span class="iconify" data-icon="lucide:layers" data-width="26"></span></span><div style="position:relative;z-index:1"><p class="v5-banner__t">La UNAD cuenta con <strong>ambientes físicos, tecnológicos, digitales y especializados</strong> que soportan las actividades académicas, administrativas y las funciones sustantivas. Dispone de una <strong>red nacional de centros, escenarios de componente práctico, laboratorios físicos, remotos, virtuales y simulados</strong>.</p></div></div>
+                    <div class="v5-banner v6-band v5-in"><span class="v5-banner__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:layers" data-width="26" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></g></svg></span><div style="position:relative;z-index:1"><p class="v5-banner__t">La UNAD cuenta con <strong>ambientes físicos, tecnológicos, digitales y especializados</strong> que soportan las actividades académicas, administrativas y las funciones sustantivas. Dispone de una <strong>red nacional de centros, escenarios de componente práctico, laboratorios físicos, remotos, virtuales y simulados</strong>.</p></div></div>
                     <div class="v9-chain">
-                        <article class="v6-tile v6-tile--unad v5-in"><span class="v6-tile__ico"><span class="iconify" data-icon="lucide:cpu" data-width="28"></span></span><h3 class="v5-h">Ecosistema tecnológico</h3><p class="v5-b">Integra <strong>Campus Virtual, sistemas académicos, biblioteca digital, herramientas de comunicación y ambientes de simulación</strong>.</p></article>
-                        <span class="v9-arr" aria-hidden="true"><span class="iconify" data-icon="lucide:arrow-right" data-width="22"></span></span>
-                        <article class="v6-tile v6-tile--orange v5-in"><span class="v6-tile__ico"><span class="iconify" data-icon="lucide:stethoscope" data-width="28"></span></span><h3 class="v5-h">Articulación con MV</h3><p class="v5-b">El Programa articula <strong>ambientes físicos y digitales</strong> para desarrollar competencias disciplinares, profesionales e investigativas.</p></article>
-                        <span class="v9-arr" aria-hidden="true"><span class="iconify" data-icon="lucide:arrow-right" data-width="22"></span></span>
-                        <article class="v6-tile v6-tile--green v5-in"><span class="v6-tile__ico"><span class="iconify" data-icon="lucide:badge-check" data-width="28"></span></span><h3 class="v5-h">Garantía de calidad</h3><p class="v5-b">Esta infraestructura garantiza <strong>cobertura, continuidad y calidad</strong> en los procesos formativos del programa.</p></article>
+                        <article class="v6-tile v6-tile--unad v5-in"><span class="v6-tile__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="28" height="28" viewBox="0 0 24 24" data-icon="lucide:cpu" data-width="28" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 20v2m0-20v2m5 16v2m0-20v2M2 12h2m-2 5h2M2 7h2m16 5h2m-2 5h2M20 7h2M7 20v2M7 2v2"/><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="8" height="8" x="8" y="8" rx="1"/></g></svg></span><h3 class="v5-h">Ecosistema tecnológico</h3><p class="v5-b">Integra <strong>Campus Virtual, sistemas académicos, biblioteca digital, herramientas de comunicación y ambientes de simulación</strong>.</p></article>
+                        <span class="v9-arr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:arrow-right" data-width="22" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></svg></span>
+                        <article class="v6-tile v6-tile--orange v5-in"><span class="v6-tile__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="28" height="28" viewBox="0 0 24 24" data-icon="lucide:stethoscope" data-width="28" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 2v2M5 2v2m0-1H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></g></svg></span><h3 class="v5-h">Articulación con MV</h3><p class="v5-b">El Programa articula <strong>ambientes físicos y digitales</strong> para desarrollar competencias disciplinares, profesionales e investigativas.</p></article>
+                        <span class="v9-arr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:arrow-right" data-width="22" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></svg></span>
+                        <article class="v6-tile v6-tile--green v5-in"><span class="v6-tile__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="28" height="28" viewBox="0 0 24 24" data-icon="lucide:badge-check" data-width="28" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg></span><h3 class="v5-h">Garantía de calidad</h3><p class="v5-b">Esta infraestructura garantiza <strong>cobertura, continuidad y calidad</strong> en los procesos formativos del programa.</p></article>
                     </div>
                 </div>
             </div>
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Suficiencia y pertinencia de la infraestructura para el programa.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Documento maestro y registro de infraestructura institucional.</p>
                 </div>
             </div>
@@ -429,7 +424,7 @@
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-green" data-icon="lucide:scale" data-width="30"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="30" height="30" viewBox="0 0 24 24" data-icon="lucide:scale" data-width="30" class="iconify text-unad-green iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 3v18m7-13l3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2a17 17 0 0 0 8 2h1M5 8l3 8a5 5 0 0 1-6 0zV7m2 14h10"/></g></svg>
                     Marco normativo de la infraestructura
                 </h2>
             </div>
@@ -437,18 +432,18 @@
                 <div class="v5 v6 v9 my-auto">
                     <div class="v9-law">
                         <span class="v9-law__line" aria-hidden="true"></span>
-                        <article class="v9-dec v9-dec--a v5-in"><span class="v9-dec__yr">2019</span><span class="v9-dec__ico"><span class="iconify" data-icon="lucide:scroll-text" data-width="30"></span></span><h3 class="v5-h">Decreto 1330 de 2019</h3><p class="v5-b">Condiciones de calidad para el registro calificado, incluida la infraestructura física y tecnológica del programa.</p></article>
-                        <article class="v9-dec v9-dec--b v5-in"><span class="v9-dec__yr">2024</span><span class="v9-dec__ico"><span class="iconify" data-icon="lucide:gavel" data-width="30"></span></span><h3 class="v5-h">Decreto 529 de 2024</h3><p class="v5-b">Marco normativo con el que se articula la gestión de la infraestructura del programa.</p></article>
+                        <article class="v9-dec v9-dec--a v5-in"><span class="v9-dec__yr">2019</span><span class="v9-dec__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="30" height="30" viewBox="0 0 24 24" data-icon="lucide:scroll-text" data-width="30" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 12h-5m5-4h-5m9 9V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></g></svg></span><h3 class="v5-h">Decreto 1330 de 2019</h3><p class="v5-b">Condiciones de calidad para el registro calificado, incluida la infraestructura física y tecnológica del programa.</p></article>
+                        <article class="v9-dec v9-dec--b v5-in"><span class="v9-dec__yr">2024</span><span class="v9-dec__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="30" height="30" viewBox="0 0 24 24" data-icon="lucide:gavel" data-width="30" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m14 13l-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381M16 16l6-6m-.5.5l-8-8M8 8l6-6M8.5 7.5l8 8"/></svg></span><h3 class="v5-h">Decreto 529 de 2024</h3><p class="v5-b">Marco normativo con el que se articula la gestión de la infraestructura del programa.</p></article>
                     </div>
                 </div>
             </div>
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Correspondencia de la infraestructura con la normativa vigente.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Decreto 1330 de 2019 y Decreto 529 de 2024.</p>
                 </div>
             </div>
@@ -467,24 +462,24 @@
         <!-- <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-orange" data-icon="lucide:shield-check" data-width="30"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="30" height="30" viewBox="0 0 24 24" data-icon="lucide:shield-check" data-width="30" class="iconify text-unad-orange iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12l2 2l4-4"/></g></svg>
                     Plataforma, Servicios y Seguridad
                 </h2>
                 <span class="bg-unad-teal text-white px-3 py-1 text-xs rounded-full font-bold uppercase tracking-wider">ISO 27001 · MFA</span>
             </div>
             <div class="min-h-0 overflow-y-auto custom-scroll gsap-reveal pr-2 flex flex-col" style="flex:1 1 auto">
                 <div class="v5 v6 v9 my-auto">
-                    <div class="v8-kpis" aria-hidden="true"><div class="v8-kpi v8-kpi--teal v5-in"><span class="v8-kpi__ico"><span class="iconify" data-icon="lucide:server" data-width="22"></span></span><span class="v8-kpi__v">329</span><span class="v8-kpi__l">servidores virtuales</span></div><div class="v8-kpi v8-kpi--ink v5-in"><span class="v8-kpi__ico"><span class="iconify" data-icon="lucide:hard-drive" data-width="22"></span></span><span class="v8-kpi__v">85</span><span class="v8-kpi__l">servidores físicos</span></div><div class="v8-kpi v8-kpi--green v5-in"><span class="v8-kpi__ico"><span class="iconify" data-icon="lucide:activity" data-width="22"></span></span><span class="v8-kpi__v">99,5 %</span><span class="v8-kpi__l">disponibilidad</span></div><div class="v8-kpi v8-kpi--orange v5-in"><span class="v8-kpi__ico"><span class="iconify" data-icon="lucide:key-round" data-width="22"></span></span><span class="v8-kpi__v">100 %</span><span class="v8-kpi__l">MFA</span></div></div>
-                    <div class="v9-g3"><article class="v6-card v6-card--teal v5-in"><span class="v6-card__ico"><span class="iconify" data-icon="lucide:server" data-width="22"></span></span><div><h3 class="v5-h">Servidores</h3><p class="v5-b"><strong>329 servidores virtuales</strong> y <strong>85 servidores físicos</strong> distribuidos en centros de datos nacionales.</p></div></article><article class="v6-card v6-card--green v5-in"><span class="v6-card__ico"><span class="iconify" data-icon="lucide:cloud" data-width="22"></span></span><div><h3 class="v5-h">Nube privada híbrida</h3><p class="v5-b">Evolución proyectada hacia una <strong>nube privada híbrida de alta disponibilidad</strong> para garantizar continuidad y escalabilidad.</p></div></article><article class="v6-card v6-card--orange v5-in"><span class="v6-card__ico"><span class="iconify" data-icon="lucide:user-check" data-width="22"></span></span><div><h3 class="v5-h">Gestión de usuarios</h3><p class="v5-b">Autenticación, autorización y trazabilidad, con proyección de <strong>MFA para el 100 %</strong> de usuarios de plataformas críticas.</p></div></article><article class="v6-card v6-card--ink v5-in"><span class="v6-card__ico"><span class="iconify" data-icon="lucide:gauge" data-width="22"></span></span><div><h3 class="v5-h">Disponibilidad</h3><p class="v5-b">Plataforma Tecnológica con meta de <strong>99,5 % de disponibilidad</strong> institucional.</p></div></article><article class="v6-card v6-card--gold v5-in"><span class="v6-card__ico"><span class="iconify" data-icon="lucide:sparkles" data-width="22"></span></span><div><h3 class="v5-h">Innovación</h3><p class="v5-b">Incorporación proyectada de <strong>IA, Machine Learning, aprendizaje personalizado y UNAD MOBILE</strong>.</p></div></article><article class="v6-card v6-card--teal v5-in"><span class="v6-card__ico"><span class="iconify" data-icon="lucide:shield-check" data-width="22"></span></span><div><h3 class="v5-h">Seguridad</h3><p class="v5-b">Gestionada mediante <strong>SGSI e ISO 27001:2013</strong>, protegiendo confidencialidad, integridad y disponibilidad de la información.</p></div></article></div>
+                    <div class="v8-kpis" aria-hidden="true"><div class="v8-kpi v8-kpi--teal v5-in"><span class="v8-kpi__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:server" data-width="22" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><path d="M6 6h.01M6 18h.01"/></g></svg></span><span class="v8-kpi__v">329</span><span class="v8-kpi__l">servidores virtuales</span></div><div class="v8-kpi v8-kpi--ink v5-in"><span class="v8-kpi__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:hard-drive" data-width="22" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 16h.01m-7.798-4.423a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11zm19.734.436H2.054M6 16h.01"/></svg></span><span class="v8-kpi__v">85</span><span class="v8-kpi__l">servidores físicos</span></div><div class="v8-kpi v8-kpi--green v5-in"><span class="v8-kpi__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:activity" data-width="22" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span><span class="v8-kpi__v">99,5 %</span><span class="v8-kpi__l">disponibilidad</span></div><div class="v8-kpi v8-kpi--orange v5-in"><span class="v8-kpi__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:key-round" data-width="22" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></g></svg></span><span class="v8-kpi__v">100 %</span><span class="v8-kpi__l">MFA</span></div></div>
+                    <div class="v9-g3"><article class="v6-card v6-card--teal v5-in"><span class="v6-card__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:server" data-width="22" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><path d="M6 6h.01M6 18h.01"/></g></svg></span><div><h3 class="v5-h">Servidores</h3><p class="v5-b"><strong>329 servidores virtuales</strong> y <strong>85 servidores físicos</strong> distribuidos en centros de datos nacionales.</p></div></article><article class="v6-card v6-card--green v5-in"><span class="v6-card__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:cloud" data-width="22" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9"/></svg></span><div><h3 class="v5-h">Nube privada híbrida</h3><p class="v5-b">Evolución proyectada hacia una <strong>nube privada híbrida de alta disponibilidad</strong> para garantizar continuidad y escalabilidad.</p></div></article><article class="v6-card v6-card--orange v5-in"><span class="v6-card__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:user-check" data-width="22" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m16 11l2 2l4-4m-6 12v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></g></svg></span><div><h3 class="v5-h">Gestión de usuarios</h3><p class="v5-b">Autenticación, autorización y trazabilidad, con proyección de <strong>MFA para el 100 %</strong> de usuarios de plataformas críticas.</p></div></article><article class="v6-card v6-card--ink v5-in"><span class="v6-card__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:gauge" data-width="22" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m12 14l4-4M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><div><h3 class="v5-h">Disponibilidad</h3><p class="v5-b">Plataforma Tecnológica con meta de <strong>99,5 % de disponibilidad</strong> institucional.</p></div></article><article class="v6-card v6-card--gold v5-in"><span class="v6-card__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:sparkles" data-width="22" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle cx="4" cy="20" r="2"/></g></svg></span><div><h3 class="v5-h">Innovación</h3><p class="v5-b">Incorporación proyectada de <strong>IA, Machine Learning, aprendizaje personalizado y UNAD MOBILE</strong>.</p></div></article><article class="v6-card v6-card--teal v5-in"><span class="v6-card__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:shield-check" data-width="22" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12l2 2l4-4"/></g></svg></span><div><h3 class="v5-h">Seguridad</h3><p class="v5-b">Gestionada mediante <strong>SGSI e ISO 27001:2013</strong>, protegiendo confidencialidad, integridad y disponibilidad de la información.</p></div></article></div>
                 </div>
             </div>
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Políticas de seguridad y continuidad tecnológica.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Certificación ISO 27001 y reportes de disponibilidad.</p>
                 </div>
             </div>
@@ -497,7 +492,7 @@
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal" data-icon="lucide:trending-up" data-width="30"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="30" height="30" viewBox="0 0 24 24" data-icon="lucide:trending-up" data-width="30" class="iconify text-unad-teal iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 7h6v6"/><path d="m22 7l-8.5 8.5l-5-5L2 17"/></g></svg>
                     Proyección Tecnológica al 2034
                 </h2>
                 <span class="bg-unad-teal text-white px-3 py-1 text-xs rounded-full font-bold uppercase tracking-wider">Transformación digital</span>
@@ -509,21 +504,21 @@
                         <div class="v9-gauge v5-in" style="--p:93"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="v9-gauge__bg" cx="60" cy="60" r="50"/><circle class="v9-gauge__fg" cx="60" cy="60" r="50" pathLength="100"/></svg><div class="v9-gauge__c"><b>+93%</b><small>del territorio</small></div></div>
                         <div class="v9-road__track">
                             <span class="v9-road__line" aria-hidden="true"><i></i></span>
-                            <article class="v9-ms v9-ms--a v5-in"><span><span class="iconify" data-icon="lucide:map" data-width="24"></span></span><h3 class="v5-h">Cobertura</h3><p class="v5-b">Más del 93% del territorio colombiano.</p></article>
-                            <article class="v9-ms v9-ms--b v5-in"><span><span class="iconify" data-icon="lucide:brain-circuit" data-width="24"></span></span><h3 class="v5-h">Innovación</h3><p class="v5-b">IA, ML y aprendizaje personalizado.</p></article>
-                            <article class="v9-ms v9-ms--c v5-in"><span><span class="iconify" data-icon="lucide:smartphone" data-width="24"></span></span><h3 class="v5-h">UNAD MOBILE</h3><p class="v5-b">Acceso móvil a servicios académicos.</p></article>
-                            <span class="v9-flag" aria-hidden="true"><span class="iconify" data-icon="lucide:flag" data-width="18"></span> 2034</span>
+                            <article class="v9-ms v9-ms--a v5-in"><span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:map" data-width="24" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0zm.894.211v15M9 3.236v15"/></svg></span><h3 class="v5-h">Cobertura</h3><p class="v5-b">Más del 93% del territorio colombiano.</p></article>
+                            <article class="v9-ms v9-ms--b v5-in"><span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:brain-circuit" data-width="24" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 13h4m-4 5h6a2 2 0 0 1 2 2v1M12 8h8m-8 1a4.17 4.17 0 0 1-3 4m7-5V5a2 2 0 0 1 2-2M6 18a4 4 0 0 1-2-7.465"/><path d="M6.004 5.125a4 4 0 0 0-2.526 5.77"/><path d="M6.294 6.294A3 3 0 1 1 12 5v13a4 4 0 1 1-7.967-.518"/><circle cx="16" cy="13" r=".5" fill="currentColor"/><circle cx="18" cy="3" r=".5" fill="currentColor"/><circle cx="20" cy="21" r=".5" fill="currentColor"/><circle cx="20" cy="8" r=".5" fill="currentColor"/></g></svg></span><h3 class="v5-h">Innovación</h3><p class="v5-b">IA, ML y aprendizaje personalizado.</p></article>
+                            <article class="v9-ms v9-ms--c v5-in"><span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:smartphone" data-width="24" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="12" height="20" x="6" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></g></svg></span><h3 class="v5-h">UNAD MOBILE</h3><p class="v5-b">Acceso móvil a servicios académicos.</p></article>
+                            <span class="v9-flag" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:flag" data-width="18" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg> 2034</span>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Planeación estratégica de la infraestructura tecnológica.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">PETI y Plan de Desarrollo Decenal 2023-2034.</p>
                 </div>
             </div>
@@ -544,7 +539,7 @@
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal" data-icon="lucide:school" data-width="30"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="30" height="30" viewBox="0 0 24 24" data-icon="lucide:school" data-width="30" class="iconify text-unad-teal iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M14 21v-3a2 2 0 0 0-4 0v3m8-16.067V21M4 6l7.106-3.79a2 2 0 0 1 1.788 0L20 6"/><path d="m6 11l-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11M6 4.933V21"/><circle cx="12" cy="9" r="2"/></g></svg>
                     Articulación Pedagógica y Espacios Fuera del Aula
                 </h2>
                 <span class="bg-unad-teal text-white px-3 py-1 text-xs rounded-full font-bold uppercase tracking-wider">MHUS 5.0</span>
@@ -552,16 +547,16 @@
             <div class="min-h-0 overflow-y-auto custom-scroll gsap-reveal pr-2 flex flex-col" style="flex:1 1 auto">
                 <div class="v5 v6 v9 my-auto">
                     <p class="v5-lead v6-lead v5-in ">La infraestructura física y tecnológica se articula con el modelo pedagógico de educación abierta, a distancia y virtual, favoreciendo <strong>autonomía, flexibilidad, inclusión y aprendizaje colaborativo</strong>.</p>
-                    <div class="v9-sps"><article class="v6-tile v6-tile--unad v9-sp v5-in"><span class="v6-tile__ico"><span class="iconify" data-icon="lucide:monitor" data-width="26"></span></span><h3 class="v5-h">Aulas virtuales y salas de informática</h3></article><article class="v6-tile v6-tile--orange v9-sp v5-in"><span class="v6-tile__ico"><span class="iconify" data-icon="lucide:presentation" data-width="26"></span></span><h3 class="v5-h">Suites virtuales y salas interactivas</h3></article><article class="v6-tile v6-tile--green v9-sp v5-in"><span class="v6-tile__ico"><span class="iconify" data-icon="lucide:theater" data-width="26"></span></span><h3 class="v5-h">Auditorios multimedia</h3></article><article class="v6-tile v6-tile--ink v9-sp v5-in"><span class="v6-tile__ico"><span class="iconify" data-icon="lucide:flask-conical" data-width="26"></span></span><h3 class="v5-h">Laboratorios multipropósito, remotos y especializados</h3></article><article class="v6-tile v6-tile--gold v9-sp v5-in"><span class="v6-tile__ico"><span class="iconify" data-icon="lucide:tractor" data-width="26"></span></span><h3 class="v5-h">Aulas pecuarias y plantas piloto</h3></article><article class="v6-tile v6-tile--unad v9-sp v5-in"><span class="v6-tile__ico"><span class="iconify" data-icon="lucide:users" data-width="26"></span></span><h3 class="v5-h">Encuentros académicos y semilleros</h3></article></div>
+                    <div class="v9-sps"><article class="v6-tile v6-tile--unad v9-sp v5-in"><span class="v6-tile__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:monitor" data-width="26" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8m-4-4v4"/></g></svg></span><h3 class="v5-h">Aulas virtuales y salas de informática</h3></article><article class="v6-tile v6-tile--orange v9-sp v5-in"><span class="v6-tile__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:presentation" data-width="26" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2 3h20m-1 0v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3m4 18l5-5l5 5"/></svg></span><h3 class="v5-h">Suites virtuales y salas interactivas</h3></article><article class="v6-tile v6-tile--green v9-sp v5-in"><span class="v6-tile__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:theater" data-width="26" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2 10s3-3 3-8m17 8s-3-3-3-8"/><path d="M10 2c0 4.4-3.6 8-8 8m12-8c0 4.4 3.6 8 8 8M2 10s2 2 2 5m18-5s-2 2-2 5M8 15h8M2 22v-1a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1m4 0v-1a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1"/></g></svg></span><h3 class="v5-h">Auditorios multimedia</h3></article><article class="v6-tile v6-tile--ink v9-sp v5-in"><span class="v6-tile__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:flask-conical" data-width="26" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2M6.453 15h11.094M8.5 2h7"/></svg></span><h3 class="v5-h">Laboratorios multipropósito, remotos y especializados</h3></article><article class="v6-tile v6-tile--gold v9-sp v5-in"><span class="v6-tile__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:tractor" data-width="26" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m10 11l11 .9a1 1 0 0 1 .8 1.1l-.665 4.158a1 1 0 0 1-.988.842H20m-4 0h-5"/><path d="M18 5a1 1 0 0 0-1 1v5.573M3 4h8.129a1 1 0 0 1 .99.863L13 11.246M4 11V4m3 11h.01M8 10.1V4"/><circle cx="18" cy="18" r="2"/><circle cx="7" cy="15" r="5"/></g></svg></span><h3 class="v5-h">Aulas pecuarias y plantas piloto</h3></article><article class="v6-tile v6-tile--unad v9-sp v5-in"><span class="v6-tile__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:users" data-width="26" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></svg></span><h3 class="v5-h">Encuentros académicos y semilleros</h3></article></div>
                 </div>
             </div>
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Coherencia entre infraestructura y modelo pedagógico.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Reporte de inversión GIF 2024.</p>
                 </div>
             </div>
@@ -586,7 +581,7 @@
         <!-- <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-orange" data-icon="lucide:list-checks" data-width="30"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="30" height="30" viewBox="0 0 24 24" data-icon="lucide:list-checks" data-width="30" class="iconify text-unad-orange iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4M3 7l2 2l4-4"/></svg>
                     Alcance de Prácticas y Verificación
                 </h2>
                 <span class="bg-unad-teal text-white px-3 py-1 text-xs rounded-full font-bold uppercase tracking-wider">11 actividades · 4 verificaciones</span>
@@ -594,20 +589,20 @@
             <div class="min-h-0 overflow-y-auto custom-scroll gsap-reveal pr-2 flex flex-col" style="flex:1 1 auto">
                 <div class="v5 v6 v9 my-auto">
                     <div class="v9-alc">
-                        <div class="v6-card v6-card--teal v6-card--col v5-in"><h3 class="v5-h"><span class="iconify" data-icon="lucide:list-checks" data-width="20"></span> Actividades que permitirán los convenios</h3><ul class="v9-acts"><li><span class="iconify" data-icon="lucide:clipboard-check" data-width="18"></span><span>Prácticas académicas y experiencias supervisadas</span></li><li><span class="iconify" data-icon="lucide:stethoscope" data-width="18"></span><span>Rotaciones clínicas y quirúrgicas</span></li><li><span class="iconify" data-icon="lucide:shield-plus" data-width="18"></span><span>Medicina preventiva, salud pública y bienestar animal</span></li><li><span class="iconify" data-icon="lucide:tractor" data-width="18"></span><span>Producción animal y medicina poblacional</span></li><li><span class="iconify" data-icon="lucide:microscope" data-width="18"></span><span>Investigación aplicada e innovación tecnológica</span></li><li><span class="iconify" data-icon="lucide:sprout" data-width="18"></span><span>Extensión rural y transferencia de conocimiento</span></li><li><span class="iconify" data-icon="lucide:graduation-cap" data-width="18"></span><span>Educación continuada y capacitación especializada</span></li><li><span class="iconify" data-icon="lucide:heart-handshake" data-width="18"></span><span>Proyectos de responsabilidad social</span></li><li><span class="iconify" data-icon="lucide:handshake" data-width="18"></span><span>Cooperación científica universidad-sector productivo</span></li></ul></div>
-                        <div class="v6-card v6-card--orange v6-card--col v5-in" data-v6-cycle="2200" data-v6-n="4"><h3 class="v5-h"><span class="iconify" data-icon="lucide:shield-check" data-width="20"></span> Proceso de formalización</h3><ol class="v9-steps"><li class="v9-step" data-v6-i="0"><span class="v9-step__n">Paso 1</span><span class="v9-step__ico"><span class="iconify" data-icon="lucide:building" data-width="20"></span></span><span class="v9-step__t">Verificación de existencia legal de la organización</span></li><li class="v9-step" data-v6-i="1"><span class="v9-step__n">Paso 2</span><span class="v9-step__ico"><span class="iconify" data-icon="lucide:file-text" data-width="20"></span></span><span class="v9-step__t">Validación del RUT</span></li><li class="v9-step" data-v6-i="2"><span class="v9-step__n">Paso 3</span><span class="v9-step__ico"><span class="iconify" data-icon="lucide:user-check" data-width="20"></span></span><span class="v9-step__t">Verificación de representación legal</span></li><li class="v9-step" data-v6-i="3"><span class="v9-step__n">Paso 4</span><span class="v9-step__ico"><span class="iconify" data-icon="lucide:pen-line" data-width="20"></span></span><span class="v9-step__t">Manifestación formal de voluntad para cooperar</span></li></ol></div>
+                        <div class="v6-card v6-card--teal v6-card--col v5-in"><h3 class="v5-h"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:list-checks" data-width="20" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4M3 7l2 2l4-4"/></svg> Actividades que permitirán los convenios</h3><ul class="v9-acts"><li><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:clipboard-check" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14l2 2l4-4"/></g></svg><span>Prácticas académicas y experiencias supervisadas</span></li><li><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:stethoscope" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 2v2M5 2v2m0-1H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></g></svg><span>Rotaciones clínicas y quirúrgicas</span></li><li><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:shield-plus" data-width="18" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12h6m-3-3v6"/></svg><span>Medicina preventiva, salud pública y bienestar animal</span></li><li><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:tractor" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m10 11l11 .9a1 1 0 0 1 .8 1.1l-.665 4.158a1 1 0 0 1-.988.842H20m-4 0h-5"/><path d="M18 5a1 1 0 0 0-1 1v5.573M3 4h8.129a1 1 0 0 1 .99.863L13 11.246M4 11V4m3 11h.01M8 10.1V4"/><circle cx="18" cy="18" r="2"/><circle cx="7" cy="15" r="5"/></g></svg><span>Producción animal y medicina poblacional</span></li><li><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:microscope" data-width="18" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18h8M3 22h18m-7 0a7 7 0 1 0 0-14h-1m-4 6h2m-2-2a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Zm3-6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg><span>Investigación aplicada e innovación tecnológica</span></li><li><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:sprout" data-width="18" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4a4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3M4 9a5 5 0 0 1 8 4a5 5 0 0 1-8-4m1 12h14"/></svg><span>Extensión rural y transferencia de conocimiento</span></li><li><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:graduation-cap" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></g></svg><span>Educación continuada y capacitación especializada</span></li><li><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:heart-handshake" data-width="18" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676a.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052a2.12 2.12 0 0 0-.004-3a2.124 2.124 0 1 0 3-3a2.124 2.124 0 0 0 3.004 0a2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0a2 2 0 0 1 0-2.828l2.823-2.762"/></svg><span>Proyectos de responsabilidad social</span></li><li><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:handshake" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m11 17l2 2a1 1 0 1 0 3-3"/><path d="m14 14l2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3l1 11h-2M3 3L2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></g></svg><span>Cooperación científica universidad-sector productivo</span></li></ul></div>
+                        <div class="v6-card v6-card--orange v6-card--col v5-in" data-v6-cycle="2200" data-v6-n="4"><h3 class="v5-h"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:shield-check" data-width="20" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12l2 2l4-4"/></g></svg> Proceso de formalización</h3><ol class="v9-steps"><li class="v9-step" data-v6-i="0"><span class="v9-step__n">Paso 1</span><span class="v9-step__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:building" data-width="20" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 10h.01M12 14h.01M12 6h.01M16 10h.01M16 14h.01M16 6h.01M8 10h.01M8 14h.01M8 6h.01M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/><rect width="16" height="20" x="4" y="2" rx="2"/></g></svg></span><span class="v9-step__t">Verificación de existencia legal de la organización</span></li><li class="v9-step" data-v6-i="1"><span class="v9-step__n">Paso 2</span><span class="v9-step__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:file-text" data-width="20" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></svg></span><span class="v9-step__t">Validación del RUT</span></li><li class="v9-step" data-v6-i="2"><span class="v9-step__n">Paso 3</span><span class="v9-step__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:user-check" data-width="20" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m16 11l2 2l4-4m-6 12v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></g></svg></span><span class="v9-step__t">Verificación de representación legal</span></li><li class="v9-step" data-v6-i="3"><span class="v9-step__n">Paso 4</span><span class="v9-step__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:pen-line" data-width="20" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 21h8m.174-14.188a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg></span><span class="v9-step__t">Manifestación formal de voluntad para cooperar</span></li></ol></div>
                     </div>
-                    <div class="v5-banner v6-band v5-in"><span class="v5-banner__ico"><span class="iconify" data-icon="lucide:network" data-width="24"></span></span><div style="position:relative;z-index:1"><h3 class="v5-k">Resultado esperado</h3><p class="v5-banner__t">Una red progresiva de escenarios que favorezca la movilidad académica, investigación colaborativa, innovación y transferencia de conocimiento, bajo el enfoque <strong>Una Salud (One Health)</strong>.</p></div></div>
+                    <div class="v5-banner v6-band v5-in"><span class="v5-banner__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:network" data-width="24" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="6" height="6" x="16" y="16" rx="1"/><rect width="6" height="6" x="2" y="16" rx="1"/><rect width="6" height="6" x="9" y="2" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3m-7-4V8"/></g></svg></span><div style="position:relative;z-index:1"><h3 class="v5-k">Resultado esperado</h3><p class="v5-banner__t">Una red progresiva de escenarios que favorezca la movilidad académica, investigación colaborativa, innovación y transferencia de conocimiento, bajo el enfoque <strong>Una Salud (One Health)</strong>.</p></div></div>
 
                 </div>
             </div>
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Alcance y verificación formal de aliados estratégicos.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Documentos de verificación legal y manifestaciones de voluntad.</p>
                 </div>
             </div>
@@ -619,7 +614,7 @@
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-3 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal" data-icon="lucide:handshake" data-width="28"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="28" height="28" viewBox="0 0 24 24" data-icon="lucide:handshake" data-width="28" class="iconify text-unad-teal iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m11 17l2 2a1 1 0 1 0 3-3"/><path d="m14 14l2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3l1 11h-2M3 3L2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></g></svg>
                     Red de aliados nacional con intención de convenio
                 </h2>
                 <span class="bg-unad-teal text-white px-3 py-1 text-xs rounded-full font-bold uppercase tracking-wider">38 organizaciones</span>
@@ -628,8 +623,8 @@
                 <div class="al9 my-auto" data-al9>
                     <div class="al9-kpis al9-kpis--3">
                         <div class="al9-kpi" style="--c:#00445B"><b>38</b><span><strong>Organizaciones preidentificadas</strong>39 respuestas del formulario de convenios (Makai duplicada)</span></div>
-                        <div class="al9-kpi al9-kpi--st" style="--c:#D26714"><span class="iconify" data-icon="lucide:hourglass" data-width="26"></span><span><strong>Convenios en trámite</strong>Central de Urgencias Veterinarias, Clínica Dover y Municipio de Pacho</span></div>
-                        <div class="al9-kpi al9-kpi--st" style="--c:#035B3B"><span class="iconify" data-icon="lucide:file-signature" data-width="26"></span><span><strong>Carta de intención</strong>Las demás organizaciones; su convenio específico se firma al obtener el registro calificado</span></div>
+                        <div class="al9-kpi al9-kpi--st" style="--c:#D26714"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:hourglass" data-width="26" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 22h14M5 2h14m-2 20v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg><span><strong>Convenios en trámite</strong>Central de Urgencias Veterinarias, Clínica Dover y Municipio de Pacho</span></div>
+                        <div class="al9-kpi al9-kpi--st" style="--c:#035B3B"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:file-signature" data-width="26" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004zm.123-5.776A1 1 0 0 1 14 7V2"/><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516M8 18h1"/></g></svg><span><strong>Carta de intención</strong>Las demás organizaciones; su convenio específico se firma al obtener el registro calificado</span></div>
                     </div>
                     <div class="al9-w"><table class="al9-t al9-t--3"><thead><tr><th>Organización</th><th>Tipo de escenario</th><th>Ciudad</th></tr></thead><tbody><tr><td class="al9-n"><b>Almia, Cuidado Integral Veterinario</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Sabaneta (Antioquia)</td></tr><tr><td class="al9-n"><b>Centro Veterinario El Edén</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Rionegro (Antioquia)</td></tr><tr><td class="al9-n"><b>Cirugía veterinaria especializada</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Medellín y área metropolitana (Antioquia)</td></tr><tr><td class="al9-n"><b>Unidad Veterinaria ZOOVET</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Rionegro (Antioquia)</td></tr><tr><td class="al9-n"><b>Veterinaria Maceo</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Itagüí (Antioquia)</td></tr><tr><td class="al9-n"><b>Clínica Veterinaria Vida Animal Del Caribe S.A.S.</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Barranquilla (Atlántico)</td></tr><tr><td class="al9-n"><b>Clínica Raza</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Bogotá</td></tr><tr><td class="al9-n"><b>Clínica Veterinaria Makai</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Bogotá</td></tr><tr><td class="al9-n"><b>Clínica Veterinaria York S.A.S.</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Bogotá</td></tr><tr><td class="al9-n"><b>Consultorio Veterinario y Pet Shop</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Bogotá</td></tr><tr><td class="al9-n"><b>Happy Animal S.A.S.</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Bogotá</td></tr><tr><td class="al9-n"><b>Clínica Dover S.A.S.</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Bogotá</td></tr><tr><td class="al9-n"><b>Clínica veterinaria Kannes</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Bogotá</td></tr><tr><td class="al9-n"><b>Cortés Díaz Animal Care S.A.S.</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Bogotá</td></tr><tr><td class="al9-n"><b>Petpals Veterinaria</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Bogotá</td></tr><tr><td class="al9-n"><b>VetKat Veterinaria</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Bogotá</td></tr><tr><td class="al9-n"><b>Centro Médico Veterinario Polovet</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Bogotá D. C.</td></tr><tr><td class="al9-n"><b>Alianzas E Inversiones D&amp;D</b></td><td>Unidad productiva (bovinos y especies de producción; Condición 9, Tabla 9.6)</td><td>Chía (Cundinamarca)</td></tr><tr><td class="al9-n"><b>Centro Médico Veterinario Los Andes</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Bogotá</td></tr><tr><td class="al9-n"><b>Centro Veterinario Animal Club</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Bogotá</td></tr><tr><td class="al9-n"><b>Clínica MVZ San Martin S.A.S.</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>San Francisco (Cundinamarca)</td></tr><tr><td class="al9-n"><b>Grupo Veterok P.C. Clínica Veterinaria S.A.S.</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Bogotá D. C.</td></tr><tr><td class="al9-n"><b>Hospital Veterinario Clínican</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Bogotá</td></tr><tr><td class="al9-n"><b>X-pets veterinaria</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Bogotá</td></tr><tr><td class="al9-n"><b>Inversiones Moyano H Clínica Veterinaria S.A.S. (Pet Family 154)</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Bogotá</td></tr><tr><td class="al9-n"><b>Centro Veterinario Clinivet</b></td><td>Clínica / centro veterinario de pequeños animales</td><td>Cali (Valle Del Cauca)</td></tr><tr><td class="al9-n"><b>Central De Urgencias Veterinarias</b></td><td>Clínica veterinaria (urgencias)</td><td>Bogotá</td></tr><tr><td class="al9-n"><b>Municipio de Pacho</b></td><td>Entidad territorial (salud pública / bienestar animal)</td><td>Pacho (Cundinamarca)</td></tr><tr><td class="al9-n"><b>Universidad Santo Tomás, Seccional Villavicencio</b></td><td>Institución de educación superior (clínica veterinaria universitaria)</td><td>Villavicencio (Meta)</td></tr><tr><td class="al9-n"><b>Corporación Patología Veterinaria</b></td><td>Laboratorio de diagnóstico</td><td>Bogotá D. C. y Neiva</td></tr><tr><td class="al9-n"><b>Peces y Mascotas</b></td><td>Peces ornamentales y mascotas / acuicultura</td><td>Pitalito (Huila)</td></tr><tr><td class="al9-n"><b>Fundación protectora de animales del Rionegro</b></td><td>Protección y bienestar animal</td><td>Pacho (Cundinamarca)</td></tr><tr><td class="al9-n"><b>Pet Barber Company S.A.S.</b></td><td>Servicios para mascotas</td><td>Bogotá</td></tr><tr><td class="al9-n"><b>Granja La Berraquera</b></td><td>Unidad productiva / agropecuaria</td><td>Popayán (Cauca)</td></tr><tr><td class="al9-n"><b>Ozagua</b></td><td>Unidad productiva / agropecuaria</td><td>Sibaté (Cundinamarca)</td></tr><tr><td class="al9-n"><b>Aulaviva tropical</b></td><td>Unidad productiva / agropecuaria</td><td>Lejanías (Meta)</td></tr><tr><td class="al9-n"><b>Agropecuaria La Capilla</b></td><td>Unidad productiva / agropecuaria</td><td>Vélez (Santander)</td></tr><tr><td class="al9-n"><b>Comapis Apicultura</b></td><td>Unidad productiva apícola</td><td>Bogotá</td></tr></tbody></table></div>
                     <p class="al9-src">Fuente: Anexo 4.13, relación depurada de organizaciones preidentificadas (formulario de convenios del programa). Se retiraron los datos personales (Ley 1581 de 2012).</p>
@@ -637,11 +632,11 @@
             </div>
             <div class="grid grid-cols-2 gap-4 mt-3 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Red de aliados en proceso de formalización.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Anexo 4.13: relación depurada de organizaciones preidentificadas; cartas de intención y soportes custodiados por la dirección del programa.</p>
                 </div>
             </div>
@@ -658,7 +653,7 @@
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-3 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal animate-pulse" data-icon="lucide:list-ordered" data-width="28"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="28" height="28" viewBox="0 0 24 24" data-icon="lucide:list-ordered" data-width="28" class="iconify text-unad-teal animate-pulse iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5h10m-10 7h10m-10 7h10M4 4h1v5M4 9h2m.5 11H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/></svg>
                     Tabla 7. Renovación y proyección de la infraestructura física
                 </h2>
                 <span class="bg-unad-teal text-white px-3 py-1 text-xs rounded-full font-bold uppercase tracking-wider">2015 – 2034</span>
@@ -710,11 +705,11 @@
 
             <div class="grid grid-cols-2 gap-4 mt-3 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Planificación y proyección estratégica de la infraestructura.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Planes de Desarrollo institucionales 2015-2034.</p>
                 </div>
             </div>
@@ -733,13 +728,13 @@
             <span class="gsap-reveal mv-mascota">
                     <img src="assets/mascotas/c9.png" alt="Programa de Medicina Veterinaria" onerror="this.parentNode.classList.add('is-vacia')">
                     <span class="mv-mascota__ico inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br from-unad-teal to-unad-navy text-white shadow-xl">
-                        <span class="iconify animate-pulse" data-icon="lucide:party-popper" data-width="48"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="48" height="48" viewBox="0 0 24 24" data-icon="lucide:party-popper" data-width="48" class="iconify animate-pulse iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 2.015a3 3 0 0 1 .836 3.216m3.694 3.618c0-.798.37-1.596 1.755-1.596c1.126 0 1.855-.515 1.855-1.684C18.153 2.948 20.6 2 22 2m-7 0h.01M21 16h.01m.99-4.236a3 3 0 0 0-4.246.247M22 7h.01M3.828 15.828L8.13 20.13m-2.67-8.668l7.001 7M6 3h.01m.581 5.465a1 1 0 0 1 1.585-.249l7.595 7.454a1 1 0 0 1-.341 1.646l-12.134 4.68A1 1 0 0 1 2 20.713L6.54 8.579z"/></svg>
                     </span>
                 </span>
 
             <!-- Badge -->
             <span class="gsap-reveal inline-flex items-center gap-2 rounded-full border border-unad-orange/40 bg-unad-orange/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-unad-orange">
-                <span class="iconify" data-icon="lucide:flag" data-width="15"></span>
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="15" height="15" viewBox="0 0 24 24" data-icon="lucide:flag" data-width="15" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg>
                 Fin del recorrido de condiciones
             </span>
 
@@ -756,22 +751,22 @@
             <!-- Resumen breve del recorrido -->
             <div class="gsap-reveal grid grid-cols-2 md:grid-cols-4 gap-3 w-full max-w-3xl mt-2">
                 <div class="bg-white/70 dark:bg-black/40 rounded-xl border-l-4 border-unad-teal p-3 shadow-sm">
-                    <span class="iconify text-unad-teal mx-auto mb-1" data-icon="lucide:list-checks" data-width="20"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:list-checks" data-width="20" class="iconify text-unad-teal mx-auto mb-1 iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4M3 7l2 2l4-4"/></svg>
                     <p class="text-[11px] font-bold uppercase tracking-wider text-unad-teal">Condiciones</p>
                     <p class="text-[11px] text-gray-600 dark:text-gray-400">Revisadas y documentadas</p>
                 </div>
                 <div class="bg-white/70 dark:bg-black/40 rounded-xl border-l-4 border-unad-orange p-3 shadow-sm">
-                    <span class="iconify text-unad-orange mx-auto mb-1" data-icon="lucide:file-check-2" data-width="20"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:file-check-2" data-width="20" class="iconify text-unad-orange mx-auto mb-1 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4M3 15l2 2l4-4"/></g></svg>
                     <p class="text-[11px] font-bold uppercase tracking-wider text-unad-orange">Evidencias</p>
                     <p class="text-[11px] text-gray-600 dark:text-gray-400">Sustentos verificados</p>
                 </div>
                 <div class="bg-white/70 dark:bg-black/40 rounded-xl border-l-4 border-unad-green p-3 shadow-sm">
-                    <span class="iconify text-unad-green mx-auto mb-1" data-icon="lucide:award" data-width="20"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:award" data-width="20" class="iconify text-unad-green mx-auto mb-1 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m15.477 12.89l1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></g></svg>
                     <p class="text-[11px] font-bold uppercase tracking-wider text-unad-green">Calidad</p>
                     <p class="text-[11px] text-gray-600 dark:text-gray-400">Criterios del par</p>
                 </div>
                 <div class="bg-white/70 dark:bg-black/40 rounded-xl border-l-4 border-unad-navy dark:border-gray-400 p-3 shadow-sm">
-                    <span class="iconify text-unad-navy dark:text-white mx-auto mb-1" data-icon="lucide:target" data-width="20"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:target" data-width="20" class="iconify text-unad-navy dark:text-white mx-auto mb-1 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></g></svg>
                     <p class="text-[11px] font-bold uppercase tracking-wider text-unad-navy dark:text-white">Mejora</p>
                     <p class="text-[11px] text-gray-600 dark:text-gray-400">Ruta continua</p>
                 </div>
@@ -784,9 +779,9 @@
                       font-display font-bold text-base md:text-lg shadow-xl
                       hover:shadow-2xl hover:-translate-y-1 hover:scale-[1.02]
                       transition-all duration-300">
-                <span class="iconify shrink-0" data-icon="lucide:home" data-width="22"></span>
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:home" data-width="22" class="iconify shrink-0 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g></svg>
                 <span class="tracking-wide">Volver al inicio del recorrido</span>
-                <span class="iconify shrink-0 group-hover:translate-x-1.5 transition-transform duration-300" data-icon="lucide:arrow-right" data-width="22"></span>
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:arrow-right" data-width="22" class="iconify shrink-0 group-hover:translate-x-1.5 transition-transform duration-300 iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></svg>
             </a>
 
             <!-- Accesos secundarios -->
@@ -796,7 +791,7 @@
                           bg-white/60 dark:bg-white/5 text-unad-teal dark:text-unad-base
                           hover:bg-unad-teal hover:text-white hover:border-unad-teal
                           transition-all duration-200 font-semibold">
-                    <span class="iconify" data-icon="lucide:grid-3x3" data-width="15"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="15" height="15" viewBox="0 0 24 24" data-icon="lucide:grid-3x3" data-width="15" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M3 15h18M9 3v18m6-18v18"/></g></svg>
                     Ver malla académica
                 </a>
                 <a href="condicion-1.html"
@@ -804,7 +799,7 @@
                           bg-white/60 dark:bg-white/5 text-unad-teal dark:text-unad-base
                           hover:bg-unad-teal hover:text-white hover:border-unad-teal
                           transition-all duration-200 font-semibold">
-                    <span class="iconify" data-icon="lucide:rotate-ccw" data-width="15"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="15" height="15" viewBox="0 0 24 24" data-icon="lucide:rotate-ccw" data-width="15" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9a9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></g></svg>
                     Repasar desde la Condición 1
                 </a>
                 <button type="button" id="restart-btn"
@@ -812,7 +807,7 @@
                                bg-unad-orange/10 text-unad-orange
                                hover:bg-unad-orange hover:text-white hover:border-unad-orange
                                transition-all duration-200 font-semibold">
-                    <span class="iconify" data-icon="lucide:play" data-width="15"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="15" height="15" viewBox="0 0 24 24" data-icon="lucide:play" data-width="15" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
                     Repetir esta presentación
                 </button>
             </div>
@@ -994,10 +989,10 @@
         });
     })();
 </script>
-<script src="js/c5-visual.js?v=4" defer></script>
-<script src="js/c6-visual.js?v=3" defer></script>
-<script src="js/c9-visual.js?v=1" defer></script>
-<script src="js/c9-aliados.js?v=2" defer></script>
-<script src="js/ajuste-pantalla.js?v=5" defer></script>
+<script src="js/c5-visual.js?v=5" defer></script>
+<script src="js/c6-visual.js?v=4" defer></script>
+<script src="js/c9-visual.js?v=2" defer></script>
+<script src="js/c9-aliados.js?v=3" defer></script>
+<script src="js/ajuste-pantalla.js?v=6" defer></script>
 </body>
 </html>

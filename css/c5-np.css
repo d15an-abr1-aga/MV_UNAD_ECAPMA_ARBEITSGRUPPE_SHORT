@@ -118,6 +118,4 @@
     [data-v5-npwrap] .v5-flow__col::before, [data-v5-npwrap] .v5-flow__col::after { display: none !important; }
     [data-v5-npwrap] .v5-line { min-height: 5rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-    [data-v5-npwrap] .v5-line::after, [data-v5-npwrap] .v5-line .iconify, [data-v5-npwrap] .v5-flow__col::after { animation: none; }
-}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off [data-v5-npwrap] .v5-line::after, html.anim-off [data-v5-npwrap] .v5-line .iconify, html.anim-off [data-v5-npwrap] .v5-flow__col::after { animation: none; }

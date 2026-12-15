@@ -98,7 +98,7 @@
 
 @media (max-height:900px){.cf4{gap:.6rem;font-size:clamp(.7rem,.58rem + .3vw,.84rem)}.cf4-main,.cf4-side{gap:.55rem}.cf4-card{padding:.6rem .8rem}.cf4-pane{padding:.55rem}.cf4-pil{padding:.4rem .55rem}.cf4-pils{gap:.45rem}.cf4-hero{width:min(100%,calc(33vh * 3.368))}.cf4-pane{grid-template-columns:minmax(0,clamp(9rem,15vw,13rem)) minmax(0,1fr)}.cf4-pane__h{margin-bottom:.3rem}.cf4-pane ul{gap:.2rem}.cf4-tab{padding:.35rem .45rem}}
 @media (max-width:1100px){.cf4{grid-template-columns:1fr}.cf4-side{contain:none}.cf4-map svg{height:auto;max-height:40vh}.cf4-pils{grid-template-columns:repeat(2,minmax(0,1fr))}.cf4-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (prefers-reduced-motion:reduce){.cf4>*,.cf4-pane{transition:none}.cf4-pin.is-on .cf4-pin__d::after,.cf4-city__halo,.cf4-dep.is-meta,.cf4-tab.is-on::after{animation:none}}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .cf4>*, html.anim-off .cf4-pane {transition:none} html.anim-off .cf4-pin.is-on .cf4-pin__d::after, html.anim-off .cf4-city__halo, html.anim-off .cf4-dep.is-meta, html.anim-off .cf4-tab.is-on::after {animation:none}
 
 /* Modo oscuro */
 .dark .cf4{--card:#0f2c36;--line:#24505c;--soft:#163a45;color:#E4ECEE}

@@ -10,7 +10,7 @@
 (function () {
     'use strict';
     var NS = 'http://www.w3.org/2000/svg';
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reduce = document.documentElement.classList.contains('anim-off');
     function isOn(el) { var s = el.closest('.slide'); return !s || s.classList.contains('v5-on'); }
 
     /* ── Mapa de Colombia ──────────────────────────────────────────── */

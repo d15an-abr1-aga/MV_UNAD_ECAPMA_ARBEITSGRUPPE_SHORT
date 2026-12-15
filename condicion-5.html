@@ -2,52 +2,29 @@
 <html lang="es" class="light">
 <head>
 <meta charset="UTF-8" />
+<script>/* a-prueba · respaldo: si el motor de diapositivas no arranca, se muestran todas una debajo de otra */(function(){var d=document.documentElement;try{if(localStorage.getItem('mv-anim-off'))d.classList.add('anim-off')}catch(e){}window.addEventListener('load',function(){setTimeout(function(){var s=document.querySelectorAll('.slide');if(!s.length)return;for(var i=0;i<s.length;i++){var c=getComputedStyle(s[i]);if(c.visibility!=='hidden'&&+c.opacity>0)return}d.classList.add('modo-lista')},3000)})})();</script>
+<script src="js/a-prueba.js?v=2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<script src="js/guarda-scroll.js?v=5"></script>
+<script src="js/guarda-scroll.js?v=6"></script>
 <title>Condición 5 · Investigación, innovación y/o creación artística y cultural</title>
 <meta name="description" content="Condición 5 del programa de Medicina Veterinaria - UNAD" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/ocultar-par.css?v=1" />
-<link rel="stylesheet" href="css/ajuste-pantalla.css?v=5" />
-<script src="js/nav.js"></script>
+<link rel="stylesheet" href="css/vendor/fuentes.css?v=2" />
+<link rel="stylesheet" href="css/ocultar-par.css?v=2" />
+<link rel="stylesheet" href="css/ajuste-pantalla.css?v=6" />
+<script src="js/nav.js?v=2"></script>
 
 
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
-        darkMode: 'class',
-        theme: {
-            extend: {
-                colors: {
-                    unad: {
-                        teal: '#00445B',
-                        navy: '#01333F',
-                        green: '#035B3B',
-                        orange: '#D26714',
-                        base: '#EAEAEA',
-                        darkbg: '#0a1922'
-                    }
-                },
-                fontFamily: {
-                    sans: ['Inter', 'sans-serif'],
-                    display: ['Montserrat', 'sans-serif'],
-                }
-            }
-        }
-    }
-</script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Observer.min.js"></script>
-<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<script src="js/vendor/gsap.min.js?v=2"></script>
+<script src="js/vendor/Observer.min.js?v=2"></script>
+<script src="js/vendor/gsap-respaldo.js?v=2"></script>
+<script src="js/vendor/iconos.js?v=2"></script>
 
-<link rel="stylesheet" href="css/nav.css" />
-<link rel="stylesheet" href="css/condicion.css" />   <!-- ← AÑADIR -->
-<link rel="stylesheet" href="css/c5-visual.css?v=5" />
-<link rel="stylesheet" href="css/c5-np.css?v=1" />
+<link rel="stylesheet" href="css/nav.css?v=2" />
+<link rel="stylesheet" href="css/condicion.css?v=2" />   <!-- ← AÑADIR -->
+<link rel="stylesheet" href="css/c5-visual.css?v=6" />
+<link rel="stylesheet" href="css/c5-np.css?v=2" />
 
 <style>
     body {
@@ -350,13 +327,27 @@
 
 </style>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/fondo-unad.css?v=6" />
-<link rel="stylesheet" href="css/portada.css?v=1" />
+<!-- fuentes locales: css/vendor/fuentes.css -->
+<link rel="stylesheet" href="css/fondo-unad.css?v=7" />
+<link rel="stylesheet" href="css/portada.css?v=2" />
+<link rel="stylesheet" href="css/a-prueba.css?v=2" />
+<noscript><style>html → si el motor de diapositivas no arrancó, se ven todas una debajo de otra.
+   No cambia nada del diseño mientras todo funcione normalmente. */
+
+/* Tecla A: apagar animaciones */
+html.anim-off *, html.anim-off *::before, html.anim-off *::after {
+  animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important;
+} html, html body { height: auto !important; overflow: auto !important; } html .slider-container { position: static !important; height: auto !important; width: auto !important; } html .slide {
+  position: relative !important; inset: auto !important; visibility: visible !important; opacity: 1 !important;
+  transform: none !important; height: auto !important; min-height: 100vh; width: 100% !important; display: flex !important;
+} html .glass-panel { height: auto !important; min-height: calc(100vh - 4.8rem); } html .gsap-reveal, html .v5-in { opacity: 1 !important; visibility: visible !important; transform: none !important; } html #side-nav, html #dot-container, html .sidenav-dots, html #restart-btn { display: none !important; }</style></noscript>
+<!-- Tailwind compilado (antes cdn.tailwindcss.com); va al final del head, como lo ponía el CDN -->
+<link rel="stylesheet" href="css/vendor/tailwind.css?v=2" />
 </head>
 <body>
+<p class="a-prueba-aviso a-prueba-aviso--motor" role="alert" style="display:none">Las animaciones de esta presentación no pudieron iniciar en este equipo. Se muestran todas las diapositivas una debajo de otra.</p>
+<noscript><p class="a-prueba-aviso" role="alert">JavaScript está desactivado en este equipo. Se muestran todas las diapositivas una debajo de otra.</p></noscript>
 
 <div class="orb orb--navy" style="width:480px;height:480px;top:-160px;left:-140px;"></div>
 <div class="orb orb--orange" style="width:420px;height:420px;bottom:-180px;right:10vw;"></div>
@@ -400,11 +391,11 @@
 
 <aside class="sidenav-dots" id="side-nav">
     <button class="nav-btn" id="btn-up" aria-label="Subir">
-        <span class="iconify text-unad-teal dark:text-white" data-icon="lucide:chevron-up" data-width="18"></span>
+        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:chevron-up" data-width="18" class="iconify text-unad-teal dark:text-white iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m18 15l-6-6l-6 6"/></svg>
     </button>
     <div id="dot-container" class="flex flex-col gap-1 py-1"></div>
     <button class="nav-btn" id="btn-down" aria-label="Bajar">
-        <span class="iconify text-unad-teal dark:text-white" data-icon="lucide:chevron-down" data-width="18"></span>
+        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:chevron-down" data-width="18" class="iconify text-unad-teal dark:text-white iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg>
     </button>
 </aside>
 
@@ -417,7 +408,7 @@
         <div class="glass-panel mv-portada">
             <div class="mv-portada__info">
             <span class="gsap-reveal px-4 py-1.5 rounded-full bg-unad-orange text-white text-xs font-bold uppercase tracking-wider mb-6 flex items-center gap-2 shadow-sm">
-                <span class="iconify animate-pulse" data-icon="lucide:sparkles" data-width="16"></span> C5
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:sparkles" data-width="16" class="iconify animate-pulse iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle cx="4" cy="20" r="2"/></g></svg> C5
             </span>
             <h1 class="gsap-reveal text-4xl md:text-5xl lg:text-6xl font-display font-bold text-unad-teal dark:text-white mb-6 max-w-5xl leading-[1.1]">
                 Investigación, innovación y/o creación artística y cultural
@@ -428,27 +419,27 @@
 
             <div class="gsap-reveal grid grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl text-left bg-white/60 dark:bg-black/40 p-8 rounded-2xl border border-unad-teal/10 shadow-sm w-full">
                 <div class="flex items-start gap-3">
-                    <span class="iconify text-unad-teal mt-1 shrink-0" data-icon="lucide:graduation-cap" data-width="22"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:graduation-cap" data-width="22" class="iconify text-unad-teal mt-1 shrink-0 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></g></svg>
                     <div><span class="block text-xs font-bold text-gray-500 uppercase">Programa:</span><span class="font-semibold text-base dark:text-gray-200">Medicina Veterinaria</span></div>
                 </div>
                 <div class="flex items-start gap-3">
-                    <span class="iconify text-unad-teal mt-1 shrink-0" data-icon="lucide:microscope" data-width="22"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:microscope" data-width="22" class="iconify text-unad-teal mt-1 shrink-0 iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18h8M3 22h18m-7 0a7 7 0 1 0 0-14h-1m-4 6h2m-2-2a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Zm3-6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>
                     <div><span class="block text-xs font-bold text-gray-500 uppercase">Eje:</span><span class="font-semibold text-base dark:text-gray-200">Investigación e innovación</span></div>
                 </div>
                 <div class="flex items-start gap-3">
-                    <span class="iconify text-unad-orange mt-1 shrink-0" data-icon="lucide:globe-2" data-width="22"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:globe-2" data-width="22" class="iconify text-unad-orange mt-1 shrink-0 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"/><circle cx="12" cy="12" r="10"/></g></svg>
                     <div><span class="block text-xs font-bold text-gray-500 uppercase">Enfoque:</span><span class="font-semibold text-base text-unad-teal dark:text-unad-orange">One Health</span></div>
                 </div>
                 <div class="flex items-start gap-3">
-                    <span class="iconify text-unad-teal mt-1 shrink-0" data-icon="lucide:users" data-width="22"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:users" data-width="22" class="iconify text-unad-teal mt-1 shrink-0 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></svg>
                     <div><span class="block text-xs font-bold text-gray-500 uppercase">Semilleros:</span><span class="font-semibold text-base dark:text-gray-200">15 identificados</span></div>
                 </div>
                 <div class="flex items-start gap-3">
-                    <span class="iconify text-unad-teal mt-1 shrink-0" data-icon="lucide:layers" data-width="22"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:layers" data-width="22" class="iconify text-unad-teal mt-1 shrink-0 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></g></svg>
                     <div><span class="block text-xs font-bold text-gray-500 uppercase">Grupos:</span><span class="font-semibold text-base dark:text-gray-200">6 con afinidad</span></div>
                 </div>
                 <div class="flex items-start gap-3">
-                    <span class="iconify text-unad-teal mt-1 shrink-0" data-icon="lucide:building-2" data-width="22"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:building-2" data-width="22" class="iconify text-unad-teal mt-1 shrink-0 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 12h4m-4-4h4m0 13v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></g></svg>
                     <div><span class="block text-xs font-bold text-gray-500 uppercase">Institución:</span><span class="font-semibold text-base dark:text-gray-200">UNAD</span></div>
                 </div>
             </div>
@@ -469,7 +460,7 @@
         <!-- <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal" data-icon="lucide:microscope" data-width="32"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:microscope" data-width="32" class="iconify text-unad-teal iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18h8M3 22h18m-7 0a7 7 0 1 0 0-14h-1m-4 6h2m-2-2a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Zm3-6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>
                     Declaración investigativa del programa
                 </h2>
                 
@@ -493,7 +484,7 @@
                                 </p>
                             </div>
                             <div class="v5-card v5-in">
-                                <p class="v5-k"><span class="iconify" data-icon="lucide:globe-2" data-width="14"></span> Referente articulador</p>
+                                <p class="v5-k"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="14" height="14" viewBox="0 0 24 24" data-icon="lucide:globe-2" data-width="14" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"/><circle cx="12" cy="12" r="10"/></g></svg> Referente articulador</p>
                                 <h3 class="v5-h" style="margin:.25rem 0 .35rem">Enfoque Una Salud (One Health) como referente articulador</h3>
                                 <p class="v5-b" style="margin-bottom:.55rem">Integra <strong>salud animal</strong>, <strong>salud humana</strong> y <strong>salud de los ecosistemas</strong>, y permite abordar de manera interdisciplinaria problemas como:</p>
                                 <div class="v5-probs">
@@ -507,29 +498,29 @@
                             </div>
                             <div class="v5-duo v5-in">
                                 <div class="v5-card v5-lift v5-act">
-                                    <span class="v5-ico"><span class="iconify" data-icon="lucide:search" data-width="22"></span></span>
+                                    <span class="v5-ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:search" data-width="22" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 21l-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g></svg></span>
                                     <div><h3 class="v5-h">Resolver problemas con evidencia</h3><p class="v5-s" style="margin-top:.2rem">Formular y resolver problemas mediante evidencia científica.</p></div>
                                 </div>
                                 <div class="v5-card v5-lift v5-act">
-                                    <span class="v5-ico"><span class="iconify" data-icon="lucide:lightbulb" data-width="22"></span></span>
+                                    <span class="v5-ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:lightbulb" data-width="22" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 14c.2-1 .7-1.7 1.5-2.5c1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5c.7.7 1.3 1.5 1.5 2.5m0 4h6m-5 4h4"/></svg></span>
                                     <div><h3 class="v5-h">Innovación y transferencia</h3><p class="v5-s" style="margin-top:.2rem">Integrar innovación y transferencia de conocimiento al territorio.</p></div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="v5-banner v5-in" style="margin-top:.9rem">
-                        <span class="v5-banner__ico"><span class="iconify" data-icon="lucide:star" data-width="22"></span></span>
+                        <span class="v5-banner__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:star" data-width="22" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg></span>
                         <div><p class="v5-k">Idea clave</p><p class="v5-banner__t">La investigación es eje transversal del currículo y se integra con docencia, innovación y proyección social.</p></div>
                     </div>
                 </div>
             </div>
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Coherencia de la declaración con el nivel profesional, el objeto de estudio y el perfil de egreso.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Apartado 5.3.1; Figura 5.10; PAPS y MHUS 5.0.</p>
                 </div>
             </div>
@@ -544,7 +535,7 @@
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal" data-icon="lucide:git-branch" data-width="32"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:git-branch" data-width="32" class="iconify text-unad-teal iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></g></svg>
                     Articulación con currículo, NP y líneas
                 </h2>
                 <span class="bg-unad-teal text-white px-3 py-1 text-xs rounded-full font-bold uppercase tracking-wider">NP</span>
@@ -556,11 +547,11 @@
                         <div class="v5-npsel v5-in" role="tablist">
                             <button class="v5-npbtn v5-npbtn--1 is-active" data-v5-np="np1" role="tab" type="button">
                                 <span class="v5-npbtn__n">01</span>
-                                <span><span class="v5-npbtn__s"><span class="iconify" data-icon="lucide:stethoscope" data-width="14"></span> NP1</span><br><span class="v5-npbtn__t">Salud-enfermedad</span></span>
+                                <span><span class="v5-npbtn__s"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="14" height="14" viewBox="0 0 24 24" data-icon="lucide:stethoscope" data-width="14" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 2v2M5 2v2m0-1H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></g></svg> NP1</span><br><span class="v5-npbtn__t">Salud-enfermedad</span></span>
                             </button>
                             <button class="v5-npbtn v5-npbtn--2" data-v5-np="np2" role="tab" type="button">
                                 <span class="v5-npbtn__n">02</span>
-                                <span><span class="v5-npbtn__s"><span class="iconify" data-icon="lucide:globe-2" data-width="14"></span> NP2</span><br><span class="v5-npbtn__t">Salud poblacional</span></span>
+                                <span><span class="v5-npbtn__s"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="14" height="14" viewBox="0 0 24 24" data-icon="lucide:globe-2" data-width="14" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"/><circle cx="12" cy="12" r="10"/></g></svg> NP2</span><br><span class="v5-npbtn__t">Salud poblacional</span></span>
                             </button>
                         </div>
                     <div class="v5-np v5-cream" data-v5-panel="np1" style="margin-top:.6rem">
@@ -568,10 +559,10 @@
                         <div class="v5-flow">
                             <div class="v5-flow__col">
                                 <p class="v5-k">Línea de investigación</p>
-                                <div class="v5-line" style="background:#00445B"><span class="iconify" data-icon="lucide:trees" data-width="18"></span> Biodiversidad y Servicios Ecosistémicos</div>
+                                <div class="v5-line" style="background:#00445B"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:trees" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0m-3 6v6m6-3v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></g></svg> Biodiversidad y Servicios Ecosistémicos</div>
                             </div>
                             <div class="v5-flow__col">
-                                <p class="v5-k" style="color:#00445B"><span class="iconify" data-icon="lucide:list-tree" data-width="12"></span> Sublíneas pertinentes</p>
+                                <p class="v5-k" style="color:#00445B"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="12" height="12" viewBox="0 0 24 24" data-icon="lucide:list-tree" data-width="12" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 5h13m-8 7h8m-8 7h8M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></g></svg> Sublíneas pertinentes</p>
                                 <div class="v5-subs">
                                     <span class="v5-sub"><i style="background:#00445B"></i>Biodiversidad y recursos genéticos</span>
                                     <span class="v5-sub"><i style="background:#00445B"></i>Reproducción y mejoramiento genético</span>
@@ -593,11 +584,11 @@
                         <div class="v5-flow">
                             <div class="v5-flow__col">
                                 <p class="v5-k">Líneas de investigación</p>
-                                <div class="v5-line" style="background:#035B3B"><span class="iconify" data-icon="lucide:leaf" data-width="18"></span> Sistemas Sostenibles de Producción Agrarios</div>
-                                <div class="v5-line" style="background:#035B3B"><span class="iconify" data-icon="lucide:users" data-width="18"></span> Desarrollo rural</div>
+                                <div class="v5-line" style="background:#035B3B"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:leaf" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 20a10 10 0 0 0 10-10a25.9 25.9 0 0 0-1.04-7.281a1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20"/><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13"/></g></svg> Sistemas Sostenibles de Producción Agrarios</div>
+                                <div class="v5-line" style="background:#035B3B"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:users" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></svg> Desarrollo rural</div>
                             </div>
                             <div class="v5-flow__col">
-                                <p class="v5-k" style="color:#035B3B"><span class="iconify" data-icon="lucide:list-tree" data-width="12"></span> Sublíneas pertinentes</p>
+                                <p class="v5-k" style="color:#035B3B"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="12" height="12" viewBox="0 0 24 24" data-icon="lucide:list-tree" data-width="12" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 5h13m-8 7h8m-8 7h8M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></g></svg> Sublíneas pertinentes</p>
                                 <div class="v5-subs">
                                     <span class="v5-sub"><i style="background:#035B3B"></i>Metabolismo, nutrición y alimentación animal</span>
                                     <span class="v5-sub"><i style="background:#035B3B"></i>Competitividad en sistemas de producción animal</span>
@@ -619,11 +610,11 @@
             </div>
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Verificar correspondencia entre el NP, sus líneas/sublíneas y las competencias asociadas.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300" data-v5-ev="np1">Condición 5, Tabla 5.3; Figura 5.11.</p>
                     <p class="text-xs text-gray-700 dark:text-gray-300" data-v5-ev="np2" hidden>Condición 5, Tabla 5.6; Figura 5.11.</p>
                 </div>
@@ -638,7 +629,7 @@
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal" data-icon="lucide:scale" data-width="32"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:scale" data-width="32" class="iconify text-unad-teal iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 3v18m7-13l3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2a17 17 0 0 0 8 2h1M5 8l3 8a5 5 0 0 1-6 0zV7m2 14h10"/></g></svg>
                     Referentes normativos y documentales
                 </h2>
             </div>
@@ -647,39 +638,39 @@
                 <div class="v5 my-auto">
                     <div class="v5-refs">
                         <div class="v5-reftiers v5-in" aria-hidden="true">
-                            <span class="v5-reftier v5-reftier--nac"><span class="iconify" data-icon="lucide:landmark" data-width="14"></span> Marco normativo nacional</span>
-                            <span class="v5-reftier v5-reftier--ins"><span class="iconify" data-icon="lucide:building-2" data-width="14"></span> Política UNAD</span>
-                            <span class="v5-reftier v5-reftier--prg"><span class="iconify" data-icon="lucide:graduation-cap" data-width="14"></span> Programa</span>
+                            <span class="v5-reftier v5-reftier--nac"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="14" height="14" viewBox="0 0 24 24" data-icon="lucide:landmark" data-width="14" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 18v-7m1.119-8.795a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949zM14 18v-7m4 7v-7M3 22h18M6 18v-7"/></svg> Marco normativo nacional</span>
+                            <span class="v5-reftier v5-reftier--ins"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="14" height="14" viewBox="0 0 24 24" data-icon="lucide:building-2" data-width="14" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 12h4m-4-4h4m0 13v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></g></svg> Política UNAD</span>
+                            <span class="v5-reftier v5-reftier--prg"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="14" height="14" viewBox="0 0 24 24" data-icon="lucide:graduation-cap" data-width="14" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></g></svg> Programa</span>
                         </div>
                         <div class="v5-reflist">
                             <article class="v5-ref v5-ref--nac v5-in" tabindex="0" style="transition-delay:0.10s">
-                                <span class="v5-ref__top"><span class="v5-ref__ico"><span class="iconify" data-icon="lucide:file-check" data-width="26"></span></span></span>
+                                <span class="v5-ref__top"><span class="v5-ref__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:file-check" data-width="26" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M9 15l2 2l4-4"/></g></svg></span></span>
                                 <h3 class="v5-h v5-ref__t">Decreto 1075 de 2015 (mod. Decreto 1330 de 2019)</h3>
                                 <p class="v5-b">Condición de investigación, innovación y/o creación artística y cultural.</p>
                             </article>
                             <article class="v5-ref v5-ref--nac v5-in" tabindex="0" style="transition-delay:0.22s">
-                                <span class="v5-ref__top"><span class="v5-ref__ico"><span class="iconify" data-icon="lucide:gavel" data-width="26"></span></span></span>
+                                <span class="v5-ref__top"><span class="v5-ref__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:gavel" data-width="26" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m14 13l-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381M16 16l6-6m-.5.5l-8-8M8 8l6-6M8.5 7.5l8 8"/></svg></span></span>
                                 <h3 class="v5-h v5-ref__t">Resolución 021795 de 2020</h3>
                                 <p class="v5-b">Artículos 25 a 31 y disposiciones aplicables a la obtención del registro calificado.</p>
                             </article>
                             <article class="v5-ref v5-ref--nac v5-in" tabindex="0" style="transition-delay:0.34s">
-                                <span class="v5-ref__top"><span class="v5-ref__ico"><span class="iconify" data-icon="lucide:info" data-width="26"></span></span></span>
+                                <span class="v5-ref__top"><span class="v5-ref__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:info" data-width="26" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></g></svg></span></span>
                                 <h3 class="v5-h v5-ref__t">Nota Orientadora del MEN</h3>
                                 <p class="v5-b">Condiciones de Programa – Condición 5.</p>
                             </article>
                             <article class="v5-ref v5-ref--ins v5-in" tabindex="0" style="transition-delay:0.46s">
-                                <span class="v5-ref__top"><span class="v5-ref__ico"><span class="iconify" data-icon="lucide:book-marked" data-width="26"></span></span></span>
+                                <span class="v5-ref__top"><span class="v5-ref__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:book-marked" data-width="26" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 2v8l3-3l3 3V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></g></svg></span></span>
                                 <h3 class="v5-h v5-ref__t">Acuerdo 026 del 24 de junio de 2026</h3>
                                 <p class="v5-b">Política de investigación y creación sostenible - sustentable de la UNAD.</p>
                             </article>
                             <article class="v5-ref v5-ref--prg v5-in" tabindex="0" style="transition-delay:0.58s">
-                                <span class="v5-ref__top"><span class="v5-ref__ico"><span class="iconify" data-icon="lucide:file-text" data-width="26"></span></span></span>
+                                <span class="v5-ref__top"><span class="v5-ref__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:file-text" data-width="26" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></svg></span></span>
                                 <h3 class="v5-h v5-ref__t">Documento Maestro – Condición 5</h3>
                                 <p class="v5-b">Investigación, innovación y/o creación artística y cultural. Programa de Medicina Veterinaria, 2026.</p>
                             </article>
                         </div>
                         <div class="v5-banner v5-refclose v5-in" style="transition-delay:.75s">
-                            <span class="v5-refclose__ico"><span class="iconify" data-icon="lucide:star" data-width="22"></span></span>
+                            <span class="v5-refclose__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:star" data-width="22" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg></span>
                             <div>
                                 <p class="v5-k" style="color:#F4B26B">Cierre</p>
                                 <p class="v5-lead" style="color:#fff;margin-top:.15rem">La Condición 5 del programa se sustenta en la solidez de la declaración, la capacidad institucional y la proyección realista de la agenda.</p>
@@ -691,11 +682,11 @@
 
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Verificar aplicabilidad y vigencia de los referentes normativos citados.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Documento Maestro 2026 y normativa oficial vigente.</p>
                 </div>
             </div>
@@ -710,7 +701,7 @@
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal" data-icon="lucide:users" data-width="32"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:users" data-width="32" class="iconify text-unad-teal iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></svg>
                     Semilleros y grupos de investigación
                 </h2>
                 
@@ -724,26 +715,26 @@
                         </div>
                         <div class="v5-col">
                             <div class="v5-in">
-                                <p class="v5-k" style="color:var(--navy)"><span class="iconify" data-icon="lucide:bar-chart-3" data-width="14"></span> Grupos de investigación ECAPMA por categoría</p>
+                                <p class="v5-k" style="color:var(--navy)"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="14" height="14" viewBox="0 0 24 24" data-icon="lucide:bar-chart-3" data-width="14" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v18h18m-3-4V9m-5 8V5M8 17v-3"/></svg> Grupos de investigación ECAPMA por categoría</p>
                                 <div class="v5-catbar" aria-hidden="true"><span style="width:62.5%;background:#00445B"></span><span style="width:37.5%;background:#D26714;transition-delay:.4s"></span></div>
                             </div>
                             <div class="v5-grid v5-grow" style="grid-template-columns:1fr 1fr">
                                 <div class="v5-cat v5-in">
-                                    <div class="v5-cat__head" style="background:linear-gradient(120deg,#00445B,#1E7A70)"><h3 class="v5-h"><span class="iconify" data-icon="lucide:trophy" data-width="20"></span> Categoría A</h3><span class="v5-cat__count">4</span></div>
+                                    <div class="v5-cat__head" style="background:linear-gradient(120deg,#00445B,#1E7A70)"><h3 class="v5-h"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:trophy" data-width="20" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 14.66V17a1 1 0 0 1-1 1a2 2 0 0 0-2 2v2m7-7.34V17a1 1 0 0 0 1 1a2 2 0 0 1 2 2v2m.916-12H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/></g></svg> Categoría A</h3><span class="v5-cat__count">4</span></div>
                                     <div class="v5-cat__list">
-                                <span class="v5-grp"><span class="v5-grp__ico" style="background:#00445B"><span class="iconify" data-icon="lucide:badge-check" data-width="16"></span></span>Ciab</span>
-                                <span class="v5-grp"><span class="v5-grp__ico" style="background:#00445B"><span class="iconify" data-icon="lucide:badge-check" data-width="16"></span></span>Gicafat</span>
-                                <span class="v5-grp"><span class="v5-grp__ico" style="background:#00445B"><span class="iconify" data-icon="lucide:badge-check" data-width="16"></span></span>Geaa</span>
-                                <span class="v5-grp"><span class="v5-grp__ico" style="background:#00445B"><span class="iconify" data-icon="lucide:badge-check" data-width="16"></span></span>Produccion Sostenible</span>
+                                <span class="v5-grp"><span class="v5-grp__ico" style="background:#00445B"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:badge-check" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg></span>Ciab</span>
+                                <span class="v5-grp"><span class="v5-grp__ico" style="background:#00445B"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:badge-check" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg></span>Gicafat</span>
+                                <span class="v5-grp"><span class="v5-grp__ico" style="background:#00445B"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:badge-check" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg></span>Geaa</span>
+                                <span class="v5-grp"><span class="v5-grp__ico" style="background:#00445B"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:badge-check" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg></span>Produccion Sostenible</span>
                                     </div>
                                 </div>
                                 <div class="v5-cat v5-in">
-                                    <div class="v5-cat__head" style="background:linear-gradient(120deg,#D26714,#E3A13B)"><h3 class="v5-h"><span class="iconify" data-icon="lucide:medal" data-width="20"></span> Categoría B</h3><span class="v5-cat__count">4</span></div>
+                                    <div class="v5-cat__head" style="background:linear-gradient(120deg,#D26714,#E3A13B)"><h3 class="v5-h"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:medal" data-width="20" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M7.21 15L2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15M11 12L5.12 2.2M13 12l5.88-9.8M8 7h8"/><circle cx="12" cy="17" r="5"/><path d="M12 18v-2h-.5"/></g></svg> Categoría B</h3><span class="v5-cat__count">4</span></div>
                                     <div class="v5-cat__list">
-                                <span class="v5-grp"><span class="v5-grp__ico" style="background:#D26714"><span class="iconify" data-icon="lucide:badge-check" data-width="16"></span></span>Cazao</span>
-                                <span class="v5-grp"><span class="v5-grp__ico" style="background:#D26714"><span class="iconify" data-icon="lucide:badge-check" data-width="16"></span></span>Zoobios</span>
-                                <span class="v5-grp"><span class="v5-grp__ico" style="background:#D26714"><span class="iconify" data-icon="lucide:badge-check" data-width="16"></span></span>Gies</span>
-                                <span class="v5-grp"><span class="v5-grp__ico" style="background:#D26714"><span class="iconify" data-icon="lucide:badge-check" data-width="16"></span></span>Tecnogenesis</span>
+                                <span class="v5-grp"><span class="v5-grp__ico" style="background:#D26714"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:badge-check" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg></span>Cazao</span>
+                                <span class="v5-grp"><span class="v5-grp__ico" style="background:#D26714"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:badge-check" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg></span>Zoobios</span>
+                                <span class="v5-grp"><span class="v5-grp__ico" style="background:#D26714"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:badge-check" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg></span>Gies</span>
+                                <span class="v5-grp"><span class="v5-grp__ico" style="background:#D26714"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:badge-check" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg></span>Tecnogenesis</span>
                                     </div>
                                 </div>
                             </div>
@@ -753,11 +744,11 @@
             </div>
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Verificar correspondencia temática y categoría de los grupos de ECAPMA.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Condición 5, Tablas 5.4 y 5.7; registros GrupLAC.</p>
                 </div>
             </div>
@@ -772,7 +763,7 @@
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal" data-icon="lucide:flask-conical" data-width="32"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:flask-conical" data-width="32" class="iconify text-unad-teal iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2M6.453 15h11.094M8.5 2h7"/></svg>
                     Semilleros de investigación ECAPMA
                 </h2>
                 <span class="bg-unad-teal text-white px-3 py-1 text-xs rounded-full font-bold uppercase tracking-wider">+15 semilleros</span>
@@ -789,44 +780,44 @@
                         <div class="v5-ring" aria-label="Aro giratorio de los 29 semilleros; seleccione un semillero para verlo">
                             <span class="v5-ring__floor" aria-hidden="true"></span>
                             <div class="v5-ring__track">
-                                <button class="v5-seed" type="button" aria-label="BIOPEC"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:paw-print" data-width="16"></span></span><span class="v5-seed__name">BIOPEC</span><span class="v5-seed__desc">Formación investigativa en bienestar animal y sostenibilidad pecuaria.</span></button>
-                                <button class="v5-seed" type="button" aria-label="SIBRA"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:dna" data-width="16"></span></span><span class="v5-seed__name">SIBRA</span><span class="v5-seed__desc">Investigación pecuaria en sostenibilidad, producción, salud, reproducción y biotecnología animal.</span></button>
-                                <button class="v5-seed" type="button" aria-label="SUSTENZOO"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:heart-pulse" data-width="16"></span></span><span class="v5-seed__name">SUSTENZOO</span><span class="v5-seed__desc">Bienestar animal y sustentabilidad en proyectos agropecuarios y veterinarios.</span></button>
-                                <button class="v5-seed" type="button" aria-label="SENABA"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:apple" data-width="16"></span></span><span class="v5-seed__name">SENABA</span><span class="v5-seed__desc">Nutrición, alimentación y bienestar animal mediante formación investigativa.</span></button>
-                                <button class="v5-seed" type="button" aria-label="SIAGUN"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:test-tube" data-width="16"></span></span><span class="v5-seed__name">SIAGUN</span><span class="v5-seed__desc">Mejoramiento genético y nutrición animal.</span></button>
-                                <button class="v5-seed" type="button" aria-label="SIRAMA"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:activity" data-width="16"></span></span><span class="v5-seed__name">SIRAMA</span><span class="v5-seed__desc">Investigación en manejo productivo, nutrición y reproducción animal.</span></button>
-                                <button class="v5-seed" type="button" aria-label="ZOOPRODUCCION"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:beef" data-width="16"></span></span><span class="v5-seed__name">ZOOPRODUCCION</span><span class="v5-seed__desc">Producción pecuaria sostenible y desarrollo regional.</span></button>
-                                <button class="v5-seed" type="button" aria-label="P&amp;A"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:beaker" data-width="16"></span></span><span class="v5-seed__name">P&amp;A</span><span class="v5-seed__desc">Investigación aplicada y básica en salud y producción agropecuaria.</span></button>
-                                <button class="v5-seed" type="button" aria-label="RAIZ"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:sprout" data-width="16"></span></span><span class="v5-seed__name">RAIZ</span><span class="v5-seed__desc">Investigación e innovación en zootecnia y producción animal sostenible.</span></button>
-                                <button class="v5-seed" type="button" aria-label="SCIAC"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:leaf" data-width="16"></span></span><span class="v5-seed__name">SCIAC</span><span class="v5-seed__desc">Conocimiento científico agrícola, sostenibilidad y liderazgo ético.</span></button>
-                                <button class="v5-seed" type="button" aria-label="SICAA"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:trees" data-width="16"></span></span><span class="v5-seed__name">SICAA</span><span class="v5-seed__desc">Capacidad investigativa agropecuaria y agroforestal en la Amazonía.</span></button>
-                                <button class="v5-seed" type="button" aria-label="SICAM"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:mountain" data-width="16"></span></span><span class="v5-seed__name">SICAM</span><span class="v5-seed__desc">Producción animal sostenible, agroecología, desarrollo rural y ambiental.</span></button>
-                                <button class="v5-seed" type="button" aria-label="SIPASS"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:globe-2" data-width="16"></span></span><span class="v5-seed__name">SIPASS</span><span class="v5-seed__desc">Investigación interdisciplinaria para conciencia ecológica y sostenibilidad.</span></button>
-                                <button class="v5-seed" type="button" aria-label="SISOBEAPROG"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:wheat" data-width="16"></span></span><span class="v5-seed__name">SISOBEAPROG</span><span class="v5-seed__desc">Soberanía alimentaria y producción autosostenible en Gachetá y el Guavio.</span></button>
-                                <button class="v5-seed" type="button" aria-label="SEMITAGROS"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:flower-2" data-width="16"></span></span><span class="v5-seed__name">SEMITAGROS</span><span class="v5-seed__desc">Formación investigativa y alternativas agroecológicas en territorios rurales del Valle del Cauca.</span></button>
-                                <button class="v5-seed" type="button" aria-label="ZRA"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:sparkles" data-width="16"></span></span><span class="v5-seed__name">ZRA</span><span class="v5-seed__desc">Espacio colaborativo en producción animal y vegetal sostenible, conservación y bienestar.</span></button>
-                                <button class="v5-seed" type="button" aria-label="RAS"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:map-pin" data-width="16"></span></span><span class="v5-seed__name">RAS</span><span class="v5-seed__desc">Competencias investigativas e impacto rural en el Tolima.</span></button>
-                                <button class="v5-seed" type="button" aria-label="ARPECOM-ZCSUR"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:handshake" data-width="16"></span></span><span class="v5-seed__name">ARPECOM-ZCSUR</span><span class="v5-seed__desc">Extensión rural, manejo productivo y nutrición animal en comunidades campesinas.</span></button>
-                                <button class="v5-seed" type="button" aria-label="SIIRA"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:users" data-width="16"></span></span><span class="v5-seed__name">SIIRA</span><span class="v5-seed__desc">Investigación interdisciplinaria en desarrollo rural y sistemas agroalimentarios.</span></button>
-                                <button class="v5-seed" type="button" aria-label="SIDEAS"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:heart-handshake" data-width="16"></span></span><span class="v5-seed__name">SIDEAS</span><span class="v5-seed__desc">Capacitación investigativa y proyectos en producción pecuaria con compromiso social y ambiental.</span></button>
-                                <button class="v5-seed" type="button" aria-label="LM"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:link" data-width="16"></span></span><span class="v5-seed__name">LM</span><span class="v5-seed__desc">Integra investigación institucional y regional con el grupo INYUMACIZO.</span></button>
-                                <button class="v5-seed" type="button" aria-label="CEVEL"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:lightbulb" data-width="16"></span></span><span class="v5-seed__name">CEVEL</span><span class="v5-seed__desc">Cultura de investigación, desarrollo tecnológico e innovación en el CEAD Vélez.</span></button>
-                                <button class="v5-seed" type="button" aria-label="EYZA"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:rocket" data-width="16"></span></span><span class="v5-seed__name">EYZA</span><span class="v5-seed__desc">Fomenta investigación, innovación y competitividad en la UNAD.</span></button>
-                                <button class="v5-seed" type="button" aria-label="SIPA"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:book-open" data-width="16"></span></span><span class="v5-seed__name">SIPA</span><span class="v5-seed__desc">Formación investigativa participativa en áreas pecuaria y forestal.</span></button>
-                                <button class="v5-seed" type="button" aria-label="SINPROP"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:shield-check" data-width="16"></span></span><span class="v5-seed__name">SINPROP</span><span class="v5-seed__desc">Promueve investigación responsable en producción pecuaria.</span></button>
-                                <button class="v5-seed" type="button" aria-label="SISPRO"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:wrench" data-width="16"></span></span><span class="v5-seed__name">SISPRO</span><span class="v5-seed__desc">Soluciones a problemas reales del sector agrícola, pecuario y ambiental.</span></button>
-                                <button class="v5-seed" type="button" aria-label="SION"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:graduation-cap" data-width="16"></span></span><span class="v5-seed__name">SION</span><span class="v5-seed__desc">Investigación formativa en producción pecuaria, agrícola y agroforestal.</span></button>
-                                <button class="v5-seed" type="button" aria-label="SITPA"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:cog" data-width="16"></span></span><span class="v5-seed__name">SITPA</span><span class="v5-seed__desc">Innovación y modelos piloto para producción agropecuaria y desarrollo tecnológico.</span></button>
-                                <button class="v5-seed" type="button" aria-label="SICAM-2"><span class="v5-seed__ico"><span class="iconify" data-icon="lucide:microscope" data-width="16"></span></span><span class="v5-seed__name">SICAM-2</span><span class="v5-seed__desc">Investigación formativa aplicada al sector pecuario y ambiental.</span></button>
+                                <button class="v5-seed" type="button" aria-label="BIOPEC"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:paw-print" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></g></svg></span><span class="v5-seed__name">BIOPEC</span><span class="v5-seed__desc">Formación investigativa en bienestar animal y sostenibilidad pecuaria.</span></button>
+                                <button class="v5-seed" type="button" aria-label="SIBRA"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:dna" data-width="16" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m10 16l1.5 1.5M14 8l-1.5-1.5M15 2c-1.798 1.998-2.518 3.995-2.807 5.993M16.5 10.5l1 1M17 6l-2.891-2.891M2 15c6.667-6 13.333 0 20-6m-2 0l.891.891M3.109 14.109L4 15m2.5-2.5l1 1M7 18l2.891 2.891M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/></svg></span><span class="v5-seed__name">SIBRA</span><span class="v5-seed__desc">Investigación pecuaria en sostenibilidad, producción, salud, reproducción y biotecnología animal.</span></button>
+                                <button class="v5-seed" type="button" aria-label="SUSTENZOO"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:heart-pulse" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676a.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1l2 4.5l2-7l1.5 3.5h5.27"/></g></svg></span><span class="v5-seed__name">SUSTENZOO</span><span class="v5-seed__desc">Bienestar animal y sustentabilidad en proyectos agropecuarios y veterinarios.</span></button>
+                                <button class="v5-seed" type="button" aria-label="SENABA"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:apple" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 6.528V3a1 1 0 0 1 1-1"/><path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10a3 3 0 0 0 3.648.648a5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21"/></g></svg></span><span class="v5-seed__name">SENABA</span><span class="v5-seed__desc">Nutrición, alimentación y bienestar animal mediante formación investigativa.</span></button>
+                                <button class="v5-seed" type="button" aria-label="SIAGUN"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:test-tube" data-width="16" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5V2m-1 0h7m-1 14h-5"/></svg></span><span class="v5-seed__name">SIAGUN</span><span class="v5-seed__desc">Mejoramiento genético y nutrición animal.</span></button>
+                                <button class="v5-seed" type="button" aria-label="SIRAMA"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:activity" data-width="16" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span><span class="v5-seed__name">SIRAMA</span><span class="v5-seed__desc">Investigación en manejo productivo, nutrición y reproducción animal.</span></button>
+                                <button class="v5-seed" type="button" aria-label="ZOOPRODUCCION"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:beef" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16.4 13.7A6.5 6.5 0 1 0 6.28 6.6c-1.1 3.13-.78 3.9-3.18 6.08A3 3 0 0 0 5 18c4 0 8.4-1.8 11.4-4.3"/><path d="m18.5 6l1.754 3.5a6.48 6.48 0 0 1-1.854 8.2C15.4 20.2 11 22 7 22a3 3 0 0 1-2.68-1.66L2.4 16.5"/><circle cx="12.5" cy="8.5" r="2.5"/></g></svg></span><span class="v5-seed__name">ZOOPRODUCCION</span><span class="v5-seed__desc">Producción pecuaria sostenible y desarrollo regional.</span></button>
+                                <button class="v5-seed" type="button" aria-label="P&amp;A"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:beaker" data-width="16" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.5 3h15M6 3v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3M6 14h12"/></svg></span><span class="v5-seed__name">P&amp;A</span><span class="v5-seed__desc">Investigación aplicada y básica en salud y producción agropecuaria.</span></button>
+                                <button class="v5-seed" type="button" aria-label="RAIZ"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:sprout" data-width="16" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4a4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3M4 9a5 5 0 0 1 8 4a5 5 0 0 1-8-4m1 12h14"/></svg></span><span class="v5-seed__name">RAIZ</span><span class="v5-seed__desc">Investigación e innovación en zootecnia y producción animal sostenible.</span></button>
+                                <button class="v5-seed" type="button" aria-label="SCIAC"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:leaf" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 20a10 10 0 0 0 10-10a25.9 25.9 0 0 0-1.04-7.281a1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20"/><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13"/></g></svg></span><span class="v5-seed__name">SCIAC</span><span class="v5-seed__desc">Conocimiento científico agrícola, sostenibilidad y liderazgo ético.</span></button>
+                                <button class="v5-seed" type="button" aria-label="SICAA"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:trees" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0m-3 6v6m6-3v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></g></svg></span><span class="v5-seed__name">SICAA</span><span class="v5-seed__desc">Capacidad investigativa agropecuaria y agroforestal en la Amazonía.</span></button>
+                                <button class="v5-seed" type="button" aria-label="SICAM"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:mountain" data-width="16" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135l-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z"/></svg></span><span class="v5-seed__name">SICAM</span><span class="v5-seed__desc">Producción animal sostenible, agroecología, desarrollo rural y ambiental.</span></button>
+                                <button class="v5-seed" type="button" aria-label="SIPASS"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:globe-2" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"/><circle cx="12" cy="12" r="10"/></g></svg></span><span class="v5-seed__name">SIPASS</span><span class="v5-seed__desc">Investigación interdisciplinaria para conciencia ecológica y sostenibilidad.</span></button>
+                                <button class="v5-seed" type="button" aria-label="SISOBEAPROG"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:wheat" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2 22L16 8M3.47 12.53L5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94m4-4L9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94m4-4L13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4"/><path d="M11.47 17.47L13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0m4-4L17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0m4-4L21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0"/></g></svg></span><span class="v5-seed__name">SISOBEAPROG</span><span class="v5-seed__desc">Soberanía alimentaria y producción autosostenible en Gachetá y el Guavio.</span></button>
+                                <button class="v5-seed" type="button" aria-label="SEMITAGROS"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:flower-2" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"/><circle cx="12" cy="8" r="2"/><path d="M12 10v12m0 0c4.2 0 7-1.667 7-5c-4.2 0-7 1.667-7 5m0 0c-4.2 0-7-1.667-7-5c4.2 0 7 1.667 7 5"/></g></svg></span><span class="v5-seed__name">SEMITAGROS</span><span class="v5-seed__desc">Formación investigativa y alternativas agroecológicas en territorios rurales del Valle del Cauca.</span></button>
+                                <button class="v5-seed" type="button" aria-label="ZRA"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:sparkles" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle cx="4" cy="20" r="2"/></g></svg></span><span class="v5-seed__name">ZRA</span><span class="v5-seed__desc">Espacio colaborativo en producción animal y vegetal sostenible, conservación y bienestar.</span></button>
+                                <button class="v5-seed" type="button" aria-label="RAS"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:map-pin" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></svg></span><span class="v5-seed__name">RAS</span><span class="v5-seed__desc">Competencias investigativas e impacto rural en el Tolima.</span></button>
+                                <button class="v5-seed" type="button" aria-label="ARPECOM-ZCSUR"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:handshake" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m11 17l2 2a1 1 0 1 0 3-3"/><path d="m14 14l2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3l1 11h-2M3 3L2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></g></svg></span><span class="v5-seed__name">ARPECOM-ZCSUR</span><span class="v5-seed__desc">Extensión rural, manejo productivo y nutrición animal en comunidades campesinas.</span></button>
+                                <button class="v5-seed" type="button" aria-label="SIIRA"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:users" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></svg></span><span class="v5-seed__name">SIIRA</span><span class="v5-seed__desc">Investigación interdisciplinaria en desarrollo rural y sistemas agroalimentarios.</span></button>
+                                <button class="v5-seed" type="button" aria-label="SIDEAS"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:heart-handshake" data-width="16" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676a.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052a2.12 2.12 0 0 0-.004-3a2.124 2.124 0 1 0 3-3a2.124 2.124 0 0 0 3.004 0a2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0a2 2 0 0 1 0-2.828l2.823-2.762"/></svg></span><span class="v5-seed__name">SIDEAS</span><span class="v5-seed__desc">Capacitación investigativa y proyectos en producción pecuaria con compromiso social y ambiental.</span></button>
+                                <button class="v5-seed" type="button" aria-label="LM"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:link" data-width="16" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m11 6l1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13m-5 5l-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11m3 4l6-6"/></svg></span><span class="v5-seed__name">LM</span><span class="v5-seed__desc">Integra investigación institucional y regional con el grupo INYUMACIZO.</span></button>
+                                <button class="v5-seed" type="button" aria-label="CEVEL"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:lightbulb" data-width="16" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 14c.2-1 .7-1.7 1.5-2.5c1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5c.7.7 1.3 1.5 1.5 2.5m0 4h6m-5 4h4"/></svg></span><span class="v5-seed__name">CEVEL</span><span class="v5-seed__desc">Cultura de investigación, desarrollo tecnológico e innovación en el CEAD Vélez.</span></button>
+                                <button class="v5-seed" type="button" aria-label="EYZA"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:rocket" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></g></svg></span><span class="v5-seed__name">EYZA</span><span class="v5-seed__desc">Fomenta investigación, innovación y competitividad en la UNAD.</span></button>
+                                <button class="v5-seed" type="button" aria-label="SIPA"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:book-open" data-width="16" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v16m8.001-2A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2a5 5 0 0 1 4-2z"/></svg></span><span class="v5-seed__name">SIPA</span><span class="v5-seed__desc">Formación investigativa participativa en áreas pecuaria y forestal.</span></button>
+                                <button class="v5-seed" type="button" aria-label="SINPROP"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:shield-check" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12l2 2l4-4"/></g></svg></span><span class="v5-seed__name">SINPROP</span><span class="v5-seed__desc">Promueve investigación responsable en producción pecuaria.</span></button>
+                                <button class="v5-seed" type="button" aria-label="SISPRO"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:wrench" data-width="16" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg></span><span class="v5-seed__name">SISPRO</span><span class="v5-seed__desc">Soluciones a problemas reales del sector agrícola, pecuario y ambiental.</span></button>
+                                <button class="v5-seed" type="button" aria-label="SION"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:graduation-cap" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></g></svg></span><span class="v5-seed__name">SION</span><span class="v5-seed__desc">Investigación formativa en producción pecuaria, agrícola y agroforestal.</span></button>
+                                <button class="v5-seed" type="button" aria-label="SITPA"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:cog" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 10.27L7 3.34m4 10.39l-4 6.93M12 22v-2m0-18v2m2 8h8m-5 8.66l-1-1.73m1-15.59l-1 1.73M2 12h2m16.66 5l-1.73-1m1.73-9l-1.73 1M3.34 17l1.73-1M3.34 7l1.73 1"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="8"/></g></svg></span><span class="v5-seed__name">SITPA</span><span class="v5-seed__desc">Innovación y modelos piloto para producción agropecuaria y desarrollo tecnológico.</span></button>
+                                <button class="v5-seed" type="button" aria-label="SICAM-2"><span class="v5-seed__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:microscope" data-width="16" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18h8M3 22h18m-7 0a7 7 0 1 0 0-14h-1m-4 6h2m-2-2a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Zm3-6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></span><span class="v5-seed__name">SICAM-2</span><span class="v5-seed__desc">Investigación formativa aplicada al sector pecuario y ambiental.</span></button>
                             </div>
                         </div>
                         <div class="v5-ringbar v5-in">
                             <span class="v5-ringbar__i" data-v5-card="idx"></span>
                             <span class="v5-ringbar__prog" aria-hidden="true"><span data-v5-ring-prog></span></span>
                             <div class="v5-ring__ctrl">
-                                <button class="v5-rbtn" type="button" data-v5-ring-prev aria-label="Semillero anterior"><span class="iconify" data-icon="lucide:chevron-left" data-width="18"></span></button>
-                                <button class="v5-rbtn" type="button" data-v5-ring-play aria-label="Pausar giro"><span class="v5-rbtn__pause"><span class="iconify" data-icon="lucide:pause" data-width="16"></span></span><span class="v5-rbtn__play"><span class="iconify" data-icon="lucide:play" data-width="16"></span></span></button>
-                                <button class="v5-rbtn" type="button" data-v5-ring-next aria-label="Semillero siguiente"><span class="iconify" data-icon="lucide:chevron-right" data-width="18"></span></button>
+                                <button class="v5-rbtn" type="button" data-v5-ring-prev aria-label="Semillero anterior"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:chevron-left" data-width="18" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18l-6-6l6-6"/></svg></button>
+                                <button class="v5-rbtn" type="button" data-v5-ring-play aria-label="Pausar giro"><span class="v5-rbtn__pause"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:pause" data-width="16" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="5" height="18" x="14" y="3" rx="1"/><rect width="5" height="18" x="5" y="3" rx="1"/></g></svg></span><span class="v5-rbtn__play"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:play" data-width="16" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span></button>
+                                <button class="v5-rbtn" type="button" data-v5-ring-next aria-label="Semillero siguiente"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:chevron-right" data-width="18" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg></button>
                             </div>
                         </div>
                     </div>
@@ -834,11 +825,11 @@
             </div>
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Verificar afinidad temática de los semilleros con el campo veterinario y pecuario.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Condición 5, Tabla 5.4; registros institucionales de semilleros.</p>
                 </div>
             </div>
@@ -853,7 +844,7 @@
         <!-- <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal" data-icon="lucide:user-check" data-width="32"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:user-check" data-width="32" class="iconify text-unad-teal iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m16 11l2 2l4-4m-6 12v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></g></svg>
                     Vinculación de profesores y dedicación investigativa
                 </h2>
                 
@@ -862,7 +853,7 @@
                 <div class="v5 my-auto">
                     <div class="v5-vin">
                         <div class="v5-card v5-in">
-                            <p class="v5-k" style="margin-bottom:.55rem"><span class="iconify" data-icon="lucide:clipboard-list" data-width="14"></span> Requisitos de vinculación</p>
+                            <p class="v5-k" style="margin-bottom:.55rem"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="14" height="14" viewBox="0 0 24 24" data-icon="lucide:clipboard-list" data-width="14" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2m4 7h4m-4 5h4m-8-5h.01M8 16h.01"/></g></svg> Requisitos de vinculación</p>
                             <div class="v5-steps">
                                 <div class="v5-step"><span class="v5-step__n">1</span><span class="v5-step__t">Vinculación vigente</span></div>
                                 <div class="v5-step"><span class="v5-step__n">2</span><span class="v5-step__t">Perfil investigativo coherente con las líneas</span></div>
@@ -872,15 +863,15 @@
                         </div>
                         <div class="v5-col v5-in">
                             <div class="v5-card">
-                                <p class="v5-k" style="margin-bottom:.55rem;color:var(--teal)"><span class="iconify" data-icon="lucide:network" data-width="14"></span> Trazabilidad</p>
+                                <p class="v5-k" style="margin-bottom:.55rem;color:var(--teal)"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="14" height="14" viewBox="0 0 24 24" data-icon="lucide:network" data-width="14" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="6" height="6" x="16" y="16" rx="1"/><rect width="6" height="6" x="2" y="16" rx="1"/><rect width="6" height="6" x="9" y="2" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3m-7-4V8"/></g></svg> Trazabilidad</p>
                                 <div class="v5-trace">
-                                <div class="v5-trace__i"><span class="v5-ico"><span class="iconify" data-icon="lucide:user-circle-2" data-width="18"></span></span><span>CvLAC</span></div>
-                                <div class="v5-trace__i"><span class="v5-ico"><span class="iconify" data-icon="lucide:fingerprint" data-width="18"></span></span><span>ORCID</span></div>
-                                <div class="v5-trace__i"><span class="v5-ico"><span class="iconify" data-icon="lucide:graduation-cap" data-width="18"></span></span><span>Google Scholar</span></div>
-                                <div class="v5-trace__i"><span class="v5-ico"><span class="iconify" data-icon="lucide:database" data-width="18"></span></span><span>SIGI</span></div>
+                                <div class="v5-trace__i"><span class="v5-ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:user-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M17.925 20.056a6 6 0 0 0-11.851.001"/><circle cx="12" cy="11" r="4"/><circle cx="12" cy="12" r="10"/></g></svg></span><span>CvLAC</span></div>
+                                <div class="v5-trace__i"><span class="v5-ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:fingerprint" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4M14 13.12c0 2.38 0 6.38-1 8.88m4.29-.98c.12-.6.43-2.3.5-3.02M2 12a10 10 0 0 1 18-6M2 16h.01m19.79 0c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2m2.31 12c.21-.66.45-1.32.57-2M9 6.8a6 6 0 0 1 9 5.2v2"/></g></svg></span><span>ORCID</span></div>
+                                <div class="v5-trace__i"><span class="v5-ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:graduation-cap" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></g></svg></span><span>Google Scholar</span></div>
+                                <div class="v5-trace__i"><span class="v5-ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:database" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g></svg></span><span>SIGI</span></div>
                                 </div>
                             </div>
-                            <div class="v5-note"><span class="v5-ico" style="background:#fff;color:#D26714"><span class="iconify" data-icon="lucide:clock-4" data-width="20"></span></span>
+                            <div class="v5-note"><span class="v5-ico" style="background:#fff;color:#D26714"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:clock-4" data-width="20" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></svg></span>
                                 <p class="v5-b" style="color:var(--txt)"><strong>Asignación de tiempo:</strong> se realiza en proyectos con financiación institucional y aval correspondiente.</p></div>
                         </div>
                     </div>
@@ -894,7 +885,7 @@
                             <div class="v5-dedc__bar" aria-hidden="true"><span style="left:15%;width:20%"></span></div><div class="v5-dedc__scale" aria-hidden="true"><span>0 h</span><span>20 h</span></div></div>
                     </div>
                     <div class="v5-banner v5-banner--gold v5-in" style="margin-top:.85rem">
-                        <span class="v5-banner__ico" style="color:#01333F"><span class="iconify" data-icon="lucide:info" data-width="22"></span></span>
+                        <span class="v5-banner__ico" style="color:#01333F"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:info" data-width="22" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></g></svg></span>
                         <div><p class="v5-k">Sustentación</p>
                         <p class="v5-banner__t" style="color:#01333F">La suficiencia profesoral se demuestra relacionando <strong style="color:#01333F;background:rgba(255,255,255,.55);padding:0 .3rem;border-radius:6px">perfiles, líneas, proyectos, dedicación y productos</strong>;
                             no mediante la simple enumeración de docentes.</p></div>
@@ -903,11 +894,11 @@
             </div>
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Verificar procedimiento institucional de vinculación y asignación de tiempo.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Condición 5, Tablas 5.7 y 5.8; Acuerdo 024 de 2012; SIGI.</p>
                 </div>
             </div>
@@ -921,7 +912,7 @@
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal animate-bounce" data-icon="lucide:network" data-width="32"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:network" data-width="32" class="iconify text-unad-teal animate-bounce iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="6" height="6" x="16" y="16" rx="1"/><rect width="6" height="6" x="2" y="16" rx="1"/><rect width="6" height="6" x="9" y="2" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3m-7-4V8"/></g></svg>
                     Ecosistema híbrido de escenarios para investigación aplicada
                 </h2>
                 <span class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Figura 4</span>
@@ -938,11 +929,11 @@
 
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Verificar complementariedad entre escenarios presenciales y virtuales.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Condición 5, Tabla 5.11 y Figuras 5.14 y 5.17.</p>
                 </div>
             </div>
@@ -957,7 +948,7 @@
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal" data-icon="lucide:calendar-clock" data-width="32"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:calendar-clock" data-width="32" class="iconify text-unad-teal iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 2v3m1 10.5v1.7l1 .625m3-8.889V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935M3 9h9.873M8 2v3"/><circle cx="17" cy="17" r="5"/></g></svg>
                     Agenda Estratégica de Investigación a siete años
                 </h2>
                 
@@ -981,7 +972,7 @@
                     <div class="v5-phasebar" aria-hidden="true"><span class="v5-c1"></span><span class="v5-c2"></span><span class="v5-c3"></span></div>
                     <div class="v5-phases">
                         <button class="v5-phase" type="button">
-                            <div class="v5-phase__top v5-c1"><span class="v5-phase__ico"><span class="iconify" data-icon="lucide:rocket" data-width="12"></span></span><h3 class="v5-h">Años 1-2 · Establecimiento de capacidades</h3></div>
+                            <div class="v5-phase__top v5-c1"><span class="v5-phase__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="12" height="12" viewBox="0 0 24 24" data-icon="lucide:rocket" data-width="12" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></g></svg></span><h3 class="v5-h">Años 1-2 · Establecimiento de capacidades</h3></div>
                             <div class="v5-phase__body">
                                 <div><p class="v5-k" style="color:#1E7A70">Propósito</p><p class="v5-b" style="margin-top:.15rem;color:var(--txt)">Establecimiento de capacidades, semilleros y proyectos iniciales.</p></div>
                                 <div><p class="v5-k" style="color:#1E7A70">Metas de referencia</p>
@@ -994,7 +985,7 @@
                             </div>
                         </button>
                         <button class="v5-phase" type="button">
-                            <div class="v5-phase__top v5-c2"><span class="v5-phase__ico"><span class="iconify" data-icon="lucide:trending-up" data-width="12"></span></span><h3 class="v5-h">Años 3-5 · Crecimiento y posicionamiento</h3></div>
+                            <div class="v5-phase__top v5-c2"><span class="v5-phase__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="12" height="12" viewBox="0 0 24 24" data-icon="lucide:trending-up" data-width="12" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 7h6v6"/><path d="m22 7l-8.5 8.5l-5-5L2 17"/></g></svg></span><h3 class="v5-h">Años 3-5 · Crecimiento y posicionamiento</h3></div>
                             <div class="v5-phase__body">
                                 <div><p class="v5-k" style="color:#D26714">Propósito</p><p class="v5-b" style="margin-top:.15rem;color:var(--txt)">Crecimiento, producción científica y posicionamiento.</p></div>
                                 <div><p class="v5-k" style="color:#D26714">Metas de referencia</p>
@@ -1007,7 +998,7 @@
                             </div>
                         </button>
                         <button class="v5-phase" type="button">
-                            <div class="v5-phase__top v5-c3"><span class="v5-phase__ico"><span class="iconify" data-icon="lucide:award" data-width="12"></span></span><h3 class="v5-h">Años 6-7 · Liderazgo, cooperación e impacto</h3></div>
+                            <div class="v5-phase__top v5-c3"><span class="v5-phase__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="12" height="12" viewBox="0 0 24 24" data-icon="lucide:award" data-width="12" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m15.477 12.89l1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></g></svg></span><h3 class="v5-h">Años 6-7 · Liderazgo, cooperación e impacto</h3></div>
                             <div class="v5-phase__body">
                                 <div><p class="v5-k" style="color:#035B3B">Propósito</p><p class="v5-b" style="margin-top:.15rem;color:var(--txt)">Liderazgo, cooperación e impacto.</p></div>
                                 <div><p class="v5-k" style="color:#035B3B">Metas de referencia</p>
@@ -1024,11 +1015,11 @@
             </div>
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Verificar la progresión realista de la agenda para un programa nuevo.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Condición 5, Figura 5.18 y Tabla 5.12. Las cifras son metas de referencia declaradas.</p>
                 </div>
             </div>
@@ -1042,7 +1033,7 @@
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal animate-pulse" data-icon="lucide:calendar-clock" data-width="32"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:calendar-clock" data-width="32" class="iconify text-unad-teal animate-pulse iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 2v3m1 10.5v1.7l1 .625m3-8.889V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935M3 9h9.873M8 2v3"/><circle cx="17" cy="17" r="5"/></g></svg>
                     Agenda estratégica de investigación · horizonte de 7 años
                 </h2>
                 <span class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Figura 5</span>
@@ -1059,11 +1050,11 @@
 
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Verificar la progresión visual de las tres fases de la agenda.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Condición 5, Figura 5.18 y Tabla 5.12.</p>
                 </div>
             </div>
@@ -1078,7 +1069,7 @@
         <!-- <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal" data-icon="lucide:megaphone" data-width="32"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:megaphone" data-width="32" class="iconify text-unad-teal iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2a2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14M8 6v8"/></g></svg>
                     Producción, visibilidad, cooperación e impacto social
                 </h2>
                 
@@ -1086,30 +1077,30 @@
             <div class="min-h-0 overflow-y-auto custom-scroll gsap-reveal pr-2 flex flex-col" style="flex:1 1 auto">
                 <div class="v5 my-auto">
                     <div class="v5-pipe">
-                        <div class="v5-pipe__st v5-in" style="background:linear-gradient(150deg,#00445B,#01333F)"><span class="v5-pipe__n">01</span><span class="v5-pipe__ico"><span class="iconify" data-icon="lucide:book-open" data-width="22"></span></span><h3 class="v5-h">Divulgación y publicaciones</h3><p class="v5-s">Sistema de Publicaciones y escritura científica.</p></div>
-                        <div class="v5-pipe__st v5-in" style="background:linear-gradient(150deg,#1E7A70,#01333F)"><span class="v5-pipe__n">02</span><span class="v5-pipe__ico"><span class="iconify" data-icon="lucide:users" data-width="22"></span></span><h3 class="v5-h">Redes y movilidad</h3><p class="v5-s">Redes de investigación y experiencias de movilidad académica.</p></div>
-                        <div class="v5-pipe__st v5-in" style="background:linear-gradient(150deg,#035B3B,#01333F)"><span class="v5-pipe__n">03</span><span class="v5-pipe__ico"><span class="iconify" data-icon="lucide:presentation" data-width="22"></span></span><h3 class="v5-h">Eventos académicos</h3><p class="v5-s">Congreso Internacional de Ciencias Agrarias y otros escenarios de apropiación social.</p></div>
+                        <div class="v5-pipe__st v5-in" style="background:linear-gradient(150deg,#00445B,#01333F)"><span class="v5-pipe__n">01</span><span class="v5-pipe__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:book-open" data-width="22" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v16m8.001-2A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2a5 5 0 0 1 4-2z"/></svg></span><h3 class="v5-h">Divulgación y publicaciones</h3><p class="v5-s">Sistema de Publicaciones y escritura científica.</p></div>
+                        <div class="v5-pipe__st v5-in" style="background:linear-gradient(150deg,#1E7A70,#01333F)"><span class="v5-pipe__n">02</span><span class="v5-pipe__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:users" data-width="22" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></svg></span><h3 class="v5-h">Redes y movilidad</h3><p class="v5-s">Redes de investigación y experiencias de movilidad académica.</p></div>
+                        <div class="v5-pipe__st v5-in" style="background:linear-gradient(150deg,#035B3B,#01333F)"><span class="v5-pipe__n">03</span><span class="v5-pipe__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:presentation" data-width="22" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2 3h20m-1 0v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3m4 18l5-5l5 5"/></svg></span><h3 class="v5-h">Eventos académicos</h3><p class="v5-s">Congreso Internacional de Ciencias Agrarias y otros escenarios de apropiación social.</p></div>
                         <div class="v5-pipe__st v5-pipe__goal v5-in">
-                            <span class="v5-pipe__pulse"><span class="iconify" data-icon="lucide:map-pin" data-width="22"></span></span>
-                            <p class="v5-k"><span class="iconify" data-icon="lucide:star" data-width="12"></span> Idea clave</p>
+                            <span class="v5-pipe__pulse"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:map-pin" data-width="22" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></svg></span>
+                            <p class="v5-k"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="12" height="12" viewBox="0 0 24 24" data-icon="lucide:star" data-width="12" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg> Idea clave</p>
                             <p class="v5-hero__t">De la investigación al impacto territorial</p>
                         </div>
                     </div>
                     <div class="v5-prod2" style="margin-top:.9rem">
                         <div class="v5-card v5-in">
-                            <p class="v5-k" style="margin-bottom:.55rem"><span class="iconify" data-icon="lucide:workflow" data-width="14"></span> Mecanismos institucionales</p>
+                            <p class="v5-k" style="margin-bottom:.55rem"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="14" height="14" viewBox="0 0 24 24" data-icon="lucide:workflow" data-width="14" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></g></svg> Mecanismos institucionales</p>
                             <div class="v5-mech">
-                                <span class="v5-mech__i"><span class="v5-ico"><span class="iconify" data-icon="lucide:book-open" data-width="18"></span></span>Sistema de Publicaciones</span>
-                                <span class="v5-mech__i"><span class="v5-ico"><span class="iconify" data-icon="lucide:plane" data-width="18"></span></span>Movilidad académica</span>
+                                <span class="v5-mech__i"><span class="v5-ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:book-open" data-width="18" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v16m8.001-2A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2a5 5 0 0 1 4-2z"/></svg></span>Sistema de Publicaciones</span>
+                                <span class="v5-mech__i"><span class="v5-ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:plane" data-width="18" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8L4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1l3 2l2 3l1-1v-3l3-2l3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"/></svg></span>Movilidad académica</span>
                             </div>
                         </div>
                         <div class="v5-card v5-in">
-                            <p class="v5-k" style="margin-bottom:.55rem;color:var(--teal)"><span class="iconify" data-icon="lucide:star" data-width="14"></span> Escenario destacado</p>
+                            <p class="v5-k" style="margin-bottom:.55rem;color:var(--teal)"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="14" height="14" viewBox="0 0 24 24" data-icon="lucide:star" data-width="14" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg> Escenario destacado</p>
                             <div class="v5-star">
-                                <span class="v5-star__badge"><span class="iconify" data-icon="lucide:presentation" data-width="28"></span></span>
+                                <span class="v5-star__badge"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="28" height="28" viewBox="0 0 24 24" data-icon="lucide:presentation" data-width="28" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2 3h20m-1 0v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3m4 18l5-5l5 5"/></svg></span>
                                 <div class="v5-col" style="gap:.45rem">
                                     <p class="v5-b" style="color:var(--txt)"><strong>Congreso Internacional de Ciencias Agrarias</strong>, como espacio de referencia de la ECAPMA.</p>
-                                    <span class="v5-chip" style="background:var(--gold-s);color:var(--txt);align-self:flex-start"><span class="iconify" data-icon="lucide:handshake" data-width="14"></span> Apropiación social del conocimiento</span>
+                                    <span class="v5-chip" style="background:var(--gold-s);color:var(--txt);align-self:flex-start"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="14" height="14" viewBox="0 0 24 24" data-icon="lucide:handshake" data-width="14" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m11 17l2 2a1 1 0 1 0 3-3"/><path d="m14 14l2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3l1 11h-2M3 3L2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></g></svg> Apropiación social del conocimiento</span>
                                 </div>
                             </div>
                         </div>
@@ -1118,11 +1109,11 @@
             </div>
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Verificar estrategia de producción, visibilidad, cooperación e impacto.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Condición 5, apartados 5.3.8, 5.3.9 y 5.3.10.</p>
                 </div>
             </div>
@@ -1137,7 +1128,7 @@
         <!-- <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal" data-icon="lucide:milestone" data-width="32"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:milestone" data-width="32" class="iconify text-unad-teal iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 13v8m0-18v3m6.172 0a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/></svg>
                     De la investigación al impacto territorial verificable
                 </h2>
                 <span class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Figura 6</span>
@@ -1148,10 +1139,10 @@
                     <div class="v5-br" data-v5-bridge>
                         <p class="v5-k v5-in" style="justify-content:center">De la investigación al impacto territorial</p>
                         <div class="v5-br__labs">
-                                <button type="button" class="v5-br__lab v5-br__lab--proy" data-v5-br-step="0"><span class="v5-br__labico"><span class="iconify" data-icon="lucide:clipboard-list" data-width="18"></span></span><span class="v5-br__labt">Proyecto</span><span class="v5-br__labd">Pregunta, método y actores vinculados</span></button>
-                                <button type="button" class="v5-br__lab v5-br__lab--prod" data-v5-br-step="1"><span class="v5-br__labico"><span class="iconify" data-icon="lucide:lightbulb" data-width="18"></span></span><span class="v5-br__labt">Producto</span><span class="v5-br__labd">Nuevo conocimiento, innovación o formación</span></button>
-                                <button type="button" class="v5-br__lab v5-br__lab--trans" data-v5-br-step="2"><span class="v5-br__labico"><span class="iconify" data-icon="lucide:share-2" data-width="18"></span></span><span class="v5-br__labt">Transferencia</span><span class="v5-br__labd">Divulgación, apropiación y aplicación</span></button>
-                                <button type="button" class="v5-br__lab v5-br__lab--res" data-v5-br-step="3"><span class="v5-br__labico"><span class="iconify" data-icon="lucide:badge-check" data-width="18"></span></span><span class="v5-br__labt">Resultado</span><span class="v5-br__labd">Cambio documentado y retroalimentación</span></button>
+                                <button type="button" class="v5-br__lab v5-br__lab--proy" data-v5-br-step="0"><span class="v5-br__labico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:clipboard-list" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2m4 7h4m-4 5h4m-8-5h.01M8 16h.01"/></g></svg></span><span class="v5-br__labt">Proyecto</span><span class="v5-br__labd">Pregunta, método y actores vinculados</span></button>
+                                <button type="button" class="v5-br__lab v5-br__lab--prod" data-v5-br-step="1"><span class="v5-br__labico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:lightbulb" data-width="18" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 14c.2-1 .7-1.7 1.5-2.5c1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5c.7.7 1.3 1.5 1.5 2.5m0 4h6m-5 4h4"/></svg></span><span class="v5-br__labt">Producto</span><span class="v5-br__labd">Nuevo conocimiento, innovación o formación</span></button>
+                                <button type="button" class="v5-br__lab v5-br__lab--trans" data-v5-br-step="2"><span class="v5-br__labico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:share-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51l6.83 3.98m-.01-10.98l-6.82 3.98"/></g></svg></span><span class="v5-br__labt">Transferencia</span><span class="v5-br__labd">Divulgación, apropiación y aplicación</span></button>
+                                <button type="button" class="v5-br__lab v5-br__lab--res" data-v5-br-step="3"><span class="v5-br__labico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:badge-check" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg></span><span class="v5-br__labt">Resultado</span><span class="v5-br__labd">Cambio documentado y retroalimentación</span></button>
                         </div>
                         <div class="v5-br__stage">
                             <svg class="v5-br__svg" viewBox="0 0 1000 290" preserveAspectRatio="xMidYMid meet" aria-hidden="false" role="img" aria-label="Puente de cuatro tramos entre la necesidad territorial y el impacto territorial">
@@ -1167,13 +1158,13 @@
                         </div>
                         <div class="v5-br__foot">
                             <button type="button" class="v5-br__end v5-br__end--l" data-v5-br-step="-1">
-                                <span class="v5-br__endico"><span class="iconify" data-icon="lucide:map-pin" data-width="20"></span></span>
+                                <span class="v5-br__endico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:map-pin" data-width="20" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></svg></span>
                                 <span><span class="v5-h" style="display:block">Necesidad territorial</span><span class="v5-b" style="display:block">Problema sanitario, productivo, ambiental o social</span></span>
                             </button>
                             <p class="v5-lead v5-br__mid">Los resultados se orientan a problemas concretos y se documentan mediante transferencia, apropiación y seguimiento.</p>
                             <button type="button" class="v5-br__end v5-br__end--r" data-v5-br-step="4">
                                 <span><span class="v5-h" style="display:block">Impacto territorial</span><span class="v5-b" style="display:block">Verificable</span></span>
-                                <span class="v5-br__endico"><span class="iconify" data-icon="lucide:flag" data-width="20"></span></span>
+                                <span class="v5-br__endico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:flag" data-width="20" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg></span>
                             </button>
                         </div>
                     </div>
@@ -1182,11 +1173,11 @@
 
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Verificar la cadena de valor entre investigación y territorio.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Condición 5, apartados 5.3.8, 5.3.9 y 5.3.10.</p>
                 </div>
             </div>
@@ -1200,7 +1191,7 @@
             <div class="slide-modal__content slide-modal__content--image">
                 <div class="slide-modal__header" style="background: linear-gradient(to right, #0d9488, #1e3a5f);">
                     <div class="flex items-center gap-2 min-w-0">
-                        <span class="iconify text-white shrink-0" data-icon="lucide:map-pin" data-width="20"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:map-pin" data-width="20" class="iconify text-white shrink-0 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></svg>
                         <div class="min-w-0">
                             <p class="text-[9px] font-bold uppercase tracking-widest text-white/80">Figura 6</p>
                             <p class="font-display font-bold text-[13px] leading-tight truncate">De la investigación al impacto territorial verificable</p>
@@ -1209,7 +1200,7 @@
                     <div class="flex items-center gap-2 shrink-0">
                         <a href="ImpactoTerritorial.png" target="_blank" rel="noopener"
                            class="hidden md:inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider bg-white/15 hover:bg-white/25 text-white px-2.5 py-1 rounded-full transition-colors">
-                            <span class="iconify" data-icon="lucide:external-link" data-width="11"></span>
+                            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="11" height="11" viewBox="0 0 24 24" data-icon="lucide:external-link" data-width="11" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
                             Nueva pestaña
                         </a>
                         <button type="button" class="slide-modal__close" data-close-modal aria-label="Cerrar">×</button>
@@ -1368,7 +1359,7 @@
             <div class="slide-modal__content slide-modal__content--image">
                 <div class="slide-modal__header" style="background: linear-gradient(to right, #0d9488, #1e3a5f);">
                     <div class="flex items-center gap-2 min-w-0">
-                        <span class="iconify text-white shrink-0" data-icon="lucide:map-pin" data-width="20"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:map-pin" data-width="20" class="iconify text-white shrink-0 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></svg>
                         <div class="min-w-0">
                             <p class="text-[9px] font-bold uppercase tracking-widest text-white/80">Figura 6</p>
                             <p class="font-display font-bold text-[13px] leading-tight truncate">De la investigación al impacto territorial verificable</p>
@@ -1377,7 +1368,7 @@
                     <div class="flex items-center gap-2 shrink-0">
                         <a href="ImpactoTerritorial.png" target="_blank" rel="noopener"
                            class="hidden md:inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider bg-white/15 hover:bg-white/25 text-white px-2.5 py-1 rounded-full transition-colors">
-                            <span class="iconify" data-icon="lucide:external-link" data-width="11"></span>
+                            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="11" height="11" viewBox="0 0 24 24" data-icon="lucide:external-link" data-width="11" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
                             Nueva pestaña
                         </a>
                         <button type="button" class="slide-modal__close" data-close-modal aria-label="Cerrar">×</button>
@@ -1535,7 +1526,7 @@
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-3 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-orange animate-pulse" data-icon="lucide:table" data-width="32"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:table" data-width="32" class="iconify text-unad-orange animate-pulse iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M3 15h18"/></g></svg>
                     11. Matriz de trazabilidad de evidencias
                 </h2>
             </div>
@@ -1572,11 +1563,11 @@
 
             <div class="grid grid-cols-2 gap-4 mt-3 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Verificar que cada afirmación tenga respaldo documental localizable.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Matriz consolidada con referencias cruzadas del Documento Maestro.</p>
                 </div>
             </div>
@@ -1593,12 +1584,12 @@
                 <span class="gsap-reveal mv-mascota">
                     <img src="assets/mascotas/c5.png" alt="Programa de Medicina Veterinaria" onerror="this.parentNode.classList.add('is-vacia')">
                     <span class="mv-mascota__ico inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-unad-teal to-unad-navy text-white shadow-xl">
-                        <span class="iconify animate-pulse" data-icon="lucide:circle-check-big" data-width="44"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="44" height="44" viewBox="0 0 24 24" data-icon="lucide:circle-check-big" data-width="44" class="iconify animate-pulse iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11l3 3L22 4"/></g></svg>
                     </span>
                 </span>
 
                 <span class="gsap-reveal inline-flex items-center gap-2 rounded-full border border-unad-orange/40 bg-unad-orange/10 px-4 py-1.5 text-[11px] font-bold tracking-[0.2em] uppercase text-unad-orange">
-                    <span class="iconify" data-icon="lucide:flag" data-width="15"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="15" height="15" viewBox="0 0 24 24" data-icon="lucide:flag" data-width="15" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg>
                     Fin de la
                 </span>
 
@@ -1616,9 +1607,9 @@
                           font-display font-bold text-base md:text-lg shadow-xl
                           hover:shadow-2xl hover:-translate-y-1 hover:scale-[1.02]
                           transition-all duration-300">
-                    <span class="iconify shrink-0" data-icon="lucide:circle-check-big" data-width="24"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:circle-check-big" data-width="24" class="iconify shrink-0 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11l3 3L22 4"/></g></svg>
                     <span class="tracking-wide">Continuar a la Condición 6</span>
-                    <span class="iconify shrink-0 group-hover:translate-x-1.5 transition-transform duration-300" data-icon="lucide:arrow-right" data-width="22"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:arrow-right" data-width="22" class="iconify shrink-0 group-hover:translate-x-1.5 transition-transform duration-300 iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></svg>
                 </a>
 
                 <div class="gsap-reveal flex flex-wrap items-center justify-center gap-3 mt-2 text-xs">
@@ -1627,7 +1618,7 @@
                               bg-white/60 dark:bg-white/5 text-unad-teal dark:text-unad-base
                               hover:bg-unad-teal hover:text-white hover:border-unad-teal
                               transition-all duration-200 font-semibold">
-                        <span class="iconify" data-icon="lucide:home" data-width="15"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="15" height="15" viewBox="0 0 24 24" data-icon="lucide:home" data-width="15" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g></svg>
                         Volver al inicio
                     </a>
                     <a href="malla-academica.html"
@@ -1635,7 +1626,7 @@
                               bg-white/60 dark:bg-white/5 text-unad-teal dark:text-unad-base
                               hover:bg-unad-teal hover:text-white hover:border-unad-teal
                               transition-all duration-200 font-semibold">
-                        <span class="iconify" data-icon="lucide:grid-3x3" data-width="15"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="15" height="15" viewBox="0 0 24 24" data-icon="lucide:grid-3x3" data-width="15" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M3 15h18M9 3v18m6-18v18"/></g></svg>
                         Ver malla académica
                     </a>
                     <button type="button" id="restart-btn"
@@ -1643,7 +1634,7 @@
                                    bg-unad-orange/10 text-unad-orange
                                    hover:bg-unad-orange hover:text-white hover:border-unad-orange
                                    transition-all duration-200 font-semibold">
-                        <span class="iconify" data-icon="lucide:rotate-ccw" data-width="15"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="15" height="15" viewBox="0 0 24 24" data-icon="lucide:rotate-ccw" data-width="15" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9a9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></g></svg>
                         Repetir presentación
                     </button>
                 </div>
@@ -1816,7 +1807,7 @@ document.querySelectorAll('.slide').forEach(slide => {
 });
 </script>
 
-<script src="js/c5-visual.js?v=5" defer></script>
-<script src="js/ajuste-pantalla.js?v=5" defer></script>
+<script src="js/c5-visual.js?v=6" defer></script>
+<script src="js/ajuste-pantalla.js?v=6" defer></script>
 </body>
 </html>

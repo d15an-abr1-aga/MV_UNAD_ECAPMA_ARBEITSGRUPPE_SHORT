@@ -38,7 +38,7 @@
 .np3 .np3-src{margin-top:.6rem!important;font-size:.74em!important;color:#6b7f85}
 @media (max-height:900px){.np3{font-size:clamp(.72rem,.58rem + .3vw,.86rem)}.np3-ph{aspect-ratio:16/5.4}.np3-body{gap:.45rem;padding:.7rem .9rem .8rem}.np3-nip{padding:.6rem .9rem}}
 @media (max-width:1000px){.np3-grid{grid-template-columns:1fr}.np3-links{display:none}.np3-nip{margin-bottom:.8rem}}
-@media (prefers-reduced-motion:reduce){.np3-f.is-on img{animation:none}.np3-f{transition:none}}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .np3-f.is-on img {animation:none} html.anim-off .np3-f {transition:none}
 .dark .np3{--card:#0f2c36;--line:#24505c;color:#E4ECEE}
 .dark .np3 .np3-h{color:#fff}
 .dark .np3-man{background:color-mix(in srgb,var(--c) 20%,#0f2c36)}

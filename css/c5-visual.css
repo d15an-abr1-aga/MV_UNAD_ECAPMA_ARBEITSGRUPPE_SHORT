@@ -371,11 +371,7 @@
     .v5-ring { height: 13.5rem; }
     .v5-kpi__v { font-size: 2.4rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-    .v5 *, .v5 *::before, .v5 *::after { animation: none !important; transition: none !important; }
-    .v5-in { opacity: 1; transform: none; }
-    .v5-catbar span, .v5-dedc__bar span, .v5-phasebar span { transform: none; }
-}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .v5 *, html.anim-off .v5 *::before, html.anim-off .v5 *::after { animation: none !important; transition: none !important; } html.anim-off .v5-in { opacity: 1; transform: none; } html.anim-off .v5-catbar span, html.anim-off .v5-dedc__bar span, html.anim-off .v5-phasebar span { transform: none; }
 
 /* =====================================================================
    S11 · PUENTE «DE LA INVESTIGACIÓN AL IMPACTO TERRITORIAL» (Figura 6)

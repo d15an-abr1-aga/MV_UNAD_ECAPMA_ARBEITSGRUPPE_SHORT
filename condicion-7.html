@@ -2,14 +2,14 @@
 <html lang="es" class="light">
 <head>
 <meta charset="UTF-8" />
+<script>/* a-prueba · respaldo: si el motor de diapositivas no arranca, se muestran todas una debajo de otra */(function(){var d=document.documentElement;try{if(localStorage.getItem('mv-anim-off'))d.classList.add('anim-off')}catch(e){}window.addEventListener('load',function(){setTimeout(function(){var s=document.querySelectorAll('.slide');if(!s.length)return;for(var i=0;i<s.length;i++){var c=getComputedStyle(s[i]);if(c.visibility!=='hidden'&&+c.opacity>0)return}d.classList.add('modo-lista')},3000)})})();</script>
+<script src="js/a-prueba.js?v=2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<script src="js/guarda-scroll.js?v=5"></script>
+<script src="js/guarda-scroll.js?v=6"></script>
 <title>Condición 7 · Profesores</title>
 <meta name="description" content="Condición 7: Profesores del programa de Medicina Veterinaria - UNAD" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/ajuste-pantalla.css?v=5" /> 
+<link rel="stylesheet" href="css/vendor/fuentes.css?v=2" />
+<link rel="stylesheet" href="css/ajuste-pantalla.css?v=6" /> 
 
 <script>
   (function () {
@@ -22,35 +22,16 @@
   })();
 </script>
 
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
-        darkMode: 'class',
-        theme: {
-            extend: {
-                colors: {
-                    unad: {
-                        teal: '#00445B', navy: '#01333F', green: '#035B3B',
-                        orange: '#D26714', base: '#EAEAEA', darkbg: '#0a1922'
-                    }
-                },
-                fontFamily: {
-                    sans: ['Inter', 'sans-serif'],
-                    display: ['Montserrat', 'sans-serif'],
-                }
-            }
-        }
-    }
-</script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Observer.min.js"></script>
-<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<script src="js/vendor/gsap.min.js?v=2"></script>
+<script src="js/vendor/Observer.min.js?v=2"></script>
+<script src="js/vendor/gsap-respaldo.js?v=2"></script>
+<script src="js/vendor/iconos.js?v=2"></script>
 
-<link rel="stylesheet" href="css/nav.css" />
-<link rel="stylesheet" href="css/c5-visual.css?v=5" />
-<link rel="stylesheet" href="css/c7-visual.css?v=1" />
-<script src="js/nav.js" defer></script>
+<link rel="stylesheet" href="css/nav.css?v=2" />
+<link rel="stylesheet" href="css/c5-visual.css?v=6" />
+<link rel="stylesheet" href="css/c7-visual.css?v=2" />
+<script src="js/nav.js?v=2" defer></script>
 
 <style>
     body {
@@ -323,15 +304,29 @@
 
 </style>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/fondo-unad.css?v=6" />
-<link rel="stylesheet" href="css/ocultar-par.css?v=1" />
-<link rel="stylesheet" href="css/portada.css?v=1" />
-<link rel="stylesheet" href="css/c7-perfil.css?v=1" />
+<!-- fuentes locales: css/vendor/fuentes.css -->
+<link rel="stylesheet" href="css/fondo-unad.css?v=7" />
+<link rel="stylesheet" href="css/ocultar-par.css?v=2" />
+<link rel="stylesheet" href="css/portada.css?v=2" />
+<link rel="stylesheet" href="css/c7-perfil.css?v=2" />
+<link rel="stylesheet" href="css/a-prueba.css?v=2" />
+<noscript><style>html → si el motor de diapositivas no arrancó, se ven todas una debajo de otra.
+   No cambia nada del diseño mientras todo funcione normalmente. */
+
+/* Tecla A: apagar animaciones */
+html.anim-off *, html.anim-off *::before, html.anim-off *::after {
+  animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important;
+} html, html body { height: auto !important; overflow: auto !important; } html .slider-container { position: static !important; height: auto !important; width: auto !important; } html .slide {
+  position: relative !important; inset: auto !important; visibility: visible !important; opacity: 1 !important;
+  transform: none !important; height: auto !important; min-height: 100vh; width: 100% !important; display: flex !important;
+} html .glass-panel { height: auto !important; min-height: calc(100vh - 4.8rem); } html .gsap-reveal, html .v5-in { opacity: 1 !important; visibility: visible !important; transform: none !important; } html #side-nav, html #dot-container, html .sidenav-dots, html #restart-btn { display: none !important; }</style></noscript>
+<!-- Tailwind compilado (antes cdn.tailwindcss.com); va al final del head, como lo ponía el CDN -->
+<link rel="stylesheet" href="css/vendor/tailwind.css?v=2" />
 </head>
 <body>
+<p class="a-prueba-aviso a-prueba-aviso--motor" role="alert" style="display:none">Las animaciones de esta presentación no pudieron iniciar en este equipo. Se muestran todas las diapositivas una debajo de otra.</p>
+<noscript><p class="a-prueba-aviso" role="alert">JavaScript está desactivado en este equipo. Se muestran todas las diapositivas una debajo de otra.</p></noscript>
 
 <!-- Lightbox Modal -->
 <div id="image-modal">
@@ -373,11 +368,11 @@
 
 <aside class="sidenav-dots" id="side-nav">
     <button class="nav-btn" id="btn-up" aria-label="Subir">
-        <span class="iconify text-unad-teal dark:text-white" data-icon="lucide:chevron-up" data-width="18"></span>
+        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:chevron-up" data-width="18" class="iconify text-unad-teal dark:text-white iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m18 15l-6-6l-6 6"/></svg>
     </button>
     <div id="dot-container" class="flex flex-col gap-1.5 py-1"></div>
     <button class="nav-btn" id="btn-down" aria-label="Bajar">
-        <span class="iconify text-unad-teal dark:text-white" data-icon="lucide:chevron-down" data-width="18"></span>
+        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:chevron-down" data-width="18" class="iconify text-unad-teal dark:text-white iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg>
     </button>
 </aside>
 
@@ -388,27 +383,27 @@
         <div class="glass-panel mv-portada">
             <div class="mv-portada__info">
             <span class="gsap-reveal px-4 py-1.5 rounded-full bg-unad-orange text-white text-xs font-bold uppercase tracking-wider mb-6 flex items-center gap-2 shadow-sm">
-                <span class="iconify animate-pulse" data-icon="lucide:users" data-width="16"></span> C7
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:users" data-width="16" class="iconify animate-pulse iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></svg> C7
             </span>
             <h1 class="gsap-reveal text-4xl md:text-6xl font-display font-bold text-unad-teal dark:text-white mb-8">Condición 7. Profesores</h1>
 
             <div class="gsap-reveal grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl text-left bg-white/60 dark:bg-black/40 p-8 rounded-2xl border border-unad-teal/10 shadow-sm w-full">
                 <div class="flex items-start gap-4">
-                    <span class="iconify text-unad-teal mt-1 shrink-0" data-icon="lucide:graduation-cap" data-width="24"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:graduation-cap" data-width="24" class="iconify text-unad-teal mt-1 shrink-0 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></g></svg>
                     <div>
                         <span class="block text-xs font-bold text-gray-500 uppercase">Programa:</span>
                         <span class="font-semibold text-base dark:text-gray-200">Medicina Veterinaria (ECAPMA - UNAD)</span>
                     </div>
                 </div>
                 <div class="flex items-start gap-4">
-                    <span class="iconify text-unad-orange mt-1 shrink-0" data-icon="lucide:scale" data-width="24"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:scale" data-width="24" class="iconify text-unad-orange mt-1 shrink-0 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 3v18m7-13l3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2a17 17 0 0 0 8 2h1M5 8l3 8a5 5 0 0 1-6 0zV7m2 14h10"/></g></svg>
                     <div>
                         <span class="block text-xs font-bold text-gray-500 uppercase">Marco Normativo:</span>
                         <span class="font-semibold text-base dark:text-gray-200">Decreto 1075 de 2015 y 1330 de 2019</span>
                     </div>
                 </div>
                 <div class="col-span-1 md:col-span-2 flex items-start gap-4 mt-2">
-                    <span class="iconify text-unad-green mt-1 shrink-0" data-icon="lucide:target" data-width="24"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:target" data-width="24" class="iconify text-unad-green mt-1 shrink-0 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></g></svg>
                     <div>
                         <span class="block text-xs font-bold text-gray-500 uppercase">Objetivo del Componente:</span>
                         <span class="font-medium text-base dark:text-gray-200 leading-relaxed">Garantizar un cuerpo docente idóneo para las funciones sustantivas de docencia, investigación y proyección social, en el marco del modelo pedagógico de la UNAD.</span>
@@ -426,7 +421,7 @@
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal" data-icon="lucide:landmark" data-width="32"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:landmark" data-width="32" class="iconify text-unad-teal iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 18v-7m1.119-8.795a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949zM14 18v-7m4 7v-7M3 22h18M6 18v-7"/></svg>
                     Políticas Institucionales y Reglamento Docente
                 </h2>
             </div>
@@ -435,32 +430,32 @@
                     <div class="v7-pol">
                         <div class="v7-pol__grid">
                         <article class="v5-tile v7-tile v7-tile--unad v5-in">
-                            <span class="v5-tile__ico"><span class="iconify" data-icon="lucide:gavel" data-width="24"></span></span>
+                            <span class="v5-tile__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:gavel" data-width="24" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m14 13l-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381M16 16l6-6m-.5.5l-8-8M8 8l6-6M8.5 7.5l8 8"/></svg></span>
                             <h3 class="v5-h">Estatuto Docente</h3>
                             <span class="v7-tag">Acuerdo 009 de 2006</span>
                             <p class="v5-b">Define tipos de vinculación (Carrera, Ocasional y Cátedra), derechos, deberes y evaluación.</p>
                         </article>
                         <article class="v5-tile v7-tile v7-tile--green v5-in">
-                            <span class="v5-tile__ico"><span class="iconify" data-icon="lucide:book-open" data-width="24"></span></span>
+                            <span class="v5-tile__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:book-open" data-width="24" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v16m8.001-2A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2a5 5 0 0 1 4-2z"/></svg></span>
                             <h3 class="v5-h">Estatuto Académico</h3>
                             <span class="v7-tag">Acuerdo 029 de 2020</span>
                             <p class="v5-b">Establece los roles y responsabilidades de todos los actores académicos del programa.</p>
                         </article>
                         <article class="v5-tile v7-tile v7-tile--ink v5-in">
-                            <span class="v5-tile__ico"><span class="iconify" data-icon="lucide:file-check" data-width="24"></span></span>
+                            <span class="v5-tile__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:file-check" data-width="24" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M9 15l2 2l4-4"/></g></svg></span>
                             <h3 class="v5-h">Reglamento Académico</h3>
                             <span class="v7-tag">Acuerdo 015 de 2006</span>
                             <p class="v5-b">Regula la selección y funciones del personal académico de manera rigurosa.</p>
                         </article>
                         <article class="v5-tile v7-tile v7-tile--orange v5-in">
-                            <span class="v5-tile__ico"><span class="iconify" data-icon="lucide:users" data-width="24"></span></span>
+                            <span class="v5-tile__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:users" data-width="24" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></svg></span>
                             <h3 class="v5-h">Acompañamiento Docente</h3>
                             
                             <p class="v5-b">Documento que detalla cómo el docente atiende las funciones sustantivas según su vinculación y formación integral.</p>
                         </article>
                         </div>
                         <div class="v5-banner v7-pol__band v5-in">
-                            <span class="v5-banner__ico"><span class="iconify" data-icon="lucide:settings" data-width="24"></span></span>
+                            <span class="v5-banner__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:settings" data-width="24" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0a2.34 2.34 0 0 0 3.319 1.915a2.34 2.34 0 0 1 2.33 4.033a2.34 2.34 0 0 0 0 3.831a2.34 2.34 0 0 1-2.33 4.033a2.34 2.34 0 0 0-3.319 1.915a2.34 2.34 0 0 1-4.659 0a2.34 2.34 0 0 0-3.32-1.915a2.34 2.34 0 0 1-2.33-4.033a2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></g></svg></span>
                             <div style="position:relative;z-index:1">
                                 <h3 class="v5-k">Gestión Centralizada</h3>
                                 <p class="v5-banner__t">La Vicerrectoría Académica (VIACI) y la Gerencia de Talento Humano administran la plataforma docente, asegurando la mejora continua institucional.</p>
@@ -472,11 +467,11 @@
 
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Existencia y aplicación de un marco normativo profesoral institucional.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Estatutos y reglamentos institucionales vigentes aplicados al programa.</p>
                 </div>
             </div>
@@ -489,7 +484,7 @@
         <!-- <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-orange" data-icon="lucide:user-cog" data-width="32"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:user-cog" data-width="32" class="iconify text-unad-orange iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 15H6a4 4 0 0 0-4 4v2m12.305-4.47l.923-.382m0-2.296l-.923-.383m2.547-1.241l-.383-.923m.383 6.467l-.383.924m2.679-6.468l.383-.923m-.001 7.391l-.382-.924m1.624-3.92l.924-.383m-.924 2.679l.924.383"/><circle cx="18" cy="15" r="3"/><circle cx="9" cy="7" r="4"/></g></svg>
                     Roles Profesorales en el Programa
                 </h2>
             </div>
@@ -499,21 +494,21 @@
                         <p class="v5-lead v5-in" style="text-align:center">La UNAD define roles específicos para responder a las necesidades particulares de nuestra modalidad virtual con componente práctico in situ:</p>
                         <div class="v7-roles__grid">
                             <article class="v7-role v7-role--unad v5-in">
-                                <div class="v7-role__top"><span class="v7-role__n">1</span><span class="v7-role__ico"><span class="iconify" data-icon="lucide:briefcase" data-width="34"></span></span></div>
+                                <div class="v7-role__top"><span class="v7-role__n">1</span><span class="v7-role__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="34" height="34" viewBox="0 0 24 24" data-icon="lucide:briefcase" data-width="34" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></g></svg></span></div>
                                 <div class="v7-role__body">
                                     <h3 class="v5-h">Docente Director de Curso</h3>
                                     <p class="v5-b">Diseña contenidos, ruta metodológica y actividades académicas. Es el perfil más calificado en el área disciplinar respectiva.</p>
                                 </div>
                             </article>
                             <article class="v7-role v7-role--orange v5-in">
-                                <div class="v7-role__top"><span class="v7-role__n">2</span><span class="v7-role__ico"><span class="iconify" data-icon="lucide:laptop-2" data-width="34"></span></span></div>
+                                <div class="v7-role__top"><span class="v7-role__n">2</span><span class="v7-role__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="34" height="34" viewBox="0 0 24 24" data-icon="lucide:laptop-2" data-width="34" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="12" x="3" y="4" rx="2" ry="2"/><path d="M2 20h20"/></g></svg></span></div>
                                 <div class="v7-role__body">
                                     <h3 class="v5-h">Docente Tutor</h3>
                                     <p class="v5-b">Realiza acompañamiento sincrónico y asincrónico, seguimiento académico permanente y estrategias para la permanencia estudiantil.</p>
                                 </div>
                             </article>
                             <article class="v7-role v7-role--green v5-in">
-                                <div class="v7-role__top"><span class="v7-role__n">3</span><span class="v7-role__ico"><span class="iconify" data-icon="lucide:microscope" data-width="34"></span></span></div>
+                                <div class="v7-role__top"><span class="v7-role__n">3</span><span class="v7-role__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="34" height="34" viewBox="0 0 24 24" data-icon="lucide:microscope" data-width="34" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18h8M3 22h18m-7 0a7 7 0 1 0 0-14h-1m-4 6h2m-2-2a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Zm3-6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></span></div>
                                 <div class="v7-role__body">
                                     <h3 class="v5-h">Tutor Componente Práctico</h3>
                                     <p class="v5-b">Ejecuta actividades <em>in situ</em> (laboratorios, clínicas, campo) esenciales para el desarrollo de habilidades aplicadas (el saber hacer).</p>
@@ -521,7 +516,7 @@
                             </article>
                         </div>
                         <div class="v5-banner v7-band v5-in">
-                            <span class="v5-banner__ico"><span class="iconify" data-icon="lucide:check-circle" data-width="24"></span></span>
+                            <span class="v5-banner__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:check-circle" data-width="24" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11l3 3L22 4"/></g></svg></span>
                             <div style="position:relative;z-index:1">
                                 <h3 class="v5-k">Conclusión</h3>
                                 <p class="v5-banner__t">Esta estructura garantiza un acompañamiento integral y flexible, asegurando la calidad educativa para los estudiantes de Medicina Veterinaria en todo el país.</p>
@@ -533,11 +528,11 @@
 
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Claridad en los roles docentes adaptados a la modalidad virtual.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Estatuto Académico y lineamientos del modelo pedagógico UNAD.</p>
                 </div>
             </div>
@@ -550,7 +545,7 @@
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal" data-icon="lucide:file-signature" data-width="32"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:file-signature" data-width="32" class="iconify text-unad-teal iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004zm.123-5.776A1 1 0 0 1 14 7V2"/><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516M8 18h1"/></g></svg>
                     Vinculación, requisitos y perfiles requeridos
                 </h2>
             </div>
@@ -558,7 +553,7 @@
                 <div class="v5 v7 my-auto">
                     <div class="v7-mod2">
                         <div class="v5-card v7-box v5-in">
-                            <div class="v7-box__h"><span class="v5-ico" style="background:#D26714;color:#fff"><span class="iconify" data-icon="lucide:network" data-width="20"></span></span><div><h3 class="v5-h">Tipos de vinculación</h3><p class="v5-k">Acuerdo 009 de 2006</p></div></div>
+                            <div class="v7-box__h"><span class="v5-ico" style="background:#D26714;color:#fff"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:network" data-width="20" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="6" height="6" x="16" y="16" rx="1"/><rect width="6" height="6" x="2" y="16" rx="1"/><rect width="6" height="6" x="9" y="2" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3m-7-4V8"/></g></svg></span><div><h3 class="v5-h">Tipos de vinculación</h3><p class="v5-k">Acuerdo 009 de 2006</p></div></div>
                             <ul class="v7-list">
                                 <li><i style="background:#00445B"></i><span class="v5-b"><strong>Carrera docente:</strong> concurso público de méritos.</span></li>
                                 <li><i style="background:#035B3B"></i><span class="v5-b"><strong>Ocasional:</strong> vinculación directa mediante resolución.</span></li>
@@ -566,15 +561,15 @@
                             </ul>
                         </div>
                         <div class="v5-card v7-box v5-in">
-                            <div class="v7-box__h"><span class="v5-ico" style="background:#035B3B;color:#fff"><span class="iconify" data-icon="lucide:clipboard-check" data-width="20"></span></span><h3 class="v5-h">Requisitos para la docencia</h3></div>
+                            <div class="v7-box__h"><span class="v5-ico" style="background:#035B3B;color:#fff"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:clipboard-check" data-width="20" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14l2 2l4-4"/></g></svg></span><h3 class="v5-h">Requisitos para la docencia</h3></div>
                             <ul class="v7-list v7-list--check">
-                                <li><span class="iconify" data-icon="lucide:check" data-width="16"></span><span class="v5-b"><strong>Título profesional</strong> acorde a las áreas disciplinares del programa.</span></li>
-                                <li><span class="iconify" data-icon="lucide:check" data-width="16"></span><span class="v5-b"><strong>Posgrado:</strong> mínimo especialización, maestría o doctorado.</span></li>
-                                <li><span class="iconify" data-icon="lucide:check" data-width="16"></span><span class="v5-b"><strong>Componente pedagógico:</strong> Diplomado de Formación de Formadores.</span></li>
+                                <li><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:check" data-width="16" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg><span class="v5-b"><strong>Título profesional</strong> acorde a las áreas disciplinares del programa.</span></li>
+                                <li><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:check" data-width="16" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg><span class="v5-b"><strong>Posgrado:</strong> mínimo especialización, maestría o doctorado.</span></li>
+                                <li><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:check" data-width="16" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg><span class="v5-b"><strong>Componente pedagógico:</strong> Diplomado de Formación de Formadores.</span></li>
                             </ul>
                         </div>
                         <div class="v5-card v7-box v7-perfil v5-in">
-                            <div class="v7-box__h"><span class="v5-ico" style="background:#00445B;color:#fff"><span class="iconify" data-icon="lucide:stethoscope" data-width="20"></span></span><h3 class="v5-h">Perfil profesoral requerido</h3></div>
+                            <div class="v7-box__h"><span class="v5-ico" style="background:#00445B;color:#fff"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:stethoscope" data-width="20" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 2v2M5 2v2m0-1H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></g></svg></span><h3 class="v5-h">Perfil profesoral requerido</h3></div>
                             <div class="v7-perfil__ops">
                                 <div class="v7-perfil__op"><b>MV</b><span>Médico Veterinario</span></div>
                                 <span class="v7-perfil__o">o</span>
@@ -595,11 +590,11 @@
 
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Transparencia en políticas de vinculación y exigencia de perfiles.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Acuerdo 009 de 2006; Tabla 7.8 y Anexo 7.8.1 (plan de vinculación).</p>
                 </div>
             </div>
@@ -618,7 +613,7 @@
         <!-- <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal" data-icon="lucide:laptop" data-width="32"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:laptop" data-width="32" class="iconify text-unad-teal iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2zm2.054 10.987H3.946"/></svg>
                     Formación y Cualificación Docente en TIC
                 </h2>
             </div>
@@ -628,22 +623,22 @@
                         <div class="v7-route__line" aria-hidden="true"><span></span></div>
                         <div class="v7-route__grid">
                             <article class="v7-route__st v7-route__st--unad v5-in">
-                                <span class="v7-route__ico"><span class="iconify" data-icon="lucide:shield-check" data-width="26"></span></span>
+                                <span class="v7-route__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:shield-check" data-width="26" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12l2 2l4-4"/></g></svg></span>
                                 <h3 class="v5-h">Política Institucional</h3>
                                 <p class="v5-b">La cualificación permanente en el uso de TIC es estratégica para los procesos de acreditación y pilar fundamental del modelo educativo (MHUS 5.0).</p>
                             </article>
                             <article class="v7-route__st v7-route__st--ink v5-in">
-                                <span class="v7-route__big" aria-hidden="true">14</span><span class="v7-route__ico"><span class="iconify" data-icon="lucide:library" data-width="26"></span></span>
+                                <span class="v7-route__big" aria-hidden="true">14</span><span class="v7-route__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:library" data-width="26" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 6l4 14M12 6v14M8 8v12M4 4v16"/></svg></span>
                                 <h3 class="v5-h">Formación de Formadores</h3>
                                 <p class="v5-b">Programa macro conformado por un conjunto de <strong>14 diplomados</strong> diseñados para fortalecer competencias pedagógicas, tecnológicas y comunicativas.</p>
                             </article>
                             <article class="v7-route__st v7-route__st--orange v5-in">
-                                <span class="v7-route__ico"><span class="iconify" data-icon="lucide:award" data-width="26"></span></span>
+                                <span class="v7-route__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:award" data-width="26" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m15.477 12.89l1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></g></svg></span>
                                 <h3 class="v5-h">Requisito Obligatorio</h3>
                                 <p class="v5-b">Para el ingreso, todos los docentes deben cursar y aprobar el <strong>Diplomado e-Mediador en Ambientes Virtuales de Aprendizaje (AVA)</strong>.</p>
                             </article>
                             <article class="v7-route__st v7-route__st--green v5-in">
-                                <span class="v7-route__ico"><span class="iconify" data-icon="lucide:trending-up" data-width="26"></span></span>
+                                <span class="v7-route__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="26" height="26" viewBox="0 0 24 24" data-icon="lucide:trending-up" data-width="26" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 7h6v6"/><path d="m22 7l-8.5 8.5l-5-5L2 17"/></g></svg></span>
                                 <h3 class="v5-h">Fortalecimiento Continuo</h3>
                                 <p class="v5-b">Acceso abierto y constante a diplomados especializados en áreas como Internacionalización del Currículo para mantener la actualización docente.</p>
                             </article>
@@ -654,11 +649,11 @@
 
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Cualificación específica docente acorde al modelo metodológico propuesto.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Certificados AVA y portafolio del programa "Formación de Formadores".</p>
                 </div>
             </div>
@@ -671,7 +666,7 @@
         <!-- <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal" data-icon="lucide:bar-chart-3" data-width="32"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:bar-chart-3" data-width="32" class="iconify text-unad-teal iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v18h18m-3-4V9m-5 8V5M8 17v-3"/></svg>
                     Seguimiento y Evaluación del Desempeño
                 </h2>
                 <span class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Clic en la imagen para ampliar</span>
@@ -680,17 +675,17 @@
                 <div class="v5 v7 my-auto">
                     <div class="v7-eval">
                         <div class="v5-col">
-                            <p class="v7-note v5-in"><span class="iconify" data-icon="lucide:scale" data-width="18"></span><span>Proceso regido por los <strong>Acuerdos 003 y 013 de 2011</strong> y gestionado mediante el Módulo MED.</span></p>
+                            <p class="v7-note v5-in"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:scale" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 3v18m7-13l3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2a17 17 0 0 0 8 2h1M5 8l3 8a5 5 0 0 1-6 0zV7m2 14h10"/></g></svg><span>Proceso regido por los <strong>Acuerdos 003 y 013 de 2011</strong> y gestionado mediante el Módulo MED.</span></p>
                             <div class="v5-card v5-in">
-                                <h3 class="v5-k" style="margin-bottom:.6rem"><span class="iconify" data-icon="lucide:refresh-cw" data-width="14"></span> Tres Momentos de Evaluación</h3>
+                                <h3 class="v5-k" style="margin-bottom:.6rem"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="14" height="14" viewBox="0 0 24 24" data-icon="lucide:refresh-cw" data-width="14" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9a9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5m5 4a9 9 0 0 1-9 9a9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g></svg> Tres Momentos de Evaluación</h3>
                                 <ol class="v7-moms">
-                                    <li class="v7-mom v7-mom--unad v5-in"><span class="v7-mom__ico"><span class="iconify" data-icon="lucide:user-check" data-width="20"></span></span><div><h4 class="v5-h">Autoevaluación</h4><p class="v5-b">El docente registra evidencias y autoevalúa el cumplimiento de su plan de trabajo.</p></div></li>
-                                    <li class="v7-mom v7-mom--orange v5-in"><span class="v7-mom__ico"><span class="iconify" data-icon="lucide:users" data-width="20"></span></span><div><h4 class="v5-h">Heteroevaluación</h4><p class="v5-b">Valoración directa por parte de los estudiantes (encuestas en plataforma).</p></div></li>
-                                    <li class="v7-mom v7-mom--green v5-in"><span class="v7-mom__ico"><span class="iconify" data-icon="lucide:landmark" data-width="20"></span></span><div><h4 class="v5-h">Coevaluación / Valoración Institucional</h4><p class="v5-b">Realizada por pares académicos y directivos (Decanos, Directores).</p></div></li>
+                                    <li class="v7-mom v7-mom--unad v5-in"><span class="v7-mom__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:user-check" data-width="20" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m16 11l2 2l4-4m-6 12v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></g></svg></span><div><h4 class="v5-h">Autoevaluación</h4><p class="v5-b">El docente registra evidencias y autoevalúa el cumplimiento de su plan de trabajo.</p></div></li>
+                                    <li class="v7-mom v7-mom--orange v5-in"><span class="v7-mom__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:users" data-width="20" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></svg></span><div><h4 class="v5-h">Heteroevaluación</h4><p class="v5-b">Valoración directa por parte de los estudiantes (encuestas en plataforma).</p></div></li>
+                                    <li class="v7-mom v7-mom--green v5-in"><span class="v7-mom__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:landmark" data-width="20" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 18v-7m1.119-8.795a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949zM14 18v-7m4 7v-7M3 22h18M6 18v-7"/></svg></span><div><h4 class="v5-h">Coevaluación / Valoración Institucional</h4><p class="v5-b">Realizada por pares académicos y directivos (Decanos, Directores).</p></div></li>
                                 </ol>
                             </div>
                             <div class="v7-comps v5-in">
-                                <span class="v7-comps__ico"><span class="iconify" data-icon="lucide:brain-circuit" data-width="24"></span></span>
+                                <span class="v7-comps__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:brain-circuit" data-width="24" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 13h4m-4 5h6a2 2 0 0 1 2 2v1M12 8h8m-8 1a4.17 4.17 0 0 1-3 4m7-5V5a2 2 0 0 1 2-2M6 18a4 4 0 0 1-2-7.465"/><path d="M6.004 5.125a4 4 0 0 0-2.526 5.77"/><path d="M6.294 6.294A3 3 0 1 1 12 5v13a4 4 0 1 1-7.967-.518"/><circle cx="16" cy="13" r=".5" fill="currentColor"/><circle cx="18" cy="3" r=".5" fill="currentColor"/><circle cx="20" cy="21" r=".5" fill="currentColor"/><circle cx="20" cy="8" r=".5" fill="currentColor"/></g></svg></span>
                                 <div>
                                     <h3 class="v5-h">Competencias Evaluadas</h3>
                                     <div class="v7-comps__list"><span class="v5-chip v7-cchip">Cognitiva</span><span class="v5-chip v7-cchip">comunicativa</span><span class="v5-chip v7-cchip">metodológica</span><span class="v5-chip v7-cchip">pedagógico-didáctica</span><span class="v5-chip v7-cchip">socioafectiva</span><span class="v5-chip v7-cchip">tecnológica</span></div>
@@ -700,7 +695,7 @@
                         <figure class="v7-fig v5-in">
                             <a href="Evaluacion_MED.png" class="lightbox-trigger v7-fig__a" title="Ampliar imagen">
                                 <img src="Evaluacion_MED.png" alt="Plataforma Módulo de Evaluación Docente (MED)">
-                                <span class="v7-fig__zoom"><span class="iconify" data-icon="lucide:maximize-2" data-width="14"></span> Ampliar</span>
+                                <span class="v7-fig__zoom"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="14" height="14" viewBox="0 0 24 24" data-icon="lucide:maximize-2" data-width="14" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 3h6v6m0-6l-7 7M3 21l7-7m-1 7H3v-6"/></svg> Ampliar</span>
                             </a>
                             <figcaption class="v5-s">Figura 3. Valoración del Módulo de Evaluación Docente MED, 2026</figcaption>
                         </figure>
@@ -710,11 +705,11 @@
 
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Mecanismos objetivos, sistemáticos y transparentes para evaluar el profesorado.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Demostración en vivo o capturas del Módulo MED en funcionamiento.</p>
                 </div>
             </div>
@@ -730,7 +725,7 @@
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal" data-icon="lucide:pie-chart" data-width="32"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:pie-chart" data-width="32" class="iconify text-unad-teal iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></g></svg>
                     Composición y Cualificación de la Planta Docente
                 </h2>
                 <span class="bg-unad-teal text-white px-3 py-1 text-xs rounded-full font-bold uppercase tracking-wider">Corte 2026</span>
@@ -790,11 +785,11 @@
 
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Composición profesoral suficiente en cantidad, dedicación y nivel formativo.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Matriz SNIES de docentes, hojas de vida y títulos verificables.</p>
                 </div>
             </div>
@@ -807,7 +802,7 @@
         <!-- <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
-                    <span class="iconify text-unad-teal" data-icon="lucide:anchor" data-width="32"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:anchor" data-width="32" class="iconify text-unad-teal iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 6v16m7-9l2-1a9 9 0 0 1-18 0l2 1m4-2h6"/><circle cx="12" cy="4" r="2"/></g></svg>
                     Estrategias para la Permanencia y Vinculación
                 </h2>
             </div>
@@ -815,33 +810,33 @@
                 <div class="v5 v7 my-auto">
                     <div class="v7-perm">
                         <article class="v7-perm__c v7-perm__c--a v7-perm__c--unad v5-in">
-                            <span class="v7-perm__ico"><span class="iconify" data-icon="lucide:heart-handshake" data-width="24"></span></span>
+                            <span class="v7-perm__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:heart-handshake" data-width="24" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676a.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052a2.12 2.12 0 0 0-.004-3a2.124 2.124 0 1 0 3-3a2.124 2.124 0 0 0 3.004 0a2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0a2 2 0 0 1 0-2.828l2.823-2.762"/></svg></span>
                             <div><h3 class="v5-h">Centro COACH</h3><p class="v5-b">Dependencia creada para acompañar, orientar la cualificación y procurar el desarrollo integral y socioafectivo del talento humano unadista.</p></div>
                         </article>
                         <article class="v7-perm__c v7-perm__c--b v7-perm__c--orange v5-in">
-                            <span class="v7-perm__ico"><span class="iconify" data-icon="lucide:coins" data-width="24"></span></span>
+                            <span class="v7-perm__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:coins" data-width="24" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48M15 6h1v4"/><path d="m6.134 14.768l.866-.5l2 3.464"/><circle cx="16" cy="8" r="6"/></g></svg></span>
                             <div><h3 class="v5-h">Apoyo Económico</h3><p class="v5-b">La Escuela ECAPMA cuenta con el respaldo directivo y el presupuesto asegurado plurianual para garantizar la continuidad de la vinculación docente.</p></div>
                         </article>
                         <article class="v7-perm__c v7-perm__c--c v7-perm__c--green v5-in">
-                            <span class="v7-perm__ico"><span class="iconify" data-icon="lucide:map-pin" data-width="24"></span></span>
+                            <span class="v7-perm__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:map-pin" data-width="24" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></svg></span>
                             <div><h3 class="v5-h">Proyección Territorial</h3><p class="v5-b">Política de vincular planta docente adicional con perfil técnico (MV, MVZ) arraigada en las diferentes regiones para suplir las necesidades del NIP localmente.</p></div>
                         </article>
                         <article class="v7-perm__c v7-perm__c--d v7-perm__c--ink v5-in">
-                            <span class="v7-perm__ico"><span class="iconify" data-icon="lucide:scale" data-width="24"></span></span>
+                            <span class="v7-perm__ico"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:scale" data-width="24" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 3v18m7-13l3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2a17 17 0 0 0 8 2h1M5 8l3 8a5 5 0 0 1-6 0zV7m2 14h10"/></g></svg></span>
                             <div><h3 class="v5-h">Seguridad Normativa</h3><p class="v5-b">Las políticas de permanencia y estabilidad se rigen de manera estricta por el Estatuto Docente y el Plan de Desarrollo Institucional 2023-2032.</p></div>
                         </article>
-                        <div class="v7-perm__hub" aria-hidden="true"><span class="v7-perm__ring"></span><span class="v7-perm__core"><span class="iconify" data-icon="lucide:anchor" data-width="44"></span></span></div>
+                        <div class="v7-perm__hub" aria-hidden="true"><span class="v7-perm__ring"></span><span class="v7-perm__core"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="44" height="44" viewBox="0 0 24 24" data-icon="lucide:anchor" data-width="44" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 6v16m7-9l2-1a9 9 0 0 1-18 0l2 1m4-2h6"/><circle cx="12" cy="4" r="2"/></g></svg></span></div>
                     </div>
                 </div>
             </div>
 
             <div class="grid grid-cols-2 gap-4 mt-4 shrink-0 gsap-reveal">
                 <div class="bg-unad-orange/10 border-l-4 border-unad-orange p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:alert-circle" data-width="18"></span> Criterio del Par Académico</h4>
+                    <h4 class="font-bold text-unad-orange mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:alert-circle" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></g></svg> Criterio del Par Académico</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Existencia de programas de bienestar y estrategias que eviten la alta rotación.</p>
                 </div>
                 <div class="bg-unad-green/10 border-l-4 border-unad-green p-3 rounded-r-lg">
-                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:check-circle-2" data-width="18"></span> Evidencia que Sustenta</h4>
+                    <h4 class="font-bold text-unad-green mb-1 flex items-center gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="18" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></svg> Evidencia que Sustenta</h4>
                     <p class="text-xs text-gray-700 dark:text-gray-300">Estructura del Centro COACH y documento de planeación presupuestal ECAPMA.</p>
                 </div>
             </div>
@@ -856,12 +851,12 @@
                 <span class="gsap-reveal mv-mascota">
                     <img src="assets/mascotas/c7.png" alt="Programa de Medicina Veterinaria" onerror="this.parentNode.classList.add('is-vacia')">
                     <span class="mv-mascota__ico inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-unad-teal to-unad-navy text-white shadow-xl">
-                        <span class="iconify animate-pulse" data-icon="lucide:circle-check-big" data-width="44"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="44" height="44" viewBox="0 0 24 24" data-icon="lucide:circle-check-big" data-width="44" class="iconify animate-pulse iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11l3 3L22 4"/></g></svg>
                     </span>
                 </span>
 
                 <span class="gsap-reveal inline-flex items-center gap-2 rounded-full border border-unad-orange/40 bg-unad-orange/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-unad-orange">
-                    <span class="iconify" data-icon="lucide:flag" data-width="15"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="15" height="15" viewBox="0 0 24 24" data-icon="lucide:flag" data-width="15" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg>
                     Fin de la
                 </span>
 
@@ -879,9 +874,9 @@
                           font-display font-bold text-base md:text-lg shadow-xl
                           hover:shadow-2xl hover:-translate-y-1 hover:scale-[1.02]
                           transition-all duration-300">
-                    <span class="iconify shrink-0" data-icon="lucide:circle-check-big" data-width="24"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:circle-check-big" data-width="24" class="iconify shrink-0 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11l3 3L22 4"/></g></svg>
                     <span class="tracking-wide">Continuar a la Condición 8</span>
-                    <span class="iconify shrink-0 group-hover:translate-x-1.5 transition-transform duration-300" data-icon="lucide:arrow-right" data-width="22"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="22" height="22" viewBox="0 0 24 24" data-icon="lucide:arrow-right" data-width="22" class="iconify shrink-0 group-hover:translate-x-1.5 transition-transform duration-300 iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></svg>
                 </a>
 
                 <div class="gsap-reveal flex flex-wrap items-center justify-center gap-3 mt-2 text-xs">
@@ -890,7 +885,7 @@
                               bg-white/60 dark:bg-white/5 text-unad-teal dark:text-unad-base
                               hover:bg-unad-teal hover:text-white hover:border-unad-teal
                               transition-all duration-200 font-semibold">
-                        <span class="iconify" data-icon="lucide:home" data-width="15"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="15" height="15" viewBox="0 0 24 24" data-icon="lucide:home" data-width="15" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g></svg>
                         Volver al inicio
                     </a>
                     <a href="malla-academica.html"
@@ -898,7 +893,7 @@
                               bg-white/60 dark:bg-white/5 text-unad-teal dark:text-unad-base
                               hover:bg-unad-teal hover:text-white hover:border-unad-teal
                               transition-all duration-200 font-semibold">
-                        <span class="iconify" data-icon="lucide:grid-3x3" data-width="15"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="15" height="15" viewBox="0 0 24 24" data-icon="lucide:grid-3x3" data-width="15" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M3 15h18M9 3v18m6-18v18"/></g></svg>
                         Ver malla académica
                     </a>
                     <button type="button" id="restart-btn"
@@ -906,7 +901,7 @@
                                    bg-unad-orange/10 text-unad-orange
                                    hover:bg-unad-orange hover:text-white hover:border-unad-orange
                                    transition-all duration-200 font-semibold">
-                        <span class="iconify" data-icon="lucide:rotate-ccw" data-width="15"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="15" height="15" viewBox="0 0 24 24" data-icon="lucide:rotate-ccw" data-width="15" class="iconify iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9a9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></g></svg>
                         Repetir presentación
                     </button>
                 </div>
@@ -1097,8 +1092,8 @@
         });
     })();
 </script>
-<script src="js/c5-visual.js?v=4" defer></script>
-<script src="js/c7-visual.js?v=1" defer></script>
-<script src="js/ajuste-pantalla.js?v=5" defer></script>
+<script src="js/c5-visual.js?v=5" defer></script>
+<script src="js/c7-visual.js?v=2" defer></script>
+<script src="js/ajuste-pantalla.js?v=6" defer></script>
 </body>
 </html>

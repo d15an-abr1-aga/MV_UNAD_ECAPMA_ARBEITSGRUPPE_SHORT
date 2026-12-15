@@ -142,7 +142,7 @@
 }
 /* en pantallas bajas se reduce para que el botón siga visible */
 @media (max-height: 760px) { .mv-mascota img { height: clamp(6rem, 24vh, 11rem); } }
-@media (prefers-reduced-motion: reduce) { .mv-mascota img { animation: none; } }
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .mv-mascota img { animation: none; }
 
 /* ---------- CIERRE: que nada se encime ----------
    El bloque del cierre es una columna flexible; la regla global

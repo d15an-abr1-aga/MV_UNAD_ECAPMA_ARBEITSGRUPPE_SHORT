@@ -35,7 +35,7 @@
     .v6-int--uni { grid-template-columns: 1fr; }
     .v6-int--uni .v6-orb, .v6-int--uni .v6-int__list, .v6-uni { grid-column: 1; grid-row: auto; }
 }
-@media (prefers-reduced-motion: reduce) { .v6-uni__c { animation: none !important; transition: none; } }
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .v6-uni__c { animation: none !important; transition: none; }
 
 /* pestañas: Universidades | Gremios y consejo */
 .v6-uni__tabs { display: flex; justify-content: center; gap: .35rem; margin-bottom: .4rem; }

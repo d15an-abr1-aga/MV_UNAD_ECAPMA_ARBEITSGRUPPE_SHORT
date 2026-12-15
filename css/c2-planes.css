@@ -29,7 +29,7 @@
 @keyframes pl2Hub{0%,100%{box-shadow:0 14px 26px -14px rgba(1,51,63,.8)}50%{box-shadow:0 14px 30px -10px rgba(210,103,20,.55)}}
 
 @media (max-width:1000px){.pl2-grid{grid-template-columns:1fr}.pl2-lines{display:none}.pl2-hub{margin-top:1rem}}
-@media (prefers-reduced-motion:reduce){.pl2-c,.pl2-c__ic,.pl2-ch li{transition:none}.pl2-lines path.is-on,.pl2-hub{animation:none}}
+/* Antes: @media (prefers-reduced-motion: reduce). Ahora se activa con la tecla A (html.anim-off). */ html.anim-off .pl2-c, html.anim-off .pl2-c__ic, html.anim-off .pl2-ch li {transition:none} html.anim-off .pl2-lines path.is-on, html.anim-off .pl2-hub {animation:none}
 .dark .pl2{--card:#0f2c36;--line:#24505c;color:#E4ECEE}
 .dark .pl2 .pl2-c__b{color:#C9D6DA}
 .dark .pl2-ch li{background:color-mix(in srgb,var(--c) 25%,#0f2c36);color:#fff}

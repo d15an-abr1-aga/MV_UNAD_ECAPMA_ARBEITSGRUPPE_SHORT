@@ -1,0 +1,35 @@
+/* a-prueba.css · Respaldo para que la presentación nunca quede vacía (15-dic-2026).
+   · html.anim-off  → animaciones apagadas con la tecla A (no depende de Windows).
+   · html.modo-lista → si el motor de diapositivas no arrancó, se ven todas una debajo de otra.
+   No cambia nada del diseño mientras todo funcione normalmente. */
+
+/* Tecla A: apagar animaciones */
+html.anim-off *, html.anim-off *::before, html.anim-off *::after {
+  animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important;
+}
+.a-prueba-toast {
+  position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 100000;
+  padding: .55rem 1rem; border-radius: 999px; background: rgba(1,51,63,.92); color: #fff;
+  font: 600 .85rem/1.2 Inter, system-ui, sans-serif; box-shadow: 0 10px 26px -12px rgba(0,0,0,.6);
+  pointer-events: none; opacity: 0; transition: opacity .25s;
+}
+.a-prueba-toast.is-on { opacity: 1; }
+
+/* Aviso del modo lista y de "sin JavaScript" */
+.a-prueba-aviso {
+  position: sticky; top: 0; z-index: 100000; margin: 0; padding: .7rem 1rem; text-align: center;
+  background: #D26714; color: #fff; font: 600 .95rem/1.4 Inter, system-ui, sans-serif;
+}
+html.modo-lista .a-prueba-aviso--motor { display: block !important; }
+
+/* Modo lista: todas las diapositivas visibles, una debajo de otra */
+html.modo-lista, html.modo-lista body { height: auto !important; overflow: auto !important; }
+html.modo-lista .slider-container { position: static !important; height: auto !important; width: auto !important; }
+html.modo-lista .slide {
+  position: relative !important; inset: auto !important; visibility: visible !important; opacity: 1 !important;
+  transform: none !important; height: auto !important; min-height: 100vh; width: 100% !important; display: flex !important;
+}
+html.modo-lista .glass-panel { height: auto !important; min-height: calc(100vh - 4.8rem); }
+html.modo-lista .gsap-reveal, html.modo-lista .v5-in { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+html.modo-lista #side-nav, html.modo-lista #dot-container, html.modo-lista .sidenav-dots, html.modo-lista #restart-btn { display: none !important; }
