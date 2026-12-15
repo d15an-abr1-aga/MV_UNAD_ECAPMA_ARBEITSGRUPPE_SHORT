@@ -726,11 +726,47 @@
     ══════════════════════════════════════════ -->
     <!-- Diapositiva "Red de Cursos" eliminada (ajustes 26-nov-2026) -->
 
-    <!-- ══════════════════════════════════════════════
-         16 · RED Y APOYOS ESPECIALIZADOS
-    ══════════════════════════════════════════ -->
-    <section class="slide" data-title="RED y Apoyos">
-        <!-- RECURSOS EDUCATIVOS DIGITALES Y APOYOS (redistribuida) · css/c5-visual.css + c6-visual.css + c8-visual.css + c8-galeria.css + c2-eco.css · js/c8-galeria.js + c2-eco.js (ajuste 05-dic-2026: galería de simuladores y Ecosistema UNAD 360°) -->
+<section class="slide" data-title="RED y Apoyos" data-fit-max="1.3">
+        <style>
+            /* RED y Apoyos · reorganizada con la proporción áurea (φ ≈ 1,618 : 1) · 15-dic-2026 · contenido sin cambios */
+            .v8x { --phi: 1.618; }
+            .v8x-grid { display: grid; grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+            .v8x-soft { display: flex; flex-direction: column; gap: .7rem; padding: 1rem 1.1rem; }
+            .v8x-soft > .v5-h { font-size: 1.15rem; margin: 0; }
+            .v8x-bento { display: grid; grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; gap: .6rem; height: clamp(19rem, 46vh, 27rem); }
+            .v8x-bento .v8-shot { height: 100%; border-radius: 16px; }
+            .v8x-bento .v8x-big { grid-row: 1 / span 2; }
+            .glass-panel .v8x-bento .v8-shot img { height: 100% !important; width: 100% !important; object-fit: cover !important; transition: transform .6s ease; }
+            .v8x-bento .v8x-big img { object-position: left center !important; }
+            .v8x-bento .v8-shot:hover img { transform: scale(1.04); }
+            .v8x-bento .v8-shot__cap { position: absolute; left: .6rem; bottom: .6rem; right: auto; padding: .4rem .75rem; text-align: left; color: #fff !important;
+                font: 800 .9rem/1.2 Montserrat, sans-serif; background: rgba(1,51,63,.9); border: 0; border-radius: 10px; box-shadow: 0 6px 16px -8px rgba(0,0,0,.6); }
+            .v8x-bento .v8x-big .v8-shot__cap { font-size: 1.05rem; background: #D26714; }
+            .v8x-bento .v8-fig__zoom { top: .6rem; right: .6rem; bottom: auto !important; }
+            .v8x-gal { display: block; }
+            .v8x-gal .v8g-btn { margin: 0; width: 100%; }
+            .v8x-soft > .v5-s { margin: 0; }
+            .v8x-side { display: flex; flex-direction: column; gap: .8rem; min-width: 0; }
+            .v8x-redbox { display: flex; flex-direction: column; gap: .45rem; }
+            .v8x-redbox .v8-kick2 { margin: 0; }
+            .v8x-reds { display: flex !important; flex-direction: column; gap: .45rem; }
+            .v8x-reds .v8-redc { display: grid !important; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: .75rem; align-items: center;
+                padding: .55rem .8rem !important; min-height: 0 !important; text-align: left !important; }
+            .v8x-reds .v8-redc .v8-redc__ico { grid-row: 1 / span 2; margin: 0 !important; width: 2.6rem; height: 2.6rem; }
+            .v8x-reds .v8-redc .v5-h { margin: 0 !important; font-size: .98rem; }
+            .v8x-reds .v8-redc .v5-b { margin: 0 !important; font-size: .82rem !important; line-height: 1.35 !important; }
+            .v8x-apc { flex: 1; display: flex; flex-direction: column; gap: .6rem; padding: .9rem 1rem; }
+            .v8x-apc > .v5-h { margin: 0; font-size: 1.05rem; }
+            .v8x-apc .v8-apls { display: grid !important; grid-template-columns: 1fr 1fr; gap: .45rem; margin: 0; }
+            .v8x-apc .v8-apl { margin: 0 !important; font-size: .8rem !important; line-height: 1.25 !important; padding: .5rem .6rem !important; }
+            .v8x-apc .v2e-card { margin-top: auto; }
+            .v8x-notes { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: .9rem 0; }
+            .v8x-notes .v5-s { margin: 0 !important; }
+            .v8x > .v5-banner { margin-top: 0; }
+            @media (max-width: 1100px) { .v8x-grid, .v8x-notes,  .v8x-bento { height: auto; grid-template-columns: 1fr 1fr; grid-template-rows: auto; } .v8x-bento .v8x-big { grid-column: 1 / -1; grid-row: auto; } }
+        </style>
+
+        <!-- RECURSOS EDUCATIVOS DIGITALES Y APOYOS (redistribuida) · css/c5-visual.css + c6-visual.css + c8-visual.css + c8-galeria.css + c2-eco.css · js/c8-galeria.js + c2-eco.js (ajuste 05-dic-2026: galería y Ecosistema UNAD 360°; 15-dic-2026: proporción áurea, simuladores protagonistas y 9 fotos en la galería) -->
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-3 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
@@ -740,22 +776,22 @@
                 <span class="bg-unad-teal text-white px-3 py-1 text-xs rounded-full font-bold uppercase tracking-wider">H-Medios</span>
             </div>
             <div class="min-h-0 overflow-y-auto custom-scroll gsap-reveal pr-2 flex flex-col" style="flex:1 1 auto">
-                <div class="v5 v6 v8 my-auto">
-                    <p class="v5-k v8-kick2 v5-in"><span class="iconify" data-icon="lucide:layers" data-width="16"></span> RED · Recursos Educativos Digitales</p>
-                    <div class="v8-reds"><article class="v8-redc v8-redc--teal v5-in"><span class="v8-redc__ico"><span class="iconify" data-icon="lucide:box" data-width="24"></span></span><h3 class="v5-h">OVA y OVI</h3><p class="v5-b">Objetos Virtuales de Aprendizaje e Información diseñados con estándares de accesibilidad (NTC 5854, WCAG 2.2).</p></article><article class="v8-redc v8-redc--orange v5-in"><span class="v8-redc__ico"><span class="iconify" data-icon="lucide:glasses" data-width="24"></span></span><h3 class="v5-h">Simuladores interactivos</h3><p class="v5-b">Realidad aumentada para prácticas preclínicas.</p></article><article class="v8-redc v8-redc--green v5-in"><span class="v8-redc__ico"><span class="iconify" data-icon="lucide:podcast" data-width="24"></span></span><h3 class="v5-h">Contenidos multimodales</h3><p class="v5-b">Podcasts, infografías, almacenados en el Repositorio Institucional (RI) bajo estándares SCORM/LTI.</p></article></div>
-                    <div class="v8-red2">
-                        <div class="v6-card v6-card--green v6-card--col v8-soft v5-in">
+                <div class="v5 v6 v8 v8x my-auto">
+                    <div class="v8x-grid">
+                        <!-- ── Parte mayor (φ): simuladores ── -->
+                        <div class="v6-card v6-card--green v6-card--col v8-soft v8x-soft v5-in">
                             <h3 class="v5-h"><span class="iconify" data-icon="lucide:monitor-cog" data-width="20"></span> Software y simuladores del Programa de Medicina Veterinaria</h3>
-                            <div class="v8-shots"><a href="SoftSIMVet.jpg" class="lightbox-trigger v8-shot" title="Ampliar imagen"><img src="SoftSIMVet.jpg" alt="Simulación de signos vitales para la educación veterinaria"><span class="v8-shot__cap">Simulación de signos vitales</span><span class="v8-fig__zoom"><span class="iconify" data-icon="lucide:maximize-2" data-width="14"></span></span></a><a href="SoftAnestesiaVirtual.jpg" class="lightbox-trigger v8-shot" title="Ampliar imagen"><img src="SoftAnestesiaVirtual.jpg" alt="Simulador de anestesia y monitoreo quirúrgico"><span class="v8-shot__cap">Anestesia y monitoreo quirúrgico</span><span class="v8-fig__zoom"><span class="iconify" data-icon="lucide:maximize-2" data-width="14"></span></span></a><a href="SoftClinicaVirtual.jpg" class="lightbox-trigger v8-shot" title="Ampliar imagen"><img src="SoftClinicaVirtual.jpg" alt="Clínica veterinaria virtual"><span class="v8-shot__cap">Clínica veterinaria virtual</span><span class="v8-fig__zoom"><span class="iconify" data-icon="lucide:maximize-2" data-width="14"></span></span></a></div>
-                            <button type="button" class="v8g-btn" data-v8g-open aria-haspopup="dialog"><span class="v8g-btn__ico"><span class="iconify" data-icon="lucide:images" data-width="22"></span></span><span class="v8g-btn__tx"><b>Galería de simuladores</b><small>Fotos de los simuladores del programa · <span data-v8g-count>0</span> fotos</small></span><span class="v8g-btn__go">Ver fotos <span class="iconify" data-icon="lucide:arrow-right" data-width="14"></span></span></button>
+                            <div class="v8x-bento"><a href="SoftSIMVet.jpg" class="lightbox-trigger v8-shot v8x-big" title="Ampliar imagen"><img src="SoftSIMVet.jpg" alt="Simulación de signos vitales para la educación veterinaria"><span class="v8-shot__cap">Simulación de signos vitales</span><span class="v8-fig__zoom"><span class="iconify" data-icon="lucide:maximize-2" data-width="14"></span></span></a><a href="SoftAnestesiaVirtual.jpg" class="lightbox-trigger v8-shot" title="Ampliar imagen"><img src="SoftAnestesiaVirtual.jpg" alt="Simulador de anestesia y monitoreo quirúrgico"><span class="v8-shot__cap">Anestesia y monitoreo quirúrgico</span><span class="v8-fig__zoom"><span class="iconify" data-icon="lucide:maximize-2" data-width="14"></span></span></a><a href="SoftClinicaVirtual.jpg" class="lightbox-trigger v8-shot" title="Ampliar imagen"><img src="SoftClinicaVirtual.jpg" alt="Clínica veterinaria virtual"><span class="v8-shot__cap">Clínica veterinaria virtual</span><span class="v8-fig__zoom"><span class="iconify" data-icon="lucide:maximize-2" data-width="14"></span></span></a></div>
+                            <div class="v8x-gal"><button type="button" class="v8g-btn" data-v8g-open aria-haspopup="dialog"><span class="v8g-btn__ico"><span class="iconify" data-icon="lucide:images" data-width="22"></span></span><span class="v8g-btn__tx"><b>Galería de simuladores</b><small>Fotos de los simuladores del programa · <span data-v8g-count>0</span> fotos</small></span><span class="v8g-btn__go">Ver fotos <span class="iconify" data-icon="lucide:arrow-right" data-width="14"></span></span></button></div>
                             <p class="v5-s">Fuente: Condición 8. Herramientas tecnológicas y simuladores especializados para Medicina Veterinaria.</p>
                         </div>
-                        <div class="v6-card v6-card--orange v6-card--col v8-apc v5-in">
-                            <h3 class="v5-h"><span class="iconify" data-icon="lucide:star" data-width="20"></span> Recursos de apoyo especializado</h3>
-                            <ul class="v8-apls"><li class="v8-apl"><span class="iconify" data-icon="lucide:file-search" data-width="18"></span><span>Turnitin · Originalidad</span></li><li class="v8-apl"><span class="iconify" data-icon="lucide:scan-face" data-width="18"></span><span>Proctoring · Reconocimiento facial</span></li><li class="v8-apl"><span class="iconify" data-icon="lucide:bot" data-width="18"></span><span>UNAD IA 360° · VictorIA y DoBot</span></li><li class="v8-apl"><span class="iconify" data-icon="lucide:accessibility" data-width="18"></span><span>JAWS · ZoomText · Magic</span></li></ul><p class="v5-s v8-ia"><strong>Acuerdo 039 de 2026 (CSU)</strong> · Política del Ecosistema de IA: inteligencia aumentada, supervisión humana, transparencia y protección de datos; el uso de IA se declara y la evaluación no se delega por completo en sistemas automatizados.</p><p class="v5-s v8-aulas"><strong>Aulas virtuales:</strong> los 13 cursos de los períodos I y II están en evaluación por la VIMEP; código y URL se asignan al acreditarse en OAI. Estarán disponibles antes de la visita de pares, con tutorial y credenciales.</p>
-                            <button type="button" class="v2e-card" data-v2e-open aria-haspopup="dialog"><span class="v2e-card__ring"><span class="iconify" data-icon="lucide:orbit" data-width="24"></span></span><span class="v2e-card__tx"><b>Ecosistema UNAD 360°</b><small>UNAD de segundo piso</small></span><span class="v2e-card__go">Ver aplicativos <span class="iconify" data-icon="lucide:arrow-right" data-width="14"></span></span></button>
+                        <!-- ── Parte menor (1): RED y apoyos ── -->
+                        <div class="v8x-side">
+                            <div class="v8x-redbox v5-in"><p class="v5-k v8-kick2 v5-in"><span class="iconify" data-icon="lucide:layers" data-width="16"></span> RED · Recursos Educativos Digitales</p><div class="v8-reds v8x-reds"><article class="v8-redc v8-redc--teal v5-in"><span class="v8-redc__ico"><span class="iconify" data-icon="lucide:box" data-width="24"></span></span><h3 class="v5-h">OVA y OVI</h3><p class="v5-b">Objetos Virtuales de Aprendizaje e Información diseñados con estándares de accesibilidad (NTC 5854, WCAG 2.2).</p></article><article class="v8-redc v8-redc--orange v5-in"><span class="v8-redc__ico"><span class="iconify" data-icon="lucide:glasses" data-width="24"></span></span><h3 class="v5-h">Simuladores interactivos</h3><p class="v5-b">Realidad aumentada para prácticas preclínicas.</p></article><article class="v8-redc v8-redc--green v5-in"><span class="v8-redc__ico"><span class="iconify" data-icon="lucide:podcast" data-width="24"></span></span><h3 class="v5-h">Contenidos multimodales</h3><p class="v5-b">Podcasts, infografías, almacenados en el Repositorio Institucional (RI) bajo estándares SCORM/LTI.</p></article></div></div>
+                            <div class="v6-card v6-card--orange v6-card--col v8-apc v8x-apc v5-in"><h3 class="v5-h"><span class="iconify" data-icon="lucide:star" data-width="20"></span> Recursos de apoyo especializado</h3><ul class="v8-apls"><li class="v8-apl"><span class="iconify" data-icon="lucide:file-search" data-width="18"></span><span>Turnitin · Originalidad</span></li><li class="v8-apl"><span class="iconify" data-icon="lucide:scan-face" data-width="18"></span><span>Proctoring · Reconocimiento facial</span></li><li class="v8-apl"><span class="iconify" data-icon="lucide:bot" data-width="18"></span><span>UNAD IA 360° · VictorIA y DoBot</span></li><li class="v8-apl"><span class="iconify" data-icon="lucide:accessibility" data-width="18"></span><span>JAWS · ZoomText · Magic</span></li></ul><button type="button" class="v2e-card" data-v2e-open aria-haspopup="dialog"><span class="v2e-card__ring"><span class="iconify" data-icon="lucide:orbit" data-width="24"></span></span><span class="v2e-card__tx"><b>Ecosistema UNAD 360°</b><small>UNAD de segundo piso</small></span><span class="v2e-card__go">Ver aplicativos <span class="iconify" data-icon="lucide:arrow-right" data-width="14"></span></span></button></div>
                         </div>
                     </div>
+                    <div class="v8x-notes v5-in"><p class="v5-s v8-ia"><strong>Acuerdo 039 de 2026 (CSU)</strong> · Política del Ecosistema de IA: inteligencia aumentada, supervisión humana, transparencia y protección de datos; el uso de IA se declara y la evaluación no se delega por completo en sistemas automatizados.</p><p class="v5-s v8-aulas"><strong>Aulas virtuales:</strong> los 13 cursos de los períodos I y II están en evaluación por la VIMEP; código y URL se asignan al acreditarse en OAI. Estarán disponibles antes de la visita de pares, con tutorial y credenciales.</p></div>
                     <div class="v5-banner v6-band v5-in"><span class="v5-banner__ico"><span class="iconify" data-icon="lucide:star" data-width="24"></span></span><div style="position:relative;z-index:1"><h3 class="v5-k">Idea clave</h3><p class="v5-banner__t">Los RED se diseñan con estándares de accesibilidad y multimodales que favorecen el aprendizaje veterinario y la inclusión educativa.</p></div></div>
                 </div>
             </div>
@@ -769,7 +805,13 @@
                     <figure class="v8g-f" data-cap="Simuladores físicos porcinos"><img src="assets/simuladores/sim-01.jpg" alt="Simuladores físicos porcinos" loading="lazy"></figure>
                     <figure class="v8g-f" data-cap="Simulador físico porcino · vista interna"><img src="assets/simuladores/sim-02.jpg" alt="Simulador físico porcino, vista interna" loading="lazy"></figure>
                     <figure class="v8g-f" data-cap="Simuladores de lechones"><img src="assets/simuladores/sim-03.jpg" alt="Simuladores de lechones" loading="lazy"></figure>
-                    <!-- <figure class="v8g-f" data-cap="Texto de la foto"><img src="assets/simuladores/sim-04.jpg" alt="Texto de la foto" loading="lazy"></figure> -->
+                    <figure class="v8g-f" data-cap="Simulador bovino de tamaño real"><img src="assets/simuladores/sim-04.jpg" alt="Simulador bovino de tamaño real" loading="lazy"></figure>
+                    <figure class="v8g-f" data-cap="Simuladores porcinos y modelos anatómicos"><img src="assets/simuladores/sim-05.jpg" alt="Simuladores porcinos y modelos anatómicos" loading="lazy"></figure>
+                    <figure class="v8g-f" data-cap="Simuladores porcinos · cerda y lechón"><img src="assets/simuladores/sim-06.jpg" alt="Simuladores porcinos · cerda y lechón" loading="lazy"></figure>
+                    <figure class="v8g-f" data-cap="Software de anatomía 3D · bovino"><img src="assets/simuladores/sim-07.jpg" alt="Software de anatomía 3D · bovino" loading="lazy"></figure>
+                    <figure class="v8g-f" data-cap="Software de anatomía 3D · equino"><img src="assets/simuladores/sim-08.jpg" alt="Software de anatomía 3D · equino" loading="lazy"></figure>
+                    <figure class="v8g-f" data-cap="Software de anatomía 3D · peces"><img src="assets/simuladores/sim-09.jpg" alt="Software de anatomía 3D · peces" loading="lazy"></figure>
+                    <!-- Para agregar otra: <figure class="v8g-f" data-cap="Texto de la foto"><img src="assets/simuladores/sim-10.jpg" alt="Texto de la foto" loading="lazy"></figure> -->
                     <button type="button" class="v8g-nav v8g-nav--p" data-v8g-prev aria-label="Foto anterior"><span class="iconify" data-icon="lucide:chevron-left" data-width="26"></span></button>
                     <button type="button" class="v8g-nav v8g-nav--n" data-v8g-next aria-label="Foto siguiente"><span class="iconify" data-icon="lucide:chevron-right" data-width="26"></span></button>
                     <span class="v8g-prog" aria-hidden="true"><i></i></span>

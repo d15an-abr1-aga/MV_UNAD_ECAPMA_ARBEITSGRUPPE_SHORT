@@ -601,9 +601,56 @@
         <script>document.addEventListener('keydown',function(e){if(e.key==='Escape'){var l=document.getElementById('ps6-lb');if(l)l.classList.remove('is-on');}});</script>
     </section>
 
-    <!-- 10. Internacionalización (imagen + 6 cards) -->
-    <section class="slide" data-title="Internacionalización">
-        <!-- INTERNACIONALIZACIÓN (la imagen Internacionalizacion.png no existía; infografía en código) · css/c5-visual.css + css/c6-visual.css + js/c6-visual.js (ajuste 27-nov-2026; contenido sin cambios) -->
+       <!-- 10. Internacionalización (órbita UNAD Global + 6 cards + franja de aliados) · ajuste 15-dic-2026:
+         · «Evidencia» y «Precisión institucional» se retiraron; entra «Pasantías internacionales» (mismo nodo de la órbita).
+         · Universidades y gremios se muestran a la vez en una franja ancha, con logos grandes y nombre completo.
+         Usa css/c5-visual.css + css/c6-visual.css + js/c6-visual.js (ya cargados). Ya no necesita js/c6-uni.js. -->
+    <section class="slide" data-title="Internacionalización" data-fit-max="1.35">
+        <style>
+            /* órbita con medidas propias: escala junto con el resto de la slide y nunca toca las tarjetas */
+            .v6x .v6-int { grid-template-columns: 19rem minmax(0, 1fr); gap: 1.6rem; align-items: center; }
+            .v6x .v6-orb { width: 15.5rem; margin: 1.6rem auto; }
+            .v6x .v6-orb__n { transform: rotate(var(--a)) translateX(6.35rem) rotate(calc(-1 * var(--a))); }
+            /* 5 tarjetas: 3 arriba y 2 abajo, sin huecos */
+            .v6x .v6-int__list { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .7rem; }
+            .v6x .v6-int__list > .v6-card { grid-column: span 2; padding: .85rem 1rem; align-items: flex-start; }
+            .v6x .v6-int__list > .v6-card:nth-child(n+4) { grid-column: span 3; }
+            .v6x .v6-int__list .v5-h { font-size: 1.04rem; margin-bottom: .2rem; }
+            .v6x .v6-int__list .v5-b { font-size: .88rem !important; line-height: 1.42 !important; }
+            .v6x .v5-lead { margin-bottom: .9rem; }
+            /* franja de aliados */
+            .v6-al { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3.2fr); gap: 1rem; margin-top: 1rem; }
+            .v6-al__grp { display: flex; flex-direction: column; position: relative; border-radius: 18px; padding: .85rem 1rem 1rem; background: #fff; border: 1px solid #E4DCCB;
+                box-shadow: 0 18px 34px -28px rgba(1,51,63,.6); border-top: 5px solid var(--gc); }
+            .v6-al__grp--u { --gc: #00445B; --gs: #E3F0F2; }
+            .v6-al__grp--g { --gc: #D26714; --gs: #FDF0E4; }
+            .v6-al__hd { display: flex; align-items: center; gap: .6rem; margin-bottom: .7rem; }
+            .v6-al__ico { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 12px; background: var(--gc); color: #fff; flex-shrink: 0; }
+            .v6-al__hd b { display: block; font: 800 1rem/1.2 Montserrat, sans-serif; color: var(--gc); }
+            .v6-al__hd small { display: block; font-size: .76rem; color: #55666a; }
+            .v6-al__n { margin-left: auto; font: 900 1.6rem/1 Montserrat, sans-serif; color: var(--gc); opacity: .85; }
+            .v6-al__row { flex: 1; align-items: stretch; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: .6rem; }
+            .v6-al__c { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .25rem; padding: .7rem .5rem .6rem; border-radius: 14px;
+                background: linear-gradient(180deg, #fff, var(--gs)); border: 1px solid color-mix(in srgb, var(--gc) 16%, #fff);
+                transition: transform .25s, box-shadow .25s; }
+            .v6-al__c:hover { transform: translateY(-4px); box-shadow: 0 16px 24px -16px var(--gc); }
+            .v6-al__logo { display: grid; place-items: center; width: 4.4rem; height: 4.4rem; border-radius: 50%; background: #fff;
+                box-shadow: 0 0 0 3px color-mix(in srgb, var(--gc) 14%, #fff), 0 8px 16px -10px rgba(0,0,0,.35); margin-bottom: .2rem; }
+            .v6-al__logo img { max-width: 76%; max-height: 76%; object-fit: contain; }
+            .v6-al__c b { font: 800 .9rem/1.15 Montserrat, sans-serif; color: #01333F; }
+            .v6-al__full { font-size: .7rem !important; line-height: 1.3 !important; color: #55666a; }
+            .v6-al__p { margin-top: auto; display: inline-flex; align-items: center; gap: .3rem; padding: .15rem .55rem; border-radius: 999px;
+                font: 800 .62rem/1.3 Montserrat, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--gc); background: color-mix(in srgb, var(--gc) 10%, #fff); }
+            .dark .v6-al__grp { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.12); }
+            .dark .v6-al__c { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.12); }
+            .dark .v6-al__c b { color: #e6f0ef; } .dark .v6-al__full, .dark .v6-al__hd small { color: #a9bcbc; }
+            @media (max-width: 1100px) {
+                .v6x .v6-int { grid-template-columns: 1fr; }
+                .v6x .v6-int__list { grid-template-columns: 1fr 1fr; }
+                .v6x .v6-int__list > .v6-card, .v6x .v6-int__list > .v6-card:nth-child(n+4) { grid-column: auto; }
+                .v6-al { grid-template-columns: 1fr; }
+            }
+        </style>
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-3 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
@@ -612,24 +659,43 @@
                 </h2>
             </div>
             <div class="min-h-0 overflow-y-auto custom-scroll gsap-reveal pr-2 flex flex-col" style="flex:1 1 auto">
-                <div class="v5 v6 my-auto">
+                <div class="v5 v6 v6x my-auto">
                     <p class="v5-lead v6-lead v5-in">La dimensión internacional se articula con <strong>UNAD Global</strong> y con la formación disciplinar veterinaria.</p>
-                    <div class="v6-int v6-int--uni" data-v6-cycle="2600" data-v6-n="5">
+                    <div class="v6-int" data-v6-cycle="2600" data-v6-n="5">
                         <div class="v6-orb v5-in" aria-hidden="false">
                             <span class="v6-orb__track"></span><span class="v6-orb__track v6-orb__track--2"></span>
                             <span class="v6-orb__core"><span class="iconify" data-icon="lucide:globe" data-width="46"></span><b>UNAD Global</b></span>
-                            <div class="v6-orb__ring"><button type="button" class="v6-orb__n v6-orb__n--teal" data-v6-i="0" style="--a:-90deg" aria-label="Internacionalización curricular"><span><span class="iconify" data-icon="lucide:book-open" data-width="22"></span></span></button><button type="button" class="v6-orb__n v6-orb__n--orange" data-v6-i="1" style="--a:-18deg" aria-label="Movilidad e interacción"><span><span class="iconify" data-icon="lucide:plane" data-width="22"></span></span></button><button type="button" class="v6-orb__n v6-orb__n--green" data-v6-i="2" style="--a:54deg" aria-label="Cooperación"><span><span class="iconify" data-icon="lucide:handshake" data-width="22"></span></span></button><button type="button" class="v6-orb__n v6-orb__n--ink" data-v6-i="3" style="--a:126deg" aria-label="Lengua extranjera"><span><span class="iconify" data-icon="lucide:languages" data-width="22"></span></span></button><button type="button" class="v6-orb__n v6-orb__n--gold" data-v6-i="4" style="--a:198deg" aria-label="Evidencia"><span><span class="iconify" data-icon="lucide:file-check" data-width="22"></span></span></button></div>
+                            <div class="v6-orb__ring"><button type="button" class="v6-orb__n v6-orb__n--teal" data-v6-i="0" style="--a:-90deg" aria-label="Internacionalización curricular"><span><span class="iconify" data-icon="lucide:book-open" data-width="22"></span></span></button><button type="button" class="v6-orb__n v6-orb__n--orange" data-v6-i="1" style="--a:-18deg" aria-label="Movilidad e interacción"><span><span class="iconify" data-icon="lucide:plane" data-width="22"></span></span></button><button type="button" class="v6-orb__n v6-orb__n--green" data-v6-i="2" style="--a:54deg" aria-label="Cooperación"><span><span class="iconify" data-icon="lucide:handshake" data-width="22"></span></span></button><button type="button" class="v6-orb__n v6-orb__n--ink" data-v6-i="3" style="--a:126deg" aria-label="Lengua extranjera"><span><span class="iconify" data-icon="lucide:languages" data-width="22"></span></span></button><button type="button" class="v6-orb__n v6-orb__n--gold" data-v6-i="4" style="--a:198deg" aria-label="Pasantías internacionales"><span><span class="iconify" data-icon="lucide:briefcase-business" data-width="22"></span></span></button></div>
                         </div>
                         <div class="v6-int__list">
                             <article class="v6-card v6-card--teal v6-int__c" data-v6-i="0"><span class="v6-card__ico"><span class="iconify" data-icon="lucide:book-open" data-width="22"></span></span><div><h3 class="v5-h">Internacionalización curricular</h3><p class="v5-b">Clases espejo, contenidos comparados, expertos internacionales y referentes globales en Una Salud.</p></div></article>
                             <article class="v6-card v6-card--orange v6-int__c" data-v6-i="1"><span class="v6-card__ico"><span class="iconify" data-icon="lucide:plane" data-width="22"></span></span><div><h3 class="v5-h">Movilidad e interacción</h3><p class="v5-b">Movilidad física o virtual, estancias, pasantías académicas y participación en eventos.</p></div></article>
                             <article class="v6-card v6-card--green v6-int__c" data-v6-i="2"><span class="v6-card__ico"><span class="iconify" data-icon="lucide:handshake" data-width="22"></span></span><div><h3 class="v5-h">Cooperación</h3><p class="v5-b">Redes, proyectos colaborativos y relaciones con IES, centros y organismos internacionales.</p></div></article>
                             <article class="v6-card v6-card--ink v6-int__c" data-v6-i="3"><span class="v6-card__ico"><span class="iconify" data-icon="lucide:languages" data-width="22"></span></span><div><h3 class="v5-h">Lengua extranjera</h3><p class="v5-b">Lectura de literatura científica, protocolos y participación en actividades académicas internacionales.</p></div></article>
-                            <article class="v6-card v6-card--gold v6-int__c" data-v6-i="4"><span class="v6-card__ico"><span class="iconify" data-icon="lucide:file-check" data-width="22"></span></span><div><h3 class="v5-h">Evidencia</h3><p class="v5-b">Convenios/cartas, actas, certificados, productos de movilidad, actividades curriculares y productos colaborativos.</p></div></article>
-                            <article class="v6-card v6-card--note v5-in"><span class="v6-card__ico"><span class="iconify" data-icon="lucide:info" data-width="22"></span></span><div><h3 class="v5-h">Precisión institucional</h3><p class="v5-b">Los antecedentes de ECAPMA o de otros programas son capacidad institucional. Solo se atribuye una actividad o alianza al Programa de Medicina Veterinaria cuando existe evidencia específica de su participación.</p></div></article>
+                            <article class="v6-card v6-card--gold v6-int__c" data-v6-i="4"><span class="v6-card__ico"><span class="iconify" data-icon="lucide:briefcase-business" data-width="22"></span></span><div><h3 class="v5-h">Pasantías internacionales</h3><p class="v5-b">Pasantías de estudiantes en IES, centros y organismos internacionales, (internacionalización ECAPMA).</p></div></article>
                         </div>
-                    
-                        <div class="v6-uni v5-in" data-v6-uni><div class="v6-uni__tabs" role="tablist" aria-label="Aliados para la articulación"><button type="button" class="v6-uni__tab is-on" role="tab" aria-selected="true" data-g="u" data-t="Universidades internacionales con las que se puede articular el Programa de Medicina Veterinaria"><span class="iconify" data-icon="lucide:graduation-cap" data-width="14"></span> Universidades <b>5</b></button><button type="button" class="v6-uni__tab" role="tab" aria-selected="false" data-g="g" data-t="Gremios y organismos profesionales con los que se puede articular el Programa de Medicina Veterinaria"><span class="iconify" data-icon="lucide:landmark" data-width="14"></span> Gremios y consejo <b>3</b></button></div><p class="v5-k v6-uni__t">Universidades internacionales con las que se puede articular el Programa de Medicina Veterinaria</p><div class="v6-uni__g"><button type="button" class="v6-uni__c v6-uni__c--mx" data-g="u" data-name="Universidad Autónoma Chapingo · México" title="Universidad Autónoma Chapingo (México)" aria-label="Universidad Autónoma Chapingo, México"><img src="assets/logos/chapingo.png" alt="Logo Chapingo" loading="lazy"><b class="v6-uni__s">Chapingo</b><span class="v6-uni__p">México</span></button><button type="button" class="v6-uni__c v6-uni__c--hn" data-g="u" data-name="Universidad Nacional de Agricultura · Honduras" title="Universidad Nacional de Agricultura (Honduras)" aria-label="Universidad Nacional de Agricultura, Honduras"><img src="assets/logos/unag.png" alt="Logo UNAG" loading="lazy"><b class="v6-uni__s">UNAG</b><span class="v6-uni__p">Honduras</span></button><button type="button" class="v6-uni__c v6-uni__c--ve" data-g="u" data-name="Universidad Central de Venezuela · Venezuela" title="Universidad Central de Venezuela (Venezuela)" aria-label="Universidad Central de Venezuela, Venezuela"><img src="assets/logos/ucv.png" alt="Logo UCV" loading="lazy"><b class="v6-uni__s">UCV</b><span class="v6-uni__p">Venezuela</span></button><button type="button" class="v6-uni__c v6-uni__c--mx" data-g="u" data-name="Universidad Veracruzana · México" title="Universidad Veracruzana (México)" aria-label="Universidad Veracruzana, México"><img src="assets/logos/uv.png" alt="Logo Veracruzana" loading="lazy"><b class="v6-uni__s">Veracruzana</b><span class="v6-uni__p">México</span></button><button type="button" class="v6-uni__c v6-uni__c--mx" data-g="u" data-name="Universidad Autónoma de Querétaro · México" title="Universidad Autónoma de Querétaro (México)" aria-label="Universidad Autónoma de Querétaro, México"><img src="assets/logos/uaq.png" alt="Logo UAQ" loading="lazy"><b class="v6-uni__s">UAQ</b><span class="v6-uni__p">México</span></button><button type="button" class="v6-uni__c v6-uni__c--co" data-g="g" data-name="ACOVEZ · Asociación Colombiana de Médicos Veterinarios y Zootecnistas, Médicos Veterinarios y de Zootecnistas" title="ACOVEZ · Asociación Colombiana de Médicos Veterinarios y Zootecnistas, Médicos Veterinarios y de Zootecnistas (Colombia)" aria-label="ACOVEZ · Asociación Colombiana de Médicos Veterinarios y Zootecnistas, Médicos Veterinarios y de Zootecnistas, Colombia" hidden><img src="assets/logos/acovez.png" alt="Logo ACOVEZ" loading="lazy"><b class="v6-uni__s">ACOVEZ</b><span class="v6-uni__p">Colombia</span></button><button type="button" class="v6-uni__c v6-uni__c--co" data-g="g" data-name="ASFAMEVEZ · Asociación Colombiana de Facultades de Medicina Veterinaria y Zootecnia" title="ASFAMEVEZ · Asociación Colombiana de Facultades de Medicina Veterinaria y Zootecnia (Colombia)" aria-label="ASFAMEVEZ · Asociación Colombiana de Facultades de Medicina Veterinaria y Zootecnia, Colombia" hidden><img src="assets/logos/asfamevez.png" alt="Logo ASFAMEVEZ" loading="lazy"><b class="v6-uni__s">ASFAMEVEZ</b><span class="v6-uni__p">Colombia</span></button><button type="button" class="v6-uni__c v6-uni__c--co" data-g="g" data-name="Consejo Profesional de Medicina Veterinaria y de Zootecnia de Colombia" title="Consejo Profesional de Medicina Veterinaria y de Zootecnia de Colombia (Colombia)" aria-label="Consejo Profesional de Medicina Veterinaria y de Zootecnia de Colombia, Colombia" hidden><img src="assets/logos/consejo.png" alt="Logo Consejo Profesional" loading="lazy"><b class="v6-uni__s">Consejo Profesional</b><span class="v6-uni__p">Colombia</span></button></div><p class="v6-uni__cap" aria-live="polite">Universidad Autónoma Chapingo · México</p></div>
+                    </div>
+
+                    <!-- Aliados: los dos grupos visibles a la vez -->
+                    <div class="v6-al v5-in">
+                        <div class="v6-al__grp v6-al__grp--u">
+                            <div class="v6-al__hd"><span class="v6-al__ico"><span class="iconify" data-icon="lucide:graduation-cap" data-width="20"></span></span><div><b>Universidades internacionales</b><small>Con las que se puede articular el Programa de Medicina Veterinaria</small></div><span class="v6-al__n">5</span></div>
+                            <div class="v6-al__row" style="--cols:5">
+                                <div class="v6-al__c"><span class="v6-al__logo"><img src="assets/logos/chapingo.png" alt="Logo Chapingo" loading="lazy"></span><b>Chapingo</b><span class="v6-al__full">Universidad Autónoma Chapingo</span><span class="v6-al__p">México</span></div>
+                                <div class="v6-al__c"><span class="v6-al__logo"><img src="assets/logos/unag.png" alt="Logo UNAG" loading="lazy"></span><b>UNAG</b><span class="v6-al__full">Universidad Nacional de Agricultura</span><span class="v6-al__p">Honduras</span></div>
+                                <div class="v6-al__c"><span class="v6-al__logo"><img src="assets/logos/ucv.png" alt="Logo UCV" loading="lazy"></span><b>UCV</b><span class="v6-al__full">Universidad Central de Venezuela</span><span class="v6-al__p">Venezuela</span></div>
+                                <div class="v6-al__c"><span class="v6-al__logo"><img src="assets/logos/uv.png" alt="Logo Veracruzana" loading="lazy"></span><b>Veracruzana</b><span class="v6-al__full">Universidad Veracruzana</span><span class="v6-al__p">México</span></div>
+                                <div class="v6-al__c"><span class="v6-al__logo"><img src="assets/logos/uaq.png" alt="Logo UAQ" loading="lazy"></span><b>UAQ</b><span class="v6-al__full">Universidad Autónoma de Querétaro</span><span class="v6-al__p">México</span></div>
+                            </div>
+                        </div>
+                        <div class="v6-al__grp v6-al__grp--g">
+                            <div class="v6-al__hd"><span class="v6-al__ico"><span class="iconify" data-icon="lucide:landmark" data-width="20"></span></span><div><b>Gremios y consejo</b><small>Con los que se puede articular el Programa de Medicina Veterinaria</small></div><span class="v6-al__n">3</span></div>
+                            <div class="v6-al__row" style="--cols:3">
+                                <div class="v6-al__c"><span class="v6-al__logo"><img src="assets/logos/acovez.png" alt="Logo ACOVEZ" loading="lazy"></span><b>ACOVEZ</b><span class="v6-al__full">Asociación Colombiana de Médicos Veterinarios y Zootecnistas, Médicos Veterinarios y de Zootecnistas</span><span class="v6-al__p">Colombia</span></div>
+                                <div class="v6-al__c"><span class="v6-al__logo"><img src="assets/logos/asfamevez.png" alt="Logo ASFAMEVEZ" loading="lazy"></span><b>ASFAMEVEZ</b><span class="v6-al__full">Asociación Colombiana de Facultades de Medicina Veterinaria y Zootecnia</span><span class="v6-al__p">Colombia</span></div>
+                                <div class="v6-al__c"><span class="v6-al__logo"><img src="assets/logos/consejo.png" alt="Logo Consejo Profesional" loading="lazy"></span><b>Consejo Profesional</b><span class="v6-al__full">Consejo Profesional de Medicina Veterinaria y de Zootecnia de Colombia</span><span class="v6-al__p">Colombia</span></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -645,6 +711,7 @@
             </div>
         </div>
     </section>
+
 
     <!-- 11. Medición (imagen + 3 cards) -->
     <!-- Diapositiva "Medición: Actividad · Resultado · Impacto" eliminada (ajustes 26-nov-2026) -->
