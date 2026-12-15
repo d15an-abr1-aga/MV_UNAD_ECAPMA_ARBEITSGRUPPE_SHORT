@@ -12,3 +12,10 @@ html { font-size: clamp(14px, calc(.35vw + .35vh + 5px), 19px); }   /* ≈14 px 
 .fit-box > .h-full, .fit-box > .min-h-full { height: auto !important; min-height: 0 !important; }
 .fit-box > :first-child { margin-top: auto !important; }
 .fit-box > :last-child { margin-bottom: auto !important; }
+
+/* Barra lateral de diapositivas (puntos): se reserva un carril a la derecha
+   para que la barra quede fuera del panel y nunca encima del contenido (15-dic-2026). */
+@media (min-width: 1024px) {
+  html:not(.is-embed) .slide { padding-right: 4.6rem !important; }
+  html:not(.is-embed) .sidenav-dots { right: 1rem !important; }
+}
