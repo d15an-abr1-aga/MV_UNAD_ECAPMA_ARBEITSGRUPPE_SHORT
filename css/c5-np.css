@@ -1,0 +1,123 @@
+/* =====================================================================
+   c5-np.css · C5 · «Articulación con currículo, NP y líneas» (15-dic-2026)
+   Solo capa visual: el contenido de la slide no cambia.
+   Líneas de investigación como tarjetas protagonistas, conector animado
+   entre columnas y sublíneas / competencias con el color de cada NP.
+   Se carga después de css/c5-visual.css.
+   ===================================================================== */
+[data-v5-npwrap] [data-v5-panel="np1"] { --np: #00445B; --np2: #1E7A70; --npl: #E3F0F2; }
+[data-v5-npwrap] [data-v5-panel="np2"] { --np: #035B3B; --np2: #3E9B52; --npl: #E5F2E8; }
+
+/* ── panel del NP ── */
+[data-v5-npwrap] .v5-np.v5-cream {
+    position: relative; overflow: hidden; padding: 1.1rem 1.3rem 1.2rem;
+    background: linear-gradient(180deg, #fff 0%, var(--cream) 100%);
+    border: 1px solid color-mix(in srgb, var(--np) 18%, var(--line));
+    border-top: 5px solid var(--np);
+    box-shadow: 0 22px 40px -30px color-mix(in srgb, var(--np) 70%, transparent);
+}
+[data-v5-npwrap] .v5-np.v5-cream > .v5-h { font-size: 1.22rem; }
+
+/* ── columnas y conector animado ── */
+[data-v5-npwrap] .v5-flow { gap: 2.4rem; align-items: stretch; }
+[data-v5-npwrap] .v5-flow__col:not(:last-child)::after {
+    content: ""; position: absolute; top: 50%; right: -2.15rem; width: 1.9rem; height: 4px;
+    border: 0; transform: translateY(-50%); border-radius: 4px;
+    background: repeating-linear-gradient(90deg, var(--gold) 0 6px, transparent 6px 11px);
+    background-size: 22px 4px; animation: v5npFlow 1.1s linear infinite;
+}
+[data-v5-npwrap] .v5-flow__col:not(:last-child)::before {
+    content: ""; position: absolute; top: 50%; right: -2.45rem; z-index: 1; width: .7rem; height: .7rem;
+    transform: translateY(-50%) rotate(45deg); border-top: 3px solid var(--gold); border-right: 3px solid var(--gold);
+}
+@keyframes v5npFlow { to { background-position: 22px 0; } }
+
+/* ── LÍNEAS DE INVESTIGACIÓN (protagonistas) ── */
+[data-v5-npwrap] .v5-flow__col:first-child { gap: .7rem; }
+[data-v5-npwrap] .v5-flow__col:first-child > .v5-k {
+    display: inline-flex; align-self: flex-start; padding: .3rem .7rem; border-radius: 999px;
+    background: var(--orange); color: #fff !important; letter-spacing: .14em;
+    box-shadow: 0 8px 16px -10px var(--orange);
+}
+[data-v5-npwrap] .v5-line {
+    position: relative; overflow: hidden; isolation: isolate; flex: 1 1 0; min-height: 7.2rem;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: .7rem;
+    padding: 1.1rem 1.2rem 1.15rem; border-radius: 20px;
+    background: linear-gradient(140deg, var(--np) 0%, var(--np2) 100%) !important;
+    font-size: 1.28rem; line-height: 1.18; letter-spacing: -.005em; text-shadow: 0 2px 10px rgba(0,0,0,.18);
+    box-shadow: 0 22px 34px -20px var(--np), inset 0 0 0 1px rgba(255,255,255,.16);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+[data-v5-npwrap] .v5-line:hover { transform: translateY(-3px) scale(1.01); box-shadow: 0 28px 40px -20px var(--np), inset 0 0 0 1px rgba(255,255,255,.3); }
+/* anillos decorativos */
+[data-v5-npwrap] .v5-line::before {
+    content: ""; position: absolute; z-index: -1; right: -3.2rem; top: -3.2rem; width: 10rem; height: 10rem; border-radius: 50%;
+    background:
+      radial-gradient(circle, transparent 0 2.4rem, rgba(255,255,255,.10) 2.4rem 2.55rem, transparent 2.55rem 3.6rem,
+                      rgba(255,255,255,.08) 3.6rem 3.72rem, transparent 3.72rem 4.8rem, rgba(255,255,255,.06) 4.8rem 4.9rem, transparent 4.9rem);
+}
+/* brillo que recorre la tarjeta */
+[data-v5-npwrap] .v5-line::after {
+    content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -60%; width: 45%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.18), transparent);
+    transform: skewX(-18deg); animation: v5npShine 5.5s ease-in-out infinite;
+}
+[data-v5-npwrap] .v5-line + .v5-line::after { animation-delay: 1.2s; }
+@keyframes v5npShine { 0%, 55% { left: -60%; } 85%, 100% { left: 130%; } }
+/* ícono grande */
+[data-v5-npwrap] .v5-line .iconify {
+    width: 3.1rem !important; height: 3.1rem !important; padding: .7rem; border-radius: 50%; flex-shrink: 0;
+    background: rgba(255,255,255,.16); color: #fff;
+    box-shadow: 0 0 0 6px rgba(255,255,255,.07), 0 0 0 12px rgba(255,255,255,.04);
+    animation: v5npPulse 3.2s ease-in-out infinite;
+}
+[data-v5-npwrap] .v5-line .iconify svg { width: 100% !important; height: 100% !important; }
+@keyframes v5npPulse { 0%, 100% { box-shadow: 0 0 0 6px rgba(255,255,255,.07), 0 0 0 12px rgba(255,255,255,.04); }
+                       50% { box-shadow: 0 0 0 9px rgba(255,255,255,.10), 0 0 0 18px rgba(255,255,255,.03); } }
+/* NP2 tiene dos líneas: tarjetas en horizontal para que quepan */
+[data-v5-npwrap] [data-v5-panel="np2"] .v5-line { flex-direction: row; align-items: center; justify-content: flex-start; min-height: 5.6rem; font-size: 1.16rem; }
+[data-v5-npwrap] [data-v5-panel="np2"] .v5-line .iconify { width: 2.7rem !important; height: 2.7rem !important; padding: .6rem; }
+
+/* ── sublíneas ── */
+[data-v5-npwrap] .v5-flow__col:nth-child(2) > .v5-k,
+[data-v5-npwrap] .v5-flow__col:last-child > .v5-k { display: inline-flex; align-items: center; gap: .35rem; color: var(--np) !important; }
+[data-v5-npwrap] .v5-subs { gap: .5rem; flex: 1; align-content: center; }
+[data-v5-npwrap] .v5-sub {
+    position: relative; min-height: 3.1rem; padding: .55rem .7rem .55rem .8rem; border-radius: 12px;
+    background: #fff; border: 1px solid color-mix(in srgb, var(--np) 16%, #fff); border-left: 4px solid var(--np);
+    color: var(--txt); font-size: .8rem !important; box-shadow: 0 6px 14px -12px var(--np);
+    transition: transform .2s, box-shadow .2s, background .2s;
+}
+[data-v5-npwrap] .v5-sub:nth-child(even) { border-left-color: var(--np2); }
+[data-v5-npwrap] .v5-sub:hover { transform: translateY(-2px); background: var(--npl); border-color: color-mix(in srgb, var(--np) 30%, #fff); box-shadow: 0 12px 20px -14px var(--np); }
+[data-v5-npwrap] .v5-sub i { width: 9px; height: 9px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--np) 18%, transparent); }
+
+/* ── competencias ── */
+[data-v5-npwrap] .v5-flow__col:last-child { gap: .6rem; }
+[data-v5-npwrap] .v5-comp {
+    flex: 1; align-items: center; padding: .8rem .95rem; border-radius: 16px; background: #fff;
+    border: 1px solid color-mix(in srgb, var(--np) 14%, #fff); box-shadow: 0 10px 22px -18px var(--np);
+    transition: transform .2s, box-shadow .2s;
+}
+[data-v5-npwrap] .v5-comp:hover { transform: translateY(-2px); box-shadow: 0 16px 26px -18px var(--np); }
+[data-v5-npwrap] .v5-comp__n {
+    width: 2.6rem; height: 2.6rem; border-radius: 12px; font-size: 1rem;
+    background: linear-gradient(140deg, var(--np), var(--np2)) !important; box-shadow: 0 8px 14px -8px var(--np);
+}
+
+/* ── modo oscuro ── */
+.dark [data-v5-npwrap] [data-v5-panel="np1"] { --npl: rgba(30,122,112,.18); }
+.dark [data-v5-npwrap] [data-v5-panel="np2"] { --npl: rgba(62,155,82,.18); }
+.dark [data-v5-npwrap] .v5-np.v5-cream { background: linear-gradient(180deg, #12333d, var(--cream)); }
+.dark [data-v5-npwrap] .v5-sub, .dark [data-v5-npwrap] .v5-comp { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.12); }
+.dark [data-v5-npwrap] .v5-flow__col:nth-child(2) > .v5-k, .dark [data-v5-npwrap] .v5-flow__col:last-child > .v5-k { color: #A9D6CF !important; }
+
+/* ── pantallas angostas ── */
+@media (max-width: 1100px) {
+    [data-v5-npwrap] .v5-flow { gap: 1.2rem; }
+    [data-v5-npwrap] .v5-flow__col::before, [data-v5-npwrap] .v5-flow__col::after { display: none !important; }
+    [data-v5-npwrap] .v5-line { min-height: 5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    [data-v5-npwrap] .v5-line::after, [data-v5-npwrap] .v5-line .iconify, [data-v5-npwrap] .v5-flow__col::after { animation: none; }
+}
