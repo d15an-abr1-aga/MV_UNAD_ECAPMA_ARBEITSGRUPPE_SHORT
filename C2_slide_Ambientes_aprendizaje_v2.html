@@ -1,0 +1,155 @@
+<!-- 15a. Articulación de ambientes de aprendizaje (Figura 2.2 en código, dinámica · v2 15-dic-2026: fotos del programa, ilustración del territorio y panel con galería) · imágenes en assets/amb2/ -->
+    <section class="slide" data-accent="green" data-title="Ambientes de aprendizaje" data-fit-max="1.3">
+        <style>
+            .amb2 { --navy:#01333F; --teal:#00445B; --green:#035B3B; --orange:#D26714; --ink:#0F2C36; display:flex; flex-direction:column; gap:.75rem; width:100%; color:var(--ink); }
+            .amb2-lead { margin:0; font:500 1rem/1.45 Inter,sans-serif !important; color:#2A3B41; }
+            .amb2-lead b { color:var(--teal); font-family:Montserrat,sans-serif; }
+            .amb2-main { display:grid; grid-template-columns:minmax(0,1.618fr) minmax(0,1fr); gap:1.1rem; align-items:stretch; }
+            /* Figura */
+            .amb2-fig { position:relative; aspect-ratio:1000/520; width:min(100%, calc(46vh * 1.923)); align-self:center; justify-self:center; }
+            .amb2-fig > svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+            .amb2-img { transition:filter .6s; filter:saturate(.25) brightness(1.08) contrast(.9); }
+            .amb2-img.is-on { filter:none; }
+            .amb2-ring { fill:none; stroke-width:16; }
+            .amb2-dash { fill:none; stroke:#fff; stroke-width:4; stroke-dasharray:2 14; stroke-linecap:round; animation:amb2Flow 1.8s linear infinite; }
+            @keyframes amb2Flow { to { stroke-dashoffset:-32; } }
+            .amb2-n { all:unset; box-sizing:border-box; position:absolute; transform:translate(-50%,-50%); display:flex; align-items:center; gap:.6rem; cursor:pointer;
+                padding:.5rem .8rem .5rem .5rem; border-radius:16px; background:rgba(1,40,50,.78); backdrop-filter:blur(4px); color:#fff; box-shadow:0 10px 24px -12px rgba(0,0,0,.7);
+                transition:transform .45s, background .45s, box-shadow .45s; max-width:46%; }
+            .amb2-n:focus-visible { outline:3px solid #FFB067; }
+            .amb2-n.is-on { background:var(--c); transform:translate(-50%,-50%) scale(1.07); box-shadow:0 0 0 3px #fff, 0 14px 30px -10px rgba(0,0,0,.7); }
+            .amb2-n__num { flex:0 0 auto; display:grid; place-items:center; width:2.2rem; height:2.2rem; border-radius:50%; background:#fff; color:var(--c); font:800 1.05rem/1 Montserrat,sans-serif; }
+            .amb2-n__t { display:flex; flex-direction:column; gap:.1rem; min-width:0; }
+            .amb2-n b { font:800 .92rem/1.15 Montserrat,sans-serif; text-transform:uppercase; letter-spacing:.02em; }
+            .amb2-n small { font:600 .76rem/1.25 Inter,sans-serif; opacity:.92; }
+            .amb2-core { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:16%; aspect-ratio:1; border-radius:50%; background:#fff; display:grid; place-items:center;
+                box-shadow:0 0 0 6px #E3A13B, 0 0 0 12px rgba(255,255,255,.7), 0 18px 36px -14px rgba(1,51,63,.9); z-index:2; animation:amb2Pulse 3s ease-in-out infinite; }
+            @keyframes amb2Pulse { 50% { box-shadow:0 0 0 6px #E3A13B, 0 0 0 18px rgba(227,161,59,.25), 0 18px 36px -14px rgba(1,51,63,.9); } }
+            .amb2-core img { width:74%; height:auto; margin:0 !important; }
+            .amb2-core small { position:absolute; bottom:-1.7rem; white-space:nowrap; font:800 .66rem/1 Montserrat,sans-serif; letter-spacing:.1em; text-transform:uppercase; color:#fff; background:var(--navy); padding:.38rem .65rem; border-radius:999px; }
+            /* Panel */
+            .amb2-det { --dc:#00445B; display:flex; flex-direction:column; gap:.7rem; padding:.75rem; border-radius:22px; background:#fff; box-shadow:0 18px 38px -24px rgba(1,51,63,.95); border:2px solid color-mix(in srgb, var(--dc) 30%, #fff); transition:border-color .4s; }
+            .amb2-det__body { display:flex; flex-direction:column; gap:.6rem; animation:amb2In .5s ease both; }
+            @keyframes amb2In { from { opacity:.2; transform:translateY(8px); } }
+            .amb2-gal { display:grid; grid-template-columns:minmax(0,1.618fr) minmax(0,1fr); grid-template-rows:repeat(2,minmax(0,1fr)); gap:.4rem; height:clamp(9rem,24vh,13.5rem); overflow:hidden; flex:0 0 auto; }
+            .amb2-gal img { min-height:0; min-width:0; display:block; }
+            .amb2-gal img { width:100% !important; height:100% !important; max-height:none !important; object-fit:cover !important; border-radius:12px; margin:0 !important; }
+            .amb2-gal img:first-child { grid-row:1 / span 2; }
+            .amb2-det__tx { display:flex; flex-direction:column; gap:.45rem; padding:0 .35rem; }
+            .amb2-det__k { margin:0; display:flex; align-items:center; gap:.45rem; font:800 .74rem/1.2 Montserrat,sans-serif !important; letter-spacing:.12em; text-transform:uppercase; color:var(--dc); }
+            .amb2-det__k i { font-style:normal; display:grid; place-items:center; width:1.5rem; height:1.5rem; border-radius:50%; background:var(--dc); color:#fff; letter-spacing:0; }
+            .amb2-det__h { margin:0; font:800 1.3rem/1.2 Montserrat,sans-serif !important; color:var(--navy); }
+            .amb2-det__p { margin:0; font:500 .98rem/1.5 Inter,sans-serif !important; color:#24343A; }
+            .amb2-det__p + .amb2-det__p { font-size:.9rem !important; color:#45545A; }
+            .amb2-det__m { align-self:flex-start; display:inline-flex; align-items:center; gap:.4rem; padding:.4rem .8rem; border-radius:999px; background:var(--dc); color:#fff; font:700 .8rem/1 Inter,sans-serif; }
+            .amb2-steps { display:flex; gap:.4rem; margin-top:auto; padding:0 .35rem .2rem; }
+            .amb2-steps button { all:unset; cursor:pointer; flex:1; height:7px; border-radius:999px; background:#E2E6E7; position:relative; overflow:hidden; }
+            .amb2-steps button.is-on::after { content:""; position:absolute; inset:0; background:var(--dc); transform-origin:left; animation:amb2Prog var(--ms,5000ms) linear forwards; }
+            .amb2.is-paused .amb2-steps button.is-on::after { animation:none; }
+            @keyframes amb2Prog { from { transform:scaleX(0); } }
+            /* Escenarios */
+            .amb2-sc { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.618fr); gap:1rem; align-items:center; padding:.85rem 1rem; border-radius:20px;
+                background:linear-gradient(110deg, #01333F, #00445B 55%, #035B3B); color:#fff; box-shadow:0 16px 34px -24px rgba(1,51,63,.95); }
+            .amb2-sc__k { margin:0 0 .35rem; display:flex; align-items:center; gap:.4rem; font:800 .78rem/1.2 Montserrat,sans-serif !important; letter-spacing:.12em; text-transform:uppercase; color:#FFB067; }
+            .amb2-sc__p { margin:0; font:500 .9rem/1.5 Inter,sans-serif !important; color:#E8F1F3 !important; }
+            .amb2-sc__p strong { color:#fff; }
+            .amb2-sc__l { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.45rem; }
+            .amb2-sc__l span { display:flex; align-items:center; gap:.5rem; padding:.45rem .6rem; border-radius:12px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16); font:600 .8rem/1.25 Inter,sans-serif; color:#fff; transition:background .25s, transform .25s; }
+            .amb2-sc__l span:hover { background:rgba(255,255,255,.2); transform:translateY(-2px); }
+            .amb2-sc__l span > .iconify, .amb2-sc__l span > svg { flex:0 0 auto; color:#FFB067; }
+            .amb2-sc__l span.is-w { grid-column:span 2; }
+            .amb2-sc__note { grid-column:1 / -1; margin:0; padding-top:.55rem; border-top:1px solid rgba(255,255,255,.15); font:500 .82rem/1.45 Inter,sans-serif !important; color:#C9D6DA !important; }
+            .dark .amb2-lead { color:#D1D5DB; } .dark .amb2-det { background:rgba(0,0,0,.5); } .dark .amb2-det__h { color:#fff; } .dark .amb2-det__p { color:#E5E7EB; }
+            @media (prefers-reduced-motion: reduce) { .amb2-dash, .amb2-core, .amb2-steps button::after { animation:none !important; } }
+            @media (max-width: 1100px) { .amb2-main, .amb2-sc { grid-template-columns:1fr; } .amb2-sc__l { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        </style>
+        <div class="glass-panel">
+            <div class="slide-head gsap-reveal">
+                <h2 class="role-title text-unad-navy dark:text-white">
+                    <span class="iconify text-unad-green" data-icon="lucide:infinity" data-width="30"></span>
+                    Articulación de los ambientes de aprendizaje
+                </h2>
+                <span class="role-label slide-tag bg-unad-teal text-white">Figura 2.2</span>
+            </div>
+            <div class="min-h-0 overflow-y-auto custom-scroll gsap-reveal pr-2 flex flex-col" style="flex:1 1 auto">
+                <div class="amb2 my-auto" data-amb2 data-ms="5000">
+                    <p class="amb2-lead">La <b>Figura 2.2</b> representa la secuencia general prevista para la articulación de los ambientes de aprendizaje.</p>
+                    <div class="amb2-main">
+                        <div class="amb2-fig" aria-label="Secuencia en ciclo: territorio y campus virtual, nodos de simulación y laboratorios, y escenarios de práctica real">
+                            <svg viewBox="0 0 1000 520" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="amb2gL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00445B"/><stop offset="1" stop-color="#1E7A70"/></linearGradient>
+                                    <linearGradient id="amb2gR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#035B3B"/><stop offset="1" stop-color="#D26714"/></linearGradient>
+                                    <clipPath id="amb2cL"><circle cx="270" cy="260" r="222"/></clipPath>
+                                    <clipPath id="amb2cT"><path d="M508,256 A222,222 0 0,1 952,256 Z"/></clipPath>
+                                    <clipPath id="amb2cB"><path d="M508,264 A222,222 0 0,0 952,264 Z"/></clipPath>
+                                    <path id="amb2Loop" d="M500,260 A230,230 0 1,1 960,260 A230,230 0 1,1 500,260 A230,230 0 1,0 40,260 A230,230 0 1,0 500,260"/>
+                                </defs>
+                                <image class="amb2-img is-on" data-amb2-f="0" href="assets/amb2/m1-territorio.svg" x="48" y="38" width="444" height="444" preserveAspectRatio="xMidYMid slice" clip-path="url(#amb2cL)"/>
+                                <image class="amb2-img" data-amb2-f="1" href="assets/amb2/m2-simulacion.jpg" x="508" y="34" width="444" height="222" preserveAspectRatio="xMidYMid slice" clip-path="url(#amb2cT)"/>
+                                <image class="amb2-img" data-amb2-f="2" href="assets/amb2/m3-clinica.jpg" x="508" y="264" width="444" height="222" preserveAspectRatio="xMidYMid slice" clip-path="url(#amb2cB)"/>
+                                <circle class="amb2-ring" cx="270" cy="260" r="230" stroke="url(#amb2gL)"/>
+                                <circle class="amb2-ring" cx="730" cy="260" r="230" stroke="url(#amb2gR)"/>
+                                <use href="#amb2Loop" class="amb2-dash"/>
+                                <circle r="12" fill="#D26714" stroke="#fff" stroke-width="4"><animateMotion dur="10s" repeatCount="indefinite"><mpath href="#amb2Loop"/></animateMotion></circle>
+                            </svg>
+                            <button type="button" class="amb2-n is-on" data-amb2-n="0" style="left:27%;top:83%;--c:#00445B"><span class="amb2-n__num">1</span><span class="amb2-n__t"><b>El territorio</b><small>Origen del estudiante</small></span></button>
+                            <button type="button" class="amb2-n" data-amb2-n="1" style="left:73%;top:15%;--c:#035B3B"><span class="amb2-n__num">2</span><span class="amb2-n__t"><b>Nodos de simulación y laboratorios</b><small>Zonales / regionales</small></span></button>
+                            <button type="button" class="amb2-n" data-amb2-n="2" style="left:73%;top:85%;--c:#B4560F"><span class="amb2-n__num">3</span><span class="amb2-n__t"><b>Escenarios de práctica real</b><small>Clínicas y fincas en convenio</small></span></button>
+                            <div class="amb2-core"><img src="assets/eco/unad.png" alt="UNAD"><small>ECAPMA · Medicina Veterinaria</small></div>
+                        </div>
+                        <aside class="amb2-det" aria-live="polite">
+                            <div class="amb2-det__body" data-amb2-det></div>
+                            <div class="amb2-steps" role="group" aria-label="Momentos de la secuencia"><button type="button" aria-label="Momento 1" class="is-on"></button><button type="button" aria-label="Momento 2"></button><button type="button" aria-label="Momento 3"></button></div>
+                        </aside>
+                    </div>
+                    <!-- Contenido de cada momento (Condición 2, Figura 2.2) -->
+                    <template data-amb2-t="0"><div class="amb2-gal"><img src="assets/amb2/m1-territorio.svg" alt="Estudiante en su territorio con el campus virtual"><img src="assets/amb2/m1-mapa.jpg" alt="Vista satelital del territorio"><img src="assets/amb2/m1-campo.jpg" alt="Unidad productiva agrícola"></div><div class="amb2-det__tx"><p class="amb2-det__k"><i>1</i> El territorio · origen del estudiante</p><h3 class="amb2-det__h">Apropiación conceptual y analítica</h3><p class="amb2-det__p">El proceso integra momentos de apropiación conceptual y analítica mediante mediaciones virtuales.</p><p class="amb2-det__p">Teoría y análisis situado: revisión de conceptos en campus virtual y análisis de problemáticas locales.</p><span class="amb2-det__m"><span class="iconify" data-icon="lucide:monitor-smartphone" data-width="15"></span> Mediaciones virtuales</span></div></template>
+                    <template data-amb2-t="1"><div class="amb2-gal"><img src="assets/amb2/m2-simulacion.jpg" alt="Simulación clínica veterinaria"><img src="assets/amb2/m2-laboratorio.jpg" alt="Laboratorio"><img src="assets/amb2/m2-simulador.jpg" alt="Simulador físico porcino"></div><div class="amb2-det__tx"><p class="amb2-det__k"><i>2</i> Nodos de simulación y laboratorios</p><h3 class="amb2-det__h">Desarrollo progresivo de habilidades</h3><p class="amb2-det__p">Actividades presenciales programadas para el desarrollo progresivo de habilidades mediante laboratorios, simulación y otros ambientes de práctica.</p><p class="amb2-det__p">Laboratorios básicos (química / biología) y simulación clínica con simulador de diagnóstico.</p><span class="amb2-det__m"><span class="iconify" data-icon="lucide:calendar-check" data-width="15"></span> Presencial programado</span></div></template>
+                    <template data-amb2-t="2"><div class="amb2-gal"><img src="assets/amb2/m3-clinica.jpg" alt="Práctica en clínica veterinaria"><img src="assets/amb2/m3-finca.jpg" alt="Finca ganadera en convenio"><img src="assets/amb2/m3-pecuario.jpg" alt="Práctica en unidad pecuaria"></div><div class="amb2-det__tx"><p class="amb2-det__k"><i>3</i> Escenarios de práctica real</p><h3 class="amb2-det__h">Consolidación de competencias profesionales</h3><p class="amb2-det__p">Experiencias en escenarios reales que permitan consolidar competencias profesionales.</p><p class="amb2-det__p">Clínica asociada (cirugía / rotación clínica) y finca en convenio (salidas de campo intensivas).</p><span class="amb2-det__m"><span class="iconify" data-icon="lucide:handshake" data-width="15"></span> Clínicas y fincas en convenio</span></div></template>
+                    <div class="amb2-sc">
+                        <div>
+                            <p class="amb2-sc__k"><span class="iconify" data-icon="lucide:map" data-width="16"></span> Escenarios de formación práctica</p>
+                            <p class="amb2-sc__p">Estos escenarios permiten la <strong>exposición progresiva del estudiante a situaciones reales de desempeño profesional</strong>, favoreciendo la integración entre <strong>teoría, práctica y contexto territorial</strong>.</p>
+                        </div>
+                        <div class="amb2-sc__l">
+                            <span><span class="iconify" data-icon="lucide:flask-conical" data-width="18"></span>Laboratorios especializados</span>
+                            <span><span class="iconify" data-icon="lucide:monitor-play" data-width="18"></span>Ambientes de simulación</span>
+                            <span><span class="iconify" data-icon="lucide:building-2" data-width="18"></span>Centros de práctica</span>
+                            <span><span class="iconify" data-icon="lucide:tractor" data-width="18"></span>Unidades productivas</span>
+                            <span><span class="iconify" data-icon="lucide:stethoscope" data-width="18"></span>Clínicas veterinarias</span>
+                            <span><span class="iconify" data-icon="lucide:shield-check" data-width="18"></span>Escenarios de salud pública veterinaria</span>
+                            <span class="is-w"><span class="iconify" data-icon="lucide:wheat" data-width="18"></span>Instituciones del sector agropecuario</span>
+                            <span class="is-w" style="grid-column:span 4"><span class="iconify" data-icon="lucide:handshake" data-width="18"></span>Demás espacios definidos en los convenios y mecanismos institucionales de cooperación</span>
+                        </div>
+                        <p class="amb2-sc__note">La disponibilidad, distribución territorial y condiciones de utilización de estos escenarios corresponden con la planeación académica y con los mecanismos institucionales establecidos para el desarrollo de las prácticas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+            (function () {
+                var s = document.currentScript.closest('section'), r = s.querySelector('[data-amb2]');
+                var ns = [].slice.call(r.querySelectorAll('[data-amb2-n]')), fs = [].slice.call(r.querySelectorAll('[data-amb2-f]'));
+                var bs = [].slice.call(r.querySelectorAll('.amb2-steps button')), det = r.querySelector('[data-amb2-det]'), box = r.querySelector('.amb2-det');
+                var cols = ['#00445B', '#035B3B', '#B4560F'], ms = +r.dataset.ms || 5000, i = 0, t = null, hold = null;
+                r.style.setProperty('--ms', ms + 'ms');
+                function show(k) {
+                    i = (k + 3) % 3;
+                    ns.forEach(function (n, j) { n.classList.toggle('is-on', j === i); n.setAttribute('aria-pressed', j === i); });
+                    fs.forEach(function (f, j) { f.classList.toggle('is-on', j === i); });
+                    bs.forEach(function (b, j) { b.classList.remove('is-on'); if (j === i) { void b.offsetWidth; b.classList.add('is-on'); } });
+                    box.style.setProperty('--dc', cols[i]);
+                    det.innerHTML = r.querySelector('[data-amb2-t="' + i + '"]').innerHTML;
+                    det.style.animation = 'none'; void det.offsetWidth; det.style.animation = '';
+                }
+                function visible() { return getComputedStyle(s).visibility !== 'hidden' && s.getBoundingClientRect().width > 0; }
+                function run() { clearInterval(t); t = setInterval(function () { if (visible() && !hold) show(i + 1); }, ms); }
+                function pick(k) { show(k); r.classList.add('is-paused'); clearTimeout(hold); hold = setTimeout(function () { hold = null; r.classList.remove('is-paused'); show(i); run(); }, 12000); }
+                ns.forEach(function (n, k) { n.addEventListener('click', function () { pick(k); }); });
+                bs.forEach(function (b, k) { b.addEventListener('click', function () { pick(k); }); });
+                [1, 2].forEach(function (k) { r.querySelectorAll('[data-amb2-t="' + k + '"]')[0].content.querySelectorAll('img').forEach(function (im) { var p = new Image(); p.src = im.getAttribute('src'); }); });
+                show(0); run();
+            })();
+        </script>
+    </section>
