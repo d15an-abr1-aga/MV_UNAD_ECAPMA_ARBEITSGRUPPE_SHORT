@@ -563,7 +563,6 @@
                             <div class="mh-tm__chips"><span><span class="iconify" data-icon="lucide:headset" data-width="13"></span> Teleorientación</span><span><span class="iconify" data-icon="lucide:file-heart" data-width="13"></span> Historia clínica electrónica</span><span><span class="iconify" data-icon="lucide:activity" data-width="13"></span> Seguimiento</span></div>
                         </div>
                     </div>
-
                 </div>
 
                 <!-- ─── Infografía MHUS 5.0 en código (antes acompañamiento.jpg) ─── -->
@@ -769,7 +768,7 @@
          COMPONENTE PRÁCTICO v3 (06-dic-2026): rotaciones 80/20 (231 h / 57 h), requisito 70 % de créditos (118 de 168), 6 áreas agrupadas en 3 Rotaciones Clínicas
          Requiere en condicion-4.html: css/c4-cp.css?v=3 y js/c4-cp.js?v=2
     ══════════════════════════════════════════════ -->
-    <section class="slide" data-title="Componente práctico">
+   <section class="slide" data-title="Componente práctico">
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-4 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
@@ -780,6 +779,34 @@
             </div>
             <div class="min-h-0 overflow-y-auto custom-scroll gsap-reveal pr-1 flex flex-col" style="flex:1 1 auto">
                 <div class="cp4 my-auto" data-cp4>
+
+                    <!-- Principio del programa: virtualidad = acceso · presencialidad práctica = calidad (15-dic-2026) -->
+                    <div class="cp4-vp" role="note">
+                        <style>
+                            .cp4-vp { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; border-radius: 18px; overflow: hidden;
+                                box-shadow: 0 14px 30px -20px rgba(1,51,63,.8); }
+                            .cp4-vp__s { display: flex; align-items: center; gap: .85rem; padding: .85rem 1.1rem; color: #fff; }
+                            .cp4-vp__s--v { background: linear-gradient(110deg, #01333F, #00445B); }
+                            .cp4-vp__s--p { background: linear-gradient(110deg, #035B3B, #1E7A70); flex-direction: row-reverse; text-align: right; }
+                            .cp4-vp__i { flex: 0 0 auto; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 2px rgba(255,255,255,.28); }
+                            .cp4-vp__t { margin: 0; font: 500 .95rem/1.35 Inter, sans-serif !important; color: #fff !important; }
+                            .cp4-vp__t strong { font: 800 1.08rem/1.25 Montserrat, sans-serif; }
+                            .cp4-vp__t em { font-style: normal; color: #FFB067; font-weight: 800; }
+                            .cp4-vp__s--p .cp4-vp__t em { color: #BFF0C8; }
+                            .cp4-vp__mid { display: grid; place-items: center; width: 3rem; background: linear-gradient(90deg, #00445B, #035B3B); }
+                            .cp4-vp__mid span { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: #D26714; color: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.85); }
+                            @media (max-width: 900px) { .cp4-vp { grid-template-columns: 1fr; } .cp4-vp__mid { width: auto; height: 2.6rem; } .cp4-vp__s--p { flex-direction: row; text-align: left; } }
+                        </style>
+                        <div class="cp4-vp__s cp4-vp__s--v">
+                            <span class="cp4-vp__i"><span class="iconify" data-icon="lucide:monitor-smartphone" data-width="22"></span></span>
+                            <p class="cp4-vp__t">La <strong>virtualidad</strong> es nuestra estrategia para <em>ampliar el acceso</em> a la formación;</p>
+                        </div>
+                        <div class="cp4-vp__mid" aria-hidden="true"><span><span class="iconify" data-icon="lucide:plus" data-width="18"></span></span></div>
+                        <div class="cp4-vp__s cp4-vp__s--p">
+                            <span class="cp4-vp__i"><span class="iconify" data-icon="lucide:stethoscope" data-width="22"></span></span>
+                            <p class="cp4-vp__t">la <strong>presencialidad práctica</strong> es nuestro <em>compromiso con la calidad</em> del ejercicio veterinario.</p>
+                        </div>
+                    </div>
 
                     <!-- Horas de trabajo directo por nivel -->
                     <div class="cp4-card cp4-horas">
@@ -1220,7 +1247,7 @@
     </section>
     
     <!-- Microcertificaciones del programa (rediseño visual 05-dic-2026) · requiere css/c4-micro.css?v=1 y js/c4-micro.js?v=1 -->
-    <section class="slide" data-title="Microcertificaciones">
+<section class="slide" data-title="Microcertificaciones">
         <div class="glass-panel">
             <div class="gsap-reveal flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-3 mb-3 shrink-0">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-unad-navy dark:text-white flex items-center gap-3">
@@ -1251,6 +1278,52 @@
                         </div>
                     </aside>
                     <div class="mc4-grid"><article class="mc4-c" data-mc4-a="panaca" style="--c:#035B3B;--d:0.00s"><div class="mc4-c__top"><span class="mc4-c__al">PANACA</span><span class="mc4-c__n">01</span></div><div class="mc4-c__body"><span class="mc4-c__i"><span class="iconify" data-icon="lucide:tractor" data-width="22"></span></span><h3 class="mc4-c__h">Del Aula al Campo</h3><p>Formación vivencial en producción pecuaria y transferencia tecnológica.</p></div></article><article class="mc4-c" data-mc4-a="ica" style="--c:#00445B;--d:0.07s"><div class="mc4-c__top"><span class="mc4-c__al">ICA</span><span class="mc4-c__n">02</span></div><div class="mc4-c__body"><span class="mc4-c__i"><span class="iconify" data-icon="lucide:heart" data-width="22"></span></span><h3 class="mc4-c__h">Bienestar Animal Aplicado</h3><p>Certificación oficial en normatividad y buenas prácticas de bienestar animal.</p></div></article><article class="mc4-c" data-mc4-a="ica" style="--c:#00445B;--d:0.14s"><div class="mc4-c__top"><span class="mc4-c__al">ICA</span><span class="mc4-c__n">03</span></div><div class="mc4-c__body"><span class="mc4-c__i"><span class="iconify" data-icon="lucide:stethoscope" data-width="22"></span></span><h3 class="mc4-c__h">Diagnóstico Clínico Veterinario</h3><p>Actualización en métodos diagnósticos y normatividad sanitaria oficial.</p></div></article><article class="mc4-c" data-mc4-a="invima" style="--c:#D26714;--d:0.21s"><div class="mc4-c__top"><span class="mc4-c__al">INVIMA</span><span class="mc4-c__n">04</span></div><div class="mc4-c__body"><span class="mc4-c__i"><span class="iconify" data-icon="lucide:globe-2" data-width="22"></span></span><h3 class="mc4-c__h">One Health y Zoonosis</h3><p>Enfoque integrador en salud pública veterinaria y control de zoonosis.</p></div></article><article class="mc4-c" data-mc4-a="invima" style="--c:#D26714;--d:0.28s"><div class="mc4-c__top"><span class="mc4-c__al">INVIMA</span><span class="mc4-c__n">05</span></div><div class="mc4-c__body"><span class="mc4-c__i"><span class="iconify" data-icon="lucide:activity" data-width="22"></span></span><h3 class="mc4-c__h">Epidemiología Veterinaria Aplicada</h3><p>Análisis de riesgos sanitarios y vigilancia epidemiológica en contexto real.</p></div></article><article class="mc4-c" data-mc4-a="vepa" style="--c:#01333F;--d:0.35s"><div class="mc4-c__top"><span class="mc4-c__al">VEPA Colombia</span><span class="mc4-c__n">06</span></div><div class="mc4-c__body"><span class="mc4-c__i"><span class="iconify" data-icon="lucide:graduation-cap" data-width="22"></span></span><h3 class="mc4-c__h">Diplomados clínicos avanzados</h3><ul><li>Endocrinología canina/felina</li><li>Urgencias veterinarias</li><li>Medicina forense</li></ul></div></article></div>
+                </div>
+                <!-- RUTA COMPLEMENTARIA · MOOC abiertos (15-dic-2026). No suma a las 6 microcertificaciones ni a los aliados nacionales. -->
+                <div class="mc4-mooc" aria-label="Ruta complementaria: MOOC abiertos">
+                    <style>
+                        .mc4-mooc { display: grid; grid-template-columns: minmax(0, 15.5rem) minmax(0, 1fr); gap: .9rem; align-items: stretch; margin-top: .9rem; padding: .8rem; border-radius: 18px;
+                            background: linear-gradient(110deg, rgba(0,68,91,.07), rgba(3,91,59,.07)); border: 1px dashed rgba(0,68,91,.35); }
+                        .mc4-mooc__hd { display: flex; flex-direction: column; justify-content: center; gap: .3rem; padding: .3rem .4rem; }
+                        .mc4-mooc__k { margin: 0; display: flex; align-items: center; gap: .4rem; font: 800 .72rem/1.2 Montserrat, sans-serif !important; letter-spacing: .14em; text-transform: uppercase; color: #B4560F; }
+                        .mc4-mooc__h { margin: 0; font: 800 1rem/1.2 Montserrat, sans-serif !important; color: #01333F; }
+                        .mc4-mooc__s { margin: 0; font: 500 .74rem/1.35 Inter, sans-serif !important; color: #45545A; }
+                        .mc4-mooc__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+                        .mc4-mooc__c { display: flex; gap: .65rem; align-items: center; padding: .7rem .8rem; border-radius: 14px; background: #fff; text-decoration: none !important; color: inherit;
+                            border-top: 4px solid var(--c); box-shadow: 0 10px 22px -18px rgba(1,51,63,.8); transition: transform .25s, box-shadow .25s; }
+                        .mc4-mooc__c:hover, .mc4-mooc__c:focus-visible { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--c), 0 14px 26px -18px rgba(1,51,63,.9); outline: none; }
+                        .mc4-mooc__i { flex: 0 0 auto; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 11px; color: #fff; background: var(--c); }
+                        .mc4-mooc__t { min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
+                        .mc4-mooc__t b { font: 800 .86rem/1.2 Montserrat, sans-serif; color: #01333F; }
+                        .mc4-mooc__t small { font: 500 .72rem/1.35 Inter, sans-serif; color: #2A3B41; }
+                        .mc4-mooc__tags { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .15rem; }
+                        .mc4-mooc__tags i { font: 700 .62rem/1 Inter, sans-serif; font-style: normal; padding: .22rem .45rem; border-radius: 999px; background: rgba(0,68,91,.08); color: #00445B; }
+                        .mc4-mooc__tags i.is-mc { background: rgba(210,103,20,.12); color: #A34E0E; }
+                        .dark .mc4-mooc__h, .dark .mc4-mooc__t b { color: #fff; } .dark .mc4-mooc__c { background: rgba(0,0,0,.4); } .dark .mc4-mooc__t small, .dark .mc4-mooc__s { color: #D1D5DB; }
+                        @media (max-width: 1100px) { .mc4-mooc, .mc4-mooc__list { grid-template-columns: 1fr; } }
+                    </style>
+                    <div class="mc4-mooc__hd">
+                        <p class="mc4-mooc__k"><span class="iconify" data-icon="lucide:route" data-width="15"></span> Ruta complementaria</p>
+                        <p class="mc4-mooc__h">MOOC abiertos · Esri</p>
+                        <p class="mc4-mooc__s">Formación gratuita y con certificado de finalización.</p>
+                    </div>
+                    <div class="mc4-mooc__list">
+                        <a class="mc4-mooc__c" style="--c:#D26714" href="https://www.esri.com/en-us/training/catalog/57660f19bb54adb30c9454b0/going-places-with-spatial-analysis" target="_blank" rel="noopener">
+                            <span class="mc4-mooc__i"><span class="iconify" data-icon="lucide:map-pinned" data-width="18"></span></span>
+                            <span class="mc4-mooc__t"><b>Going Places with Spatial Analysis</b><small>Análisis espacial en ArcGIS Online · 6 semanas</small>
+                                <span class="mc4-mooc__tags"><i class="is-mc">04 One Health</i><i class="is-mc">05 Epidemiología</i></span></span>
+                        </a>
+                        <a class="mc4-mooc__c" style="--c:#00445B" href="https://www.esri.com/training/catalog/5d76dcf7e9ccda09bef61294/spatial-data-science-the-new-frontier-in-analytics/" target="_blank" rel="noopener">
+                            <span class="mc4-mooc__i"><span class="iconify" data-icon="lucide:brain-circuit" data-width="18"></span></span>
+                            <span class="mc4-mooc__t"><b>Spatial Data Science</b><small>Patrones y modelado predictivo · nivel avanzado</small>
+                                <span class="mc4-mooc__tags"><i class="is-mc">05 Epidemiología</i></span></span>
+                        </a>
+                        <a class="mc4-mooc__c" style="--c:#035B3B" href="https://community.esri.com/t5/esri-tutorials-blog/presenting-health-gis-curriculum/ba-p/1241346" target="_blank" rel="noopener">
+                            <span class="mc4-mooc__i"><span class="iconify" data-icon="lucide:hospital" data-width="18"></span></span>
+                            <span class="mc4-mooc__t"><b>Health GIS Curriculum</b><small>SIG aplicado a salud · autodirigido</small>
+                                <span class="mc4-mooc__tags"><i class="is-mc">04 One Health</i></span></span>
+                        </a>
+                    </div>
                 </div>
             </div>
 
