@@ -521,7 +521,7 @@
       });
     } else {
       Object.keys(RUTAS).forEach(function (k) {
-        if (RUTAS[k].grupo === tabActiva) html += btn(k, esc(RUTAS[k].nombre), RUTAS[k].color);
+        if (RUTAS[k].grupo === tabActiva) html += btn(k, esc(RUTAS[k].nombre), RUTAS[k].color, RUTAS[k].estilo);
       });
     }
     btnsEl.innerHTML = html;

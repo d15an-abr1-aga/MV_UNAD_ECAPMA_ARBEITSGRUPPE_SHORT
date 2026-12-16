@@ -417,6 +417,13 @@
   };
 
   /* ── Rutas ─────────────────────────────────────────────────────────── */
+  /* Cursos de un tipo (P práctico, M metodológico) en el orden del plan de estudios, sin los de inglés */
+  function cursosTipo(t) {
+    var out = [];
+    MALLA.forEach(function (p) { p.cursos.forEach(function (c) { if (c.tipo === t && !/^ingles-/.test(c.id)) out.push(c.id); }); });
+    return out;
+  }
+
   var RUTAS = {
     /* Prerrequisitos (flechas de colores) */
     verde:    { grupo: 'prereq', nombre: 'Ciencias biológicas',                 color: '#15803D', ids: CADENAS.verde },
@@ -430,6 +437,14 @@
     /* Rotaciones clínicas (TABLA 1 de la hoja Plan de Estudios) */
     rotaciones: { grupo: 'trans', nombre: 'Rotaciones clínicas', color: '#0891B2',
                   ids: ['rot-clinica-1', 'rot-clinica-2', 'rot-clinica-3', 'rot-pequenos', 'rot-equina', 'rot-produccion', 'rot-reproduccion', 'rot-one-health', 'rot-profundizacion'] },
+    /* Componente práctico (15-dic-2026; botón en verde ECAPMA): cursos prácticos (P) y metodológicos (M)
+       del plan de estudios, con el color de su tipo (TIPO_INFO). Incluye las 6 áreas de las
+       Rotaciones Clínicas y excluye los cursos de inglés. */
+    componente: { grupo: 'trans', nombre: 'Componente práctico', color: '#2E9B26', estilo: 'ruta-btn--cp', ladoTitulo: 'Tipo de curso',
+                modulos: [
+                  { nombre: 'Prácticos (P)',     color: TIPO_INFO.P.color, ids: cursosTipo('P').concat(ROTACION_CURSOS.map(function (a) { return a.id; })) },
+                  { nombre: 'Metodológicos (M)', color: TIPO_INFO.M.color, ids: cursosTipo('M') }
+                ] },
     /* Hoja C3. RUTA IDIOMA */
     idioma:   { grupo: 'trans', nombre: 'Ruta Idioma · Inglés A1 → B2', color: '#DB2777',
                 ids: ['ingles-a1', 'ingles-a2', 'ingles-b1', 'ingles-b2'] },

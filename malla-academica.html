@@ -147,6 +147,21 @@
   .ruta-btn__dot { width:.5rem; height:.5rem; border-radius:50%; background: var(--ruta-color); flex-shrink:0; }
   .ruta-btn.is-active .ruta-btn__dot { background:#fff; }
   .ruta-btn--np { padding:.36rem .7rem; }
+  /* Botón Componente práctico · verde ECAPMA (15-dic-2026) */
+  .ruta-btn--cp { --ruta-color:#2E9B26; position:relative; overflow:hidden; border:0; color:#fff;
+    background: linear-gradient(135deg, #40C632 0%, #2E9B26 55%, #1E7A1A 100%);
+    box-shadow: 0 6px 16px -8px rgba(46,155,38,.9), inset 0 1px 0 rgba(255,255,255,.35); text-shadow: 0 1px 1px rgba(0,60,0,.35); font-weight:700; }
+  .ruta-btn--cp::after { content:""; position:absolute; top:0; bottom:0; left:-60%; width:45%; transform:skewX(-20deg);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); animation: cpBrillo 3.6s ease-in-out infinite; pointer-events:none; }
+  @keyframes cpBrillo { 0%, 60% { left:-60%; } 100% { left:130%; } }
+  .ruta-btn--cp .ruta-btn__dot { background:#fff; box-shadow: 0 0 0 3px rgba(255,255,255,.35); animation: cpLatido 1.8s ease-in-out infinite; }
+  @keyframes cpLatido { 50% { box-shadow: 0 0 0 6px rgba(255,255,255,0); } }
+  .ruta-btn--cp:hover { box-shadow: 0 10px 22px -8px rgba(46,155,38,.95), inset 0 1px 0 rgba(255,255,255,.4); }
+  .ruta-btn--cp.is-active { background: linear-gradient(135deg, #2E9B26, #1E7A1A 70%, #035B3B); color:#fff;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #40C632, 0 10px 24px -8px rgba(46,155,38,.95); }
+  .ruta-btn--cp.is-active .ruta-btn__dot { background:#fff; }
+  html.dark .ruta-btn--cp { color:#fff; background: linear-gradient(135deg, #40C632 0%, #2E9B26 55%, #1E7A1A 100%); }
+  html.anim-off .ruta-btn--cp::after, html.anim-off .ruta-btn--cp .ruta-btn__dot { animation:none; }
 
   /* ════════════ Malla: 10 columnas visibles ════════════ */
   .malla-panel { padding: .7rem; }
@@ -782,7 +797,7 @@
 
 <script src="js/embed-mode.js?v=2"></script>
 <script src="js/theme.js?v=2"></script>
-<script src="js/malla-data.js?v=10"></script>
-<script src="js/malla.js?v=10"></script>
+<script src="js/malla-data.js?v=13"></script>
+<script src="js/malla.js?v=11"></script>
 </body>
 </html>
