@@ -54,53 +54,107 @@
         box.addEventListener('mouseleave', function () { if (!pinned) set(null); });
     });
 
-    /* ── Aro de semilleros ─────────────────────────────────────────── */
-    /* Gira solo, paso a paso: cada semillero se detiene al frente
-       DWELL ms (con su descripción visible) y luego avanza al siguiente.
-       Clic en un semillero o en las flechas lo trae al frente; el botón
-       central pausa / reanuda. Al pasar el cursor por el aro se detiene. */
+    /* ── Semilleros: esferas con logos + fichas que se pasan ────────── */
+    /* Una sola posición (pos) mueve ambas columnas: las esferas orbitan
+       hasta dejar al frente el semillero activo (su logo pasa al núcleo)
+       y las fichas ruedan para mostrar su nombre y descripción. Avanza
+       solo cada DWELL ms; clic en una esfera, ficha o flecha lo trae al
+       frente; el botón central pausa / reanuda; el cursor encima detiene.
+       Sin JS la ficha queda como lista simple (no hay clase .is-live). */
     document.querySelectorAll('[data-v5-ring]').forEach(function (root) {
-        var stage = root.querySelector('.v5-ring');
+        var tagBox = root.querySelector('.v5-ring');
         var seeds = Array.prototype.slice.call(root.querySelectorAll('.v5-seed'));
+        var orb = root.querySelector('[data-v5-orb]');
+        var otrack = orb ? orb.querySelector('.v5-orb__track') : null;
+        var coreImg = orb ? orb.querySelector('.v5-orb__img') : null;
+        var coreAc = orb ? orb.querySelector('.v5-orb__ac') : null;
         var idxEl = root.querySelector('[data-v5-card="idx"]');
         var prog = root.querySelector('[data-v5-ring-prog]');
         var playBtn = root.querySelector('[data-v5-ring-play]');
         var n = seeds.length, step = (Math.PI * 2) / n;
-        var DWELL = 3000, RESUME = 6000;
-        var rot = 0, target = 0, cur = 0, hover = false, paused = false;
-        var dwellStart = Date.now(), holdUntil = 0, R = 480, RY = 70;
+        if (!n) return;
+        var DWELL = 3200, RESUME = 6000, TILT = -10 * Math.PI / 180;
+        var pos = 0, target = 0, cur = 0, hover = false, paused = false;
+        var dwellStart = Date.now(), holdUntil = 0;
+        var RX = 220, RY = 120, ROW = 52, FRONT = 125, orbOn = false;
         var reduce = document.documentElement.classList.contains('anim-off');
         var slide = root.closest('.slide');
 
+        var spheres = seeds.map(function (s, i) {
+            if (!otrack) return null;
+            var b = document.createElement('span');
+            var logo = s.getAttribute('data-logo'), name = s.getAttribute('aria-label') || '';
+            b.className = 'v5-orb__s';
+            if (logo) b.style.backgroundImage = 'url("' + logo + '")';
+            else { b.classList.add('is-txt'); b.textContent = name; }
+            b.title = name;
+            b.addEventListener('click', function (e) { e.stopPropagation(); goTo(i, true); });
+            otrack.appendChild(b);
+            return b;
+        });
+        root.classList.add('is-live');
+
         function measure() {
-            var w = stage.clientWidth || 1000, h = stage.clientHeight || 240;
-            R = Math.max(220, Math.min(600, w / 2 - 70));
-            RY = Math.max(46, h * 0.30);
+            if (orb) {
+                var w = orb.clientWidth || 440, h = orb.clientHeight || 340;
+                orbOn = w > 0 && h > 0;
+                RX = Math.max(120, w * 0.44); RY = Math.max(80, h * 0.37);
+            }
+            var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+            ROW = 3.55 * rem; FRONT = 7.8 * rem;
         }
         function setFront(i) {
             seeds.forEach(function (x, j) {
                 var on = j === i;
-                x.classList.toggle('is-front', on);
                 x.setAttribute('aria-current', on ? 'true' : 'false');
+                if (spheres[j]) spheres[j].classList.toggle('is-on', on);
             });
             if (idxEl) idxEl.textContent = (i + 1) + ' / ' + n;
+            if (coreImg) {
+                var logo = seeds[i].getAttribute('data-logo'), name = seeds[i].getAttribute('aria-label') || '';
+                coreImg.classList.toggle('is-txt', !logo);
+                coreImg.style.backgroundImage = logo ? 'url("' + logo + '")' : '';
+                coreImg.textContent = logo ? '' : name;
+                coreImg.classList.remove('is-pop'); void coreImg.offsetWidth; coreImg.classList.add('is-pop');
+            }
+            if (coreAc) coreAc.textContent = seeds[i].getAttribute('aria-label') || '';
         }
-        function layout() {
+        var shown = -1;
+        function layout(t) {
+            var ct = Math.cos(TILT), st = Math.sin(TILT);
+            /* la ficha se amplía cuando llega al centro de la rueda */
+            var near = ((Math.round(pos) % n) + n) % n;
+            if (near !== shown) {
+                shown = near;
+                seeds.forEach(function (x, j) { x.classList.toggle('is-front', j === near); });
+            }
             seeds.forEach(function (s, i) {
-                var a = i * step + rot, c = Math.cos(a), d = (c + 1) / 2;
-                var x = R * Math.sin(a), y = RY * c;
-                var sc = 0.5 + 0.55 * Math.pow(d, 2.2);
-                s.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
-                s.style.opacity = (0.32 + 0.68 * Math.pow(d, 1.4)).toFixed(3);
-                s.style.zIndex = String(Math.round(d * 100) + (s.classList.contains('is-front') ? 100 : 0));
-                s.style.pointerEvents = d > 0.35 ? 'auto' : 'none';
+                /* esfera en órbita: el frente es la parte baja de la elipse */
+                var b = spheres[i];
+                if (b && orbOn) {
+                    var a = Math.PI / 2 + (i - pos) * step;
+                    var x = RX * Math.cos(a), y = RY * Math.sin(a), d = (Math.sin(a) + 1) / 2;
+                    var bob = reduce ? 0 : 3 * Math.sin(t / 650 + i * 1.7);
+                    var X = x * ct - y * st, Y = x * st + y * ct + bob;
+                    var sc = 0.46 + 0.52 * Math.pow(d, 1.6) + (i === cur ? 0.16 : 0);
+                    b.style.transform = 'translate(' + X.toFixed(1) + 'px,' + Y.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
+                    b.style.opacity = (0.42 + 0.58 * d).toFixed(3);
+                    b.style.zIndex = String(d > 0.5 ? 60 + Math.round(d * 40) : Math.round(d * 40));
+                }
+                /* ficha en rueda vertical */
+                var k = ((i - pos) % n + n * 1.5) % n - n / 2, ak = Math.abs(k);
+                var yk = k * ROW + (k === 0 ? 0 : (k > 0 ? 1 : -1) * Math.min(1, ak) * (FRONT - ROW) / 2);
+                s.style.transform = 'translateY(' + yk.toFixed(1) + 'px) rotateX(' + (-k * 9).toFixed(1) + 'deg) scale(' + Math.max(0.78, 1 - 0.055 * ak).toFixed(3) + ')';
+                s.style.opacity = Math.max(0, 1 - 0.27 * ak).toFixed(3);
+                s.style.visibility = ak > 3.6 ? 'hidden' : 'visible';
+                s.style.zIndex = String(100 - Math.round(ak * 10));
+                s.style.pointerEvents = ak < 3 ? 'auto' : 'none';
             });
         }
         function goTo(i, manual) {
             i = ((i % n) + n) % n;
-            var want = -i * step;
-            var diff = ((want - rot) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI;
-            target = rot + diff; cur = i;
+            var diff = ((i - target) % n + n * 1.5) % n - n / 2;
+            target = target + diff; cur = i;
             setFront(i);
             dwellStart = Date.now();
             if (manual) holdUntil = Date.now() + RESUME;
@@ -114,31 +168,37 @@
             dwellStart = Date.now();
         }
         function visible() { return !slide || slide.classList.contains('v5-on'); }
+        var wasVis = false;
         function tick() {
-            var now = Date.now();
-            rot += (target - rot) * 0.075;
-            if (Math.abs(target - rot) < 0.0005) rot = target;
-            var running = !reduce && !paused && !hover && now > holdUntil && visible();
+            var now = Date.now(), vis = visible();
+            if (vis && !wasVis) measure();
+            wasVis = vis;
+            pos += (target - pos) * (reduce ? 1 : 0.08);
+            if (Math.abs(target - pos) < 0.0005) pos = target;
+            var running = !reduce && !paused && !hover && now > holdUntil && vis;
             if (!running) dwellStart = now;
             var t = Math.min(1, (now - dwellStart) / DWELL);
             if (prog) prog.style.transform = 'scaleX(' + (running ? t : 0).toFixed(3) + ')';
             if (running && t >= 1) goTo(cur + 1, false);
-            layout();
+            if (vis) layout(now);
             requestAnimationFrame(tick);
         }
         seeds.forEach(function (s, i) {
             s.setAttribute('type', 'button');
             s.addEventListener('click', function (e) { e.stopPropagation(); goTo(i, true); });
         });
-        stage.addEventListener('mouseenter', function () { hover = true; });
-        stage.addEventListener('mouseleave', function () { hover = false; });
+        [tagBox, orb].forEach(function (el) {
+            if (!el) return;
+            el.addEventListener('mouseenter', function () { hover = true; });
+            el.addEventListener('mouseleave', function () { hover = false; });
+        });
         var prev = root.querySelector('[data-v5-ring-prev]'), next = root.querySelector('[data-v5-ring-next]');
         if (prev) prev.addEventListener('click', function () { goTo(cur - 1, true); });
         if (next) next.addEventListener('click', function () { goTo(cur + 1, true); });
         if (playBtn) playBtn.addEventListener('click', function () { setPaused(!paused); holdUntil = 0; });
-        window.addEventListener('resize', function () { measure(); layout(); });
-        measure(); goTo(0, false); rot = target; layout(); requestAnimationFrame(tick);
-        setTimeout(measure, 600);
+        window.addEventListener('resize', function () { measure(); layout(Date.now()); });
+        measure(); goTo(0, false); pos = target; layout(Date.now()); requestAnimationFrame(tick);
+        setTimeout(function () { measure(); layout(Date.now()); }, 600);
     });
 
     /* ── Puente «De la investigación al impacto territorial» ────────── */

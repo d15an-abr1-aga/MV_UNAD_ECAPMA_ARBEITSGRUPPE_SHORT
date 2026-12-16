@@ -522,3 +522,96 @@
 .dark .v5-br__lab--trans { --c: #4FB3A7; }
 .dark .v5-br__lab--res   { --c: #4FAF84; }
 .dark .v5-br__lab--prod  { --c: #F0B95A; }
+
+/* =====================================================================
+   S6b · SEMILLEROS: ESFERAS CON LOGOS + FICHAS QUE SE PASAN (16-dic-2026)
+   Izquierda: logos de los semilleros en esferas que orbitan alrededor de
+   un núcleo con el logo activo. Derecha: las mismas fichas (nombre +
+   descripción) en una rueda vertical sincronizada. Sin JS: lista simple.
+   Logos: assets/semilleros/*.jpg (SIGIIP · investigaciones.unad.edu.co).
+   ===================================================================== */
+.v5-sx { gap: .5rem; }
+.v5-sx__grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 1.4rem; align-items: stretch; }
+.v5-orb { display: none; }
+
+/* — Lista simple (sin JS, modo lista) — */
+.v5-sx:not(.is-live) .v5-ring { height: auto; }
+.v5-sx:not(.is-live) .v5-ring__track { position: static; width: auto; height: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .5rem; }
+.v5-sx:not(.is-live) .v5-seed { position: static; width: auto; height: auto; }
+.v5-sx:not(.is-live) .v5-seed__desc { max-height: none; opacity: 1; color: var(--muted, #4b6464); font-size: .74rem; }
+.v5-sx:not(.is-live) .v5-sx__grid { grid-template-columns: 1fr; }
+
+/* — Escena viva — */
+.v5-sx.is-live .v5-sx__grid { height: clamp(18rem, 58vh, 31rem); }
+.v5-sx.is-live .v5-orb { display: block; position: relative; min-height: 0; }
+.v5-orb__path {
+    position: absolute; left: 50%; top: 50%; width: 90%; height: 76%;
+    transform: translate(-50%, -50%) rotate(-10deg); border-radius: 50%;
+    border: 2px dashed rgba(0,68,91,.22);
+    background: radial-gradient(closest-side, rgba(227,161,59,.16), transparent 75%);
+}
+.v5-orb__path--2 { width: 64%; height: 46%; border: 1.5px dotted rgba(30,122,112,.35); background: none; transform: translate(-50%, -50%) rotate(14deg); }
+.dark .v5-orb__path { border-color: rgba(255,255,255,.18); }
+.v5-orb__track { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.v5-orb__s {
+    position: absolute; left: -1.7rem; top: -1.7rem; width: 3.4rem; height: 3.4rem; border-radius: 50%;
+    background: #fff center / cover no-repeat; border: 2px solid #fff; cursor: pointer;
+    box-shadow: inset -5px -7px 12px rgba(0,0,0,.22), 0 8px 16px -8px rgba(0,0,0,.55);
+    will-change: transform, opacity; transition: border-color .3s, box-shadow .3s;
+}
+.v5-orb__s::after { /* brillo de esfera */
+    content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.75) 0, rgba(255,255,255,.18) 22%, transparent 46%),
+                radial-gradient(circle at 70% 80%, rgba(0,0,0,.18), transparent 55%);
+}
+.v5-orb__s.is-txt, .v5-orb__img.is-txt {
+    display: grid; place-items: center; text-align: center; color: #fff;
+    background: linear-gradient(135deg, #1E7A70, #00445B);
+    font: 900 .4rem/1.05 'Montserrat', sans-serif; letter-spacing: 0; overflow: hidden; padding: 0 .15rem; word-break: break-all;
+}
+.v5-orb__s.is-on { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold), 0 0 22px 4px rgba(227,161,59,.55), inset -5px -7px 12px rgba(0,0,0,.22); }
+.dark .v5-orb__s { border-color: #12333a; }
+.v5-orb__core {
+    position: absolute; left: 50%; top: 50%; z-index: 50;
+    width: clamp(8.5rem, 25vh, 13rem); aspect-ratio: 1; transform: translate(-50%, -50%);
+    border-radius: 50%; background: #fff; padding: .55rem;
+    box-shadow: 0 0 0 4px var(--gold), 0 0 0 11px rgba(227,161,59,.18), 0 26px 46px -22px rgba(0,0,0,.6);
+}
+.v5-orb__halo {
+    position: absolute; inset: -16px; border-radius: 50%; pointer-events: none;
+    background: conic-gradient(from 0deg, transparent 0 12%, rgba(30,122,112,.55) 12% 14%, transparent 14% 37%, rgba(210,103,20,.6) 37% 39%, transparent 39% 62%, rgba(3,91,59,.55) 62% 64%, transparent 64% 87%, rgba(227,161,59,.7) 87% 89%, transparent 89%);
+    -webkit-mask: radial-gradient(closest-side, transparent 88%, #000 89%, #000 100%); mask: radial-gradient(closest-side, transparent 88%, #000 89%, #000 100%);
+    animation: v5spin 14s linear infinite;
+}
+@keyframes v5spin { to { transform: rotate(360deg); } }
+.v5-orb__img { display: block; width: 100%; height: 100%; border-radius: 50%; background: #fff center / cover no-repeat; position: relative; overflow: hidden; }
+.v5-orb__img::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 22%, rgba(255,255,255,.55), transparent 40%); }
+.v5-orb__img.is-txt { font-size: 1.05rem; word-break: break-word; padding: 0 .8rem; }
+.v5-orb__img.is-pop { animation: v5pop .6s cubic-bezier(.2,.9,.3,1.25); }
+@keyframes v5pop { from { transform: scale(.72) rotate(-8deg); opacity: .2; } to { transform: none; opacity: 1; } }
+.v5-orb__ac {
+    position: absolute; left: 50%; top: -1.05rem; z-index: 2; transform: translateX(-50%); white-space: nowrap;
+    background: linear-gradient(120deg, #D26714, #E3A13B); color: #fff; border-radius: 99px; padding: .22rem .8rem;
+    font: 900 .78rem/1.2 'Montserrat', sans-serif; letter-spacing: .03em; box-shadow: 0 8px 16px -8px rgba(0,0,0,.5);
+}
+
+/* fichas: rueda vertical */
+.v5-sx.is-live .v5-ring { height: 100%; overflow: hidden; perspective: 900px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+            mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%); }
+.v5-sx.is-live .v5-ring__track { left: 0; right: 0; top: 50%; width: auto; }
+.v5-sx.is-live .v5-seed { left: 6%; right: 6%; width: auto; top: -1.55rem; height: 3.1rem; font-size: .8rem; transition: height .45s ease, top .45s ease, left .45s ease, right .45s ease, padding .45s ease, background .35s, color .35s, box-shadow .35s, border-color .35s; }
+.v5-sx.is-live .v5-seed.is-front { left: 0; right: 0; width: auto; top: -3.9rem; height: 7.8rem; }
+.v5-sx.is-live .v5-seed.is-front .v5-seed__name { font-size: 1.3rem; }
+.v5-sx.is-live .v5-seed.is-front .v5-seed__desc { font-size: .86rem; }
+
+@media (max-width: 900px) {
+    .v5-sx.is-live .v5-sx__grid { grid-template-columns: 1fr; height: auto; }
+    .v5-sx.is-live .v5-orb { height: 15rem; }
+    .v5-sx.is-live .v5-ring { height: 15rem; }
+}
+@media (max-height: 800px) {
+    .v5-sx.is-live .v5-sx__grid { height: clamp(14rem, 54vh, 26rem); }
+    .v5-orb__core { width: 8rem; }
+    .v5-orb__s { width: 2.8rem; height: 2.8rem; left: -1.4rem; top: -1.4rem; }
+}
