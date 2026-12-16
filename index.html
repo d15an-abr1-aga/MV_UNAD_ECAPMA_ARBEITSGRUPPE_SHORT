@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <script>/* a-prueba · respaldo: si el motor de diapositivas no arranca, se muestran todas una debajo de otra */(function(){var d=document.documentElement;try{if(localStorage.getItem('mv-anim-off'))d.classList.add('anim-off')}catch(e){}window.addEventListener('load',function(){setTimeout(function(){var s=document.querySelectorAll('.slide');if(!s.length)return;for(var i=0;i<s.length;i++){var c=getComputedStyle(s[i]);if(c.visibility!=='hidden'&&+c.opacity>0)return}d.classList.add('modo-lista')},3000)})})();</script>
-<script src="js/a-prueba.js?v=3"></script>
+<script src="js/a-prueba.js?v=6"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Medicina Veterinaria · Programa académico</title>
 <meta name="description" content="Sitio del programa: malla académica interactiva y más." />
@@ -233,7 +233,7 @@
     .hero2__logo small{display:block;margin-top:.8rem;text-align:center;font:600 .68rem/1.3 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#64748b}
     .dots{display:inline-flex;gap:4px;margin-bottom:.9rem}.dots i{width:8px;height:8px;border-radius:50%;background:#F26716}.dots i:nth-child(n+4){background:#40C632}
 </style>
-<link rel="stylesheet" href="css/a-prueba.css?v=3" />
+<link rel="stylesheet" href="css/a-prueba.css?v=6" />
 <!-- Tailwind compilado (antes cdn.tailwindcss.com); va al final del head, como lo ponía el CDN -->
 <link rel="stylesheet" href="css/vendor/tailwind.css?v=2" />
 </head>
