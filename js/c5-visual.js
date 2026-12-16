@@ -201,6 +201,52 @@
         setTimeout(function () { measure(); layout(Date.now()); }, 600);
     });
 
+    /* ── Carrusel de acompañamiento ──────────────────────────────── */
+    /* Pasa solo cada STEP ms; el cursor encima lo detiene; las rayitas
+       inferiores permiten ir a una foto. Con la tecla A no avanza solo. */
+    document.querySelectorAll('[data-v5-car]').forEach(function (root) {
+        var sl = Array.prototype.slice.call(root.querySelectorAll('.v5-car__s'));
+        var dotsBox = root.querySelector('.v5-car__dots');
+        if (!sl.length) return;
+        var cur = 0, STEP = 2200, hover = false, slide = root.closest('.slide');
+        var reduce = document.documentElement.classList.contains('anim-off');
+        var dots = sl.map(function (x, i) {
+            var d = document.createElement('button');
+            d.type = 'button'; d.setAttribute('aria-label', 'Foto ' + (i + 1));
+            d.addEventListener('click', function () { go(i); });
+            if (dotsBox) dotsBox.appendChild(d);
+            return d;
+        });
+        function go(i) {
+            var n = sl.length;
+            cur = (i + n) % n;
+            sl.forEach(function (x, j) {
+                x.classList.toggle('is-on', j === cur);
+                x.classList.toggle('is-prev', n > 2 && j === (cur - 1 + n) % n);
+                x.classList.toggle('is-next', n > 1 && j === (cur + 1) % n);
+            });
+            dots.forEach(function (x, j) { x.classList.toggle('is-on', j === cur); });
+        }
+        sl.forEach(function (x) {
+            x.addEventListener('click', function () {
+                if (x.classList.contains('is-prev')) go(cur - 1);
+                else if (x.classList.contains('is-next')) go(cur + 1);
+            });
+        });
+        var bp = root.querySelector('[data-v5-car-prev]'), bn = root.querySelector('[data-v5-car-next]');
+        if (bp) bp.addEventListener('click', function (e) { e.stopPropagation(); go(cur - 1); });
+        if (bn) bn.addEventListener('click', function (e) { e.stopPropagation(); go(cur + 1); });
+        root.classList.add('is-live');
+        root.addEventListener('mouseenter', function () { hover = true; });
+        root.addEventListener('mouseleave', function () { hover = false; });
+        go(0);
+        if (reduce) return;
+        setInterval(function () {
+            if (hover || (slide && !slide.classList.contains('v5-on'))) return;
+            go(cur + 1);
+        }, STEP);
+    });
+
     /* ── Puente «De la investigación al impacto territorial» ────────── */
     /* Recorre solo: Necesidad → Proyecto → Producto → Transferencia →
        Resultado → Impacto. Clic en un tramo, etiqueta o extremo lo fija

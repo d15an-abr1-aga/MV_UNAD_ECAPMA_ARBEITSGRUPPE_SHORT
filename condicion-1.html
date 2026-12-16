@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <script>/* a-prueba · respaldo: si el motor de diapositivas no arranca, se muestran todas una debajo de otra */(function(){var d=document.documentElement;try{if(localStorage.getItem('mv-anim-off'))d.classList.add('anim-off')}catch(e){}window.addEventListener('load',function(){setTimeout(function(){var s=document.querySelectorAll('.slide');if(!s.length)return;for(var i=0;i<s.length;i++){var c=getComputedStyle(s[i]);if(c.visibility!=='hidden'&&+c.opacity>0)return}d.classList.add('modo-lista')},3000)})})();</script>
-<script src="js/a-prueba.js?v=2"></script>
+<script src="js/a-prueba.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <script src="js/guarda-scroll.js?v=6"></script>
 <title>Condición 1 · Programa académico</title>
@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="css/ocultar-par.css?v=2" />
 <link rel="stylesheet" href="css/ajuste-pantalla.css?v=6" />
 
-<link rel="stylesheet" href="css/a-prueba.css?v=2" />
+<link rel="stylesheet" href="css/a-prueba.css?v=3" />
 <noscript><style>html, html body { height: auto !important; overflow: auto !important; } html .slider-container { position: static !important; height: auto !important; width: auto !important; } html .slide { position: relative !important; inset: auto !important; visibility: visible !important; opacity: 1 !important; transform: none !important; height: auto !important; min-height: 100vh; width: 100% !important; display: flex !important; } html .glass-panel { height: auto !important; min-height: calc(100vh - 4.8rem); } html .gsap-reveal, html .v5-in { opacity: 1 !important; visibility: visible !important; transform: none !important; } html #side-nav, html #dot-container, html .sidenav-dots, html #restart-btn { display: none !important; }</style></noscript>
 <!-- Tailwind compilado (antes cdn.tailwindcss.com); va al final del head, como lo ponía el CDN -->
 <link rel="stylesheet" href="css/vendor/tailwind-c1-c3.css?v=2" />

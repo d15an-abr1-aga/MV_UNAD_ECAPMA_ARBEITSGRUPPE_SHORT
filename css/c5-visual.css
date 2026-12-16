@@ -615,3 +615,45 @@
     .v5-orb__core { width: 8rem; }
     .v5-orb__s { width: 2.8rem; height: 2.8rem; left: -1.4rem; top: -1.4rem; }
 }
+
+/* =====================================================================
+   S5b · PROPORCIÓN ÁUREA: información (1,618) | carrusel de fotos (1)
+   Las fotos se muestran completas (contain) sobre un fondo difuminado de
+   la misma imagen, así no se recortan. Usa fondos CSS, no <img>, para no
+   heredar los límites globales de .glass-panel img.
+   ===================================================================== */
+.v5-gold { display: grid; grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); gap: 1.4rem; align-items: stretch; }
+.v5-gold .v5-sg { grid-template-columns: 1fr; gap: .9rem; }
+.v5-gold .v5-sg > .v5-col:first-child { flex-direction: row; }
+.v5-gold .v5-sg > .v5-col:first-child > .v5-kpi { flex: 1 1 0; min-height: 0; padding: 1rem 1.3rem; flex-direction: row; align-items: center; justify-content: flex-start; gap: 1rem; }
+.v5-gold .v5-kpi__l { margin-top: 0; }
+.v5-car { position: relative; display: flex; flex-direction: column; gap: .7rem; min-height: clamp(18rem, 56vh, 32rem); }
+/* Carrusel en abanico: foto central grande y las vecinas asomando detrás */
+.v5-car__stage { position: relative; flex: 1 1 auto; min-height: 0; perspective: 1200px; }
+.v5-car__s { position: absolute; top: 10%; bottom: 10%; left: 12%; width: 76%; z-index: 1; border-radius: 18px; overflow: hidden; border: 5px solid #fff;
+    box-shadow: 0 24px 40px -22px rgba(0,0,0,.65); opacity: 0; pointer-events: none;
+    transform: translateX(0) scale(.6); transition: transform .6s cubic-bezier(.22,.8,.3,1), opacity .5s ease, filter .5s ease; }
+.dark .v5-car__s { border-color: #12333a; }
+.v5-car__s.is-on { opacity: 1; z-index: 3; transform: none; box-shadow: 0 0 0 2px var(--gold), 0 28px 46px -20px rgba(0,0,0,.7); }
+.v5-car__s.is-prev, .v5-car__s.is-next { opacity: .9; z-index: 2; filter: brightness(.88) saturate(.9); pointer-events: auto; cursor: pointer; }
+.v5-car__s.is-prev { transform: translateX(-30%) scale(.8) rotateY(14deg); }
+.v5-car__s.is-next { transform: translateX(30%) scale(.8) rotateY(-14deg); }
+.v5-car__bg, .v5-car__fg { position: absolute; inset: 0; background-position: center; background-repeat: no-repeat; }
+.v5-car__bg { background-size: cover; filter: blur(16px) brightness(.85) saturate(1.1); transform: scale(1.2); }
+.v5-car__fg { background-size: contain; }
+.v5-car__s.is-on .v5-car__fg { animation: v5zoom 2.4s ease-out both; }
+@keyframes v5zoom { from { transform: scale(1.06); } to { transform: scale(1); } }
+.v5-car__nav { position: absolute; top: 50%; z-index: 5; width: 2.9rem; height: 2.9rem; margin-top: -1.45rem; border-radius: 50%; border: 0;
+    display: grid; place-items: center; color: #fff; background: #0B5A73; box-shadow: 0 10px 20px -8px rgba(0,0,0,.55); cursor: pointer; transition: transform .2s, background .2s; }
+.v5-car__nav:hover { transform: scale(1.08); background: #D26714; }
+.v5-car__nav--prev { left: 0; } .v5-car__nav--next { right: 0; }
+.v5-car__dots { display: flex; justify-content: center; flex-wrap: wrap; gap: .28rem; }
+.v5-car__dots button { width: .55rem; height: .55rem; border-radius: 99px; background: var(--line); border: 0; padding: 0; cursor: pointer; transition: width .3s, background .3s; }
+.v5-car__dots button.is-on { background: linear-gradient(90deg, #D26714, #E3A13B); width: 1.6rem; }
+.v5-car:not(.is-live) .v5-car__nav { display: none; }
+.v5-car:not(.is-live) .v5-car__s.is-on { position: relative; left: 0; width: 100%; top: 0; height: 100%; min-height: 16rem; }
+.v5-gold .v5-cat__list { grid-template-columns: 1fr; gap: .45rem; padding: .75rem; }
+.v5-gold .v5-grp { font-size: clamp(.76rem, .95vw, .92rem); padding: .5rem .7rem; gap: .6rem; letter-spacing: .02em; }
+.v5-gold .v5-grp__ico { width: 1.8rem; height: 1.8rem; }
+@media (max-width: 900px) { .v5-gold { grid-template-columns: 1fr; } .v5-car { min-height: 16rem; } }
+@media (max-height: 800px) { .v5-car { min-height: 15rem; } .v5-gold .v5-sg > .v5-col:first-child > .v5-kpi { padding: .7rem 1rem; } }

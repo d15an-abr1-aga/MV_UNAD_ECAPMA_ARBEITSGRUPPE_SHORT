@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <script>/* a-prueba · respaldo: si el motor de diapositivas no arranca, se muestran todas una debajo de otra */(function(){var d=document.documentElement;try{if(localStorage.getItem('mv-anim-off'))d.classList.add('anim-off')}catch(e){}window.addEventListener('load',function(){setTimeout(function(){var s=document.querySelectorAll('.slide');if(!s.length)return;for(var i=0;i<s.length;i++){var c=getComputedStyle(s[i]);if(c.visibility!=='hidden'&&+c.opacity>0)return}d.classList.add('modo-lista')},3000)})})();</script>
-<script src="js/a-prueba.js?v=2"></script>
+<script src="js/a-prueba.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <script src="js/guarda-scroll.js?v=6"></script>
 <title>Condición 5 · Investigación, innovación y/o creación artística y cultural</title>
@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="css/nav.css?v=2" />
 <link rel="stylesheet" href="css/condicion.css?v=2" />   <!-- ← AÑADIR -->
-<link rel="stylesheet" href="css/c5-visual.css?v=7" />
+<link rel="stylesheet" href="css/c5-visual.css?v=11" />
 <link rel="stylesheet" href="css/c5-np.css?v=2" />
 
 <style>
@@ -330,7 +330,7 @@
 <!-- fuentes locales: css/vendor/fuentes.css -->
 <link rel="stylesheet" href="css/fondo-unad.css?v=7" />
 <link rel="stylesheet" href="css/portada.css?v=2" />
-<link rel="stylesheet" href="css/a-prueba.css?v=2" />
+<link rel="stylesheet" href="css/a-prueba.css?v=3" />
 <noscript><style>html, html body { height: auto !important; overflow: auto !important; } html .slider-container { position: static !important; height: auto !important; width: auto !important; } html .slide { position: relative !important; inset: auto !important; visibility: visible !important; opacity: 1 !important; transform: none !important; height: auto !important; min-height: 100vh; width: 100% !important; display: flex !important; } html .glass-panel { height: auto !important; min-height: calc(100vh - 4.8rem); } html .gsap-reveal, html .v5-in { opacity: 1 !important; visibility: visible !important; transform: none !important; } html #side-nav, html #dot-container, html .sidenav-dots, html #restart-btn { display: none !important; }</style></noscript>
 <!-- Tailwind compilado (antes cdn.tailwindcss.com); va al final del head, como lo ponía el CDN -->
 <link rel="stylesheet" href="css/vendor/tailwind.css?v=2" />
@@ -698,6 +698,7 @@
             </div>
             <div class="min-h-0 overflow-y-auto custom-scroll gsap-reveal pr-2 flex flex-col" style="flex:1 1 auto">
                 <div class="v5 my-auto">
+                    <div class="v5-gold">
                     <div class="v5-sg">
                         <div class="v5-col">
                             <div class="v5-kpi v5-kpi--a v5-in v5-grow"><span class="v5-kpi__v">+15</span><span class="v5-kpi__l">Semilleros</span></div>
@@ -729,6 +730,38 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+                    <!-- CARRUSEL DE ACOMPAÑAMIENTO (16-dic-2026) · proporción áurea 1,618 : 1 con la información · pasa solo (js/c5-visual.js) -->
+                    <div class="v5-car v5-in" data-v5-car aria-label="Fotografías de acompañamiento">
+                        <div class="v5-car__stage">
+                                <div class="v5-car__s is-on" role="img" aria-label="Barranquero andino"><span class="v5-car__bg" style="background-image:url('assets/c5col/sicam-barranquero.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/sicam-barranquero.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Jornada de campo con comunidad rural"><span class="v5-car__bg" style="background-image:url('assets/c5col/sispro-duitama-grupo.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/sispro-duitama-grupo.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Colibrí"><span class="v5-car__bg" style="background-image:url('assets/c5col/ave-colibri.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/ave-colibri.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Toche pico de plata"><span class="v5-car__bg" style="background-image:url('assets/c5col/ave-toche.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/ave-toche.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Productoras rurales con pieles de conejo"><span class="v5-car__bg" style="background-image:url('assets/c5col/sispro-asoamba-2.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/sispro-asoamba-2.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Tangara cabecirrufa"><span class="v5-car__bg" style="background-image:url('assets/c5col/ave-tangara-cabecirrufa.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/ave-tangara-cabecirrufa.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Conejo"><span class="v5-car__bg" style="background-image:url('assets/c5col/conejo.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/conejo.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Mielero verde"><span class="v5-car__bg" style="background-image:url('assets/c5col/sicam-tangara.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/sicam-tangara.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Planta de nopal establecida"><span class="v5-car__bg" style="background-image:url('assets/c5col/sispro-duitama-nopal.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/sispro-duitama-nopal.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Coquito"><span class="v5-car__bg" style="background-image:url('assets/c5col/ave-coquito.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/ave-coquito.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Flor de buganvilia"><span class="v5-car__bg" style="background-image:url('assets/c5col/flor-buganvilia.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/flor-buganvilia.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Eufonia gorgiamarilla"><span class="v5-car__bg" style="background-image:url('assets/c5col/ave-eufonia.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/ave-eufonia.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Ruta de avistamiento de aves"><span class="v5-car__bg" style="background-image:url('assets/c5col/sicam-avistamiento.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/sicam-avistamiento.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Sirirí común"><span class="v5-car__bg" style="background-image:url('assets/c5col/ave-siriri.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/ave-siriri.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Ave de la vereda El Turco"><span class="v5-car__bg" style="background-image:url('assets/c5col/ave-amarilla.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/ave-amarilla.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Capacitación a productoras rurales"><span class="v5-car__bg" style="background-image:url('assets/c5col/sispro-asoamba-1.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/sispro-asoamba-1.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Mielero común"><span class="v5-car__bg" style="background-image:url('assets/c5col/ave-mielero.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/ave-mielero.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Flores del jardín"><span class="v5-car__bg" style="background-image:url('assets/c5col/flores-jardin.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/flores-jardin.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Tangara rastrojera"><span class="v5-car__bg" style="background-image:url('assets/c5col/ave-tangara-rastrojera.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/ave-tangara-rastrojera.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Letrero del jardín de polinizadores"><span class="v5-car__bg" style="background-image:url('assets/c5col/sicam-polinizadores.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/sicam-polinizadores.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Barranquero andino"><span class="v5-car__bg" style="background-image:url('assets/c5col/ave-barranquero-2.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/ave-barranquero-2.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Siembra de maíz con herramienta manual"><span class="v5-car__bg" style="background-image:url('assets/c5col/sispro-duitama-maiz.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/sispro-duitama-maiz.jpg')"></span></div>
+                                <div class="v5-car__s" role="img" aria-label="Ahoyado para reforestación"><span class="v5-car__bg" style="background-image:url('assets/c5col/sispro-duitama-ahoyado.jpg')"></span><span class="v5-car__fg" style="background-image:url('assets/c5col/sispro-duitama-ahoyado.jpg')"></span></div>
+                            <button class="v5-car__nav v5-car__nav--prev" type="button" data-v5-car-prev aria-label="Foto anterior"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m15 18l-6-6l6-6"/></svg></button>
+                            <button class="v5-car__nav v5-car__nav--next" type="button" data-v5-car-next aria-label="Foto siguiente"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m9 18l6-6l-6-6"/></svg></button>
+                        </div>
+                        <div class="v5-car__dots" aria-hidden="true"></div>
+                    </div>
                     </div>
                 </div>
             </div>
@@ -1804,7 +1837,7 @@ document.querySelectorAll('.slide').forEach(slide => {
 });
 </script>
 
-<script src="js/c5-visual.js?v=7" defer></script>
+<script src="js/c5-visual.js?v=10" defer></script>
 <script src="js/ajuste-pantalla.js?v=6" defer></script>
 </body>
 </html>
